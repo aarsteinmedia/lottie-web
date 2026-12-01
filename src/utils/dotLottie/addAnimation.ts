@@ -1,5 +1,7 @@
 import type {
-  AddAnimationParams, LottieManifest, Result
+  AddAnimationParams,
+  LottieManifest,
+  Result
 } from '@/types'
 
 import { createDotLottie } from '@/utils/dotLottie/createDotLottie'
@@ -23,11 +25,9 @@ export async function addAnimation({
    */
   const {
     animations = [],
-    manifest = {
-      animations: src
-        ? [{ id }]
-        : [],
-    } as LottieManifest,
+    manifest = {animations: src
+      ? [{ id }]
+      : []} as LottieManifest,
   } = src ? await getAnimationData(src) : {}
 
   try {

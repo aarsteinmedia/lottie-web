@@ -62,10 +62,8 @@ export abstract class BaseRenderer extends FrameElement {
 
       const el = elements[i]
 
-      if (
-        !el
-        || el === true as any
-      ) {
+      if (!el
+        || el === true as any) {
         this.buildItem(i)
 
         this.addPendingElement(element)
@@ -80,7 +78,9 @@ export abstract class BaseRenderer extends FrameElement {
         continue
       }
       this.buildElementParenting(
-        element, layers[i]?.parent, hierarchy
+        element,
+        layers[i]?.parent,
+        hierarchy
       )
       i++
     }
@@ -100,8 +100,7 @@ export abstract class BaseRenderer extends FrameElement {
         && (layer.ip - layer.st
           <= val - layer.st
           && layer.op - layer.st
-          > val - layer.st)
-      ) {
+          > val - layer.st)) {
         this.buildItem(i)
       }
 
@@ -280,8 +279,7 @@ export abstract class BaseRenderer extends FrameElement {
     this.globalData.projectInterface = pInterface
   }
 
-  setupGlobalData(animData: AnimationData,
-    fontsContainer: HTMLElement | SVGDefsElement) {
+  setupGlobalData(animData: AnimationData, fontsContainer: HTMLElement | SVGDefsElement) {
     if (!this.globalData) {
       throw new Error(`${this.constructor.name}: globalData is not implemented`)
     }

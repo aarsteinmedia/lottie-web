@@ -72,7 +72,9 @@ export class CVShapeElement extends ShapeElement {
   transformsManager = new ShapeTransformManager()
 
   constructor(
-    data: LottieLayer, globalData: GlobalData, comp: CompElementInterface
+    data: LottieLayer,
+    globalData: GlobalData,
+    comp: CompElementInterface
   ) {
     super()
     this.shapes = []
@@ -81,7 +83,9 @@ export class CVShapeElement extends ShapeElement {
     this.shapeModifiers = []
     this.processedElements = []
     this.initElement(
-      data, globalData, comp
+      data,
+      globalData,
+      comp
     )
   }
 
@@ -174,10 +178,14 @@ export class CVShapeElement extends ShapeElement {
           elementData.s = handleProperty(data.s, 1)
           elementData.e = handleProperty(data.e, 1)
           elementData.h = handleProperty(
-            data.h ?? { k: 0 }, 0, 0.01
+            data.h ?? { k: 0 },
+            0,
+            0.01
           )
           elementData.a = handleProperty(
-            data.a ?? { k: 0 }, 0, DEG_TO_RAD
+            data.a ?? { k: 0 },
+            0,
+            DEG_TO_RAD
           )
 
           if (data.g) {
@@ -248,25 +256,23 @@ export class CVShapeElement extends ShapeElement {
   }
 
   createTransformElement(data: Shape) {
-    const elementData = {
-      transform: {
-        _opMdf: false,
-        key: this.transformsManager.getNewKey(),
-        mProps: TransformPropertyFactory.getTransformProperty(
-          this as unknown as ElementInterfaceIntersect,
-          data,
-          this as unknown as ElementInterfaceIntersect
-        ),
-        op: PropertyFactory.getProp(
-          this as unknown as ElementInterfaceIntersect,
-          data.o,
-          0,
-          0.01,
-          this as unknown as ElementInterfaceIntersect
-        ),
-        opacity: 1,
-      } as Transformer,
-    }
+    const elementData = {transform: {
+      _opMdf: false,
+      key: this.transformsManager.getNewKey(),
+      mProps: TransformPropertyFactory.getTransformProperty(
+        this as unknown as ElementInterfaceIntersect,
+        data,
+        this as unknown as ElementInterfaceIntersect
+      ),
+      op: PropertyFactory.getProp(
+        this as unknown as ElementInterfaceIntersect,
+        data.o,
+        0,
+        0.01,
+        this as unknown as ElementInterfaceIntersect
+      ),
+      opacity: 1,
+    } as Transformer}
 
     return elementData
   }
@@ -295,7 +301,19 @@ export class CVShapeElement extends ShapeElement {
       for (let i = 0; i < this.stylesList.length; i++) {
         currentStyle = this.stylesList[i]
         const {
-            co, coOp, da, data, elements, grd, lc, lj, ml, preTransforms, r, type, wi
+            co,
+            coOp,
+            da,
+            data,
+            elements,
+            grd,
+            lc,
+            lj,
+            ml,
+            preTransforms,
+            r,
+            type,
+            wi
           } = currentStyle,
           isStroke
             = type === ShapeType.Stroke || type === ShapeType.GradientStroke
@@ -305,12 +323,10 @@ export class CVShapeElement extends ShapeElement {
         // style should not be rendered (extra unused repeaters)
         // current opacity equals 0
         // global opacity equals 0
-        if (
-          (isStroke && wi === 0)
+        if ((isStroke && wi === 0)
           || !data._shouldRender
           || coOp === 0
-          || this.globalData.currentGlobalAlpha === 0
-        ) {
+          || this.globalData.currentGlobalAlpha === 0) {
           continue
         }
         renderer.save()
@@ -418,7 +434,9 @@ export class CVShapeElement extends ShapeElement {
   }
 
   renderFill(
-    _styleData: any, itemData: CanvasItem, groupTransform: TransformEffect
+    _styleData: any,
+    itemData: CanvasItem,
+    groupTransform: TransformEffect
   ) {
     const styleElem = itemData.style
 
@@ -441,20 +459,21 @@ export class CVShapeElement extends ShapeElement {
     const styleElem = itemData.style
     let grd: CanvasGradient | undefined
 
-    if (
-      !styleElem?.grd
+    if (!styleElem?.grd
       || itemData.g?._mdf
       || itemData.s?._mdf
       || itemData.e?._mdf
-      || (styleData.t !== GradientType.Linear && (itemData.h?._mdf || itemData.a?._mdf))
-    ) {
+      || (styleData.t !== GradientType.Linear && (itemData.h?._mdf || itemData.a?._mdf))) {
       const ctx = this.globalData.canvasContext,
         pt1 = itemData.s?.v ?? [0, 0],
         pt2 = itemData.e?.v ?? [0, 0]
 
       if (styleData.t === GradientType.Linear) {
         grd = ctx?.createLinearGradient(
-          pt1[0], pt1[1], pt2[0], pt2[1]
+          pt1[0],
+          pt1[1],
+          pt2[0],
+          pt2[1]
         )
       }
       else {
@@ -475,7 +494,12 @@ export class CVShapeElement extends ShapeElement {
           y = Math.sin(ang + aValue) * dist + pt1[1]
 
         grd = ctx?.createRadialGradient(
-          x, y, 0, pt1[0], pt1[1], rad
+          x,
+          y,
+          0,
+          pt1[0],
+          pt1[1],
+          rad
         )
       }
 
@@ -487,9 +511,8 @@ export class CVShapeElement extends ShapeElement {
         if (itemData.g?._hasOpacity && itemData.g._collapsable) {
           opacity = itemData.g.o[i * 2 + 1]
         }
-        grd?.addColorStop(cValues[i * 4] / 100,
-          `rgba(${cValues[i * 4 + 1]},${cValues[i * 4 + 2]},${cValues[i * 4 + 3]
-          },${opacity})`)
+        grd?.addColorStop(cValues[i * 4] / 100, `rgba(${cValues[i * 4 + 1]},${cValues[i * 4 + 2]},${cValues[i * 4 + 3]
+        },${opacity})`)
       }
       if (styleElem) {
         styleElem.grd = grd
@@ -539,8 +562,7 @@ export class CVShapeElement extends ShapeElement {
           case ShapeType.Transform: {
             groupTransform = data[i].transform
             if (groupTransform) {
-              this.renderShapeTransform(parentTransform,
-                groupTransform)
+              this.renderShapeTransform(parentTransform, groupTransform)
             }
 
             break
@@ -554,13 +576,17 @@ export class CVShapeElement extends ShapeElement {
           }
           case ShapeType.Fill: {
             this.renderFill(
-              items[i], data[i], groupTransform
+              items[i],
+              data[i],
+              groupTransform
             )
             break
           }
           case ShapeType.Stroke: {
             this.renderStroke(
-              items[i], data[i], groupTransform
+              items[i],
+              data[i],
+              groupTransform
             )
             break
           }
@@ -575,7 +601,9 @@ export class CVShapeElement extends ShapeElement {
           }
           case ShapeType.Group: {
             this.renderShape(
-              groupTransform, items[i].it ?? [], data[i].it
+              groupTransform,
+              items[i].it ?? [],
+              data[i].it
             )
             break
           }
@@ -593,13 +621,10 @@ export class CVShapeElement extends ShapeElement {
     }
   }
 
-  renderShapeTransform(parentTransform: Transformer,
-    groupTransform: Transformer) {
-    if (
-      !parentTransform._opMdf
+  renderShapeTransform(parentTransform: Transformer, groupTransform: Transformer) {
+    if (!parentTransform._opMdf
       && !groupTransform.op._mdf
-      && !this._isFirstFrame
-    ) {
+      && !this._isFirstFrame) {
       return
     }
     groupTransform.opacity = parentTransform.opacity
@@ -614,7 +639,10 @@ export class CVShapeElement extends ShapeElement {
   ) {
     const styleElem = itemData.style,
       {
-        c, d, o, w
+        c,
+        d,
+        o,
+        w
       } = itemData
 
     if (d && (d._mdf || this._isFirstFrame)) {
@@ -813,8 +841,7 @@ export class CVShapeElement extends ShapeElement {
         }
         default:
       }
-      this.addProcessedElement(arr[i] as unknown as ElementInterfaceIntersect,
-        i + 1)
+      this.addProcessedElement(arr[i] as unknown as ElementInterfaceIntersect, i + 1)
     }
 
     this.removeTransformFromStyleList()
@@ -827,5 +854,7 @@ export class CVShapeElement extends ShapeElement {
 }
 
 mixin(
-  CVShapeElement, CVBaseElement, canvasMethods
+  CVShapeElement,
+  CVBaseElement,
+  canvasMethods
 )

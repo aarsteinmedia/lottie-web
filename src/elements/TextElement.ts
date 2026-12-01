@@ -38,7 +38,9 @@ export abstract class TextElement extends RenderableDOMElement {
       )
     }
     matrixHelper.translate(
-      0, -Number(documentData.ls), 0
+      0,
+      -Number(documentData.ls),
+      0
     )
     switch (documentData.j) {
       case 1: {
@@ -67,7 +69,9 @@ export abstract class TextElement extends RenderableDOMElement {
       }
     }
     matrixHelper.translate(
-      xPos, yPos, 0
+      xPos,
+      yPos,
+      0
     )
   }
 
@@ -117,10 +121,11 @@ export abstract class TextElement extends RenderableDOMElement {
     this.lettersChangedFlag = true
     this.initFrame()
     this.initBaseData(
-      data, globalData, comp
+      data,
+      globalData,
+      comp
     )
-    this.textProperty = new TextProperty(this as unknown as ElementInterfaceIntersect,
-      data.t)
+    this.textProperty = new TextProperty(this as unknown as ElementInterfaceIntersect, data.t)
     this.textAnimator = new TextAnimatorProperty(
       data.t,
       this.renderType || RendererType.SVG,

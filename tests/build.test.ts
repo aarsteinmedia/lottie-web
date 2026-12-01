@@ -1,11 +1,18 @@
 import {
-  existsSync, readdirSync, readFileSync
+  existsSync,
+  readdirSync,
+  readFileSync
 } from 'node:fs'
 import {
-  dirname, join, relative, resolve
+  dirname,
+  join,
+  relative,
+  resolve
 } from 'node:path'
 import {
-  describe, expect, test
+  describe,
+  expect,
+  test
 } from 'vitest'
 
 import type PackageJSON from '../package.json'

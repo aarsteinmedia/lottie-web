@@ -1,6 +1,9 @@
 /* eslint-disable @typescript-eslint/naming-convention */
 import type {
-  Character, DocumentData, FontList, LottieLayer
+  Character,
+  DocumentData,
+  FontList,
+  LottieLayer
 } from '@/types'
 
 import { RendererType } from '@/utils/enums'
@@ -79,8 +82,7 @@ export function isFlagEmoji(string: string): boolean {
   )
 }
 
-export function isModifier(firstCharCode: number,
-  secondCharCode: number): boolean {
+export function isModifier(firstCharCode: number, secondCharCode: number): boolean {
   const sum = firstCharCode.toString(16) + secondCharCode.toString(16)
 
   return surrogateModifiers.includes(sum)
@@ -146,8 +148,7 @@ interface NodeSetup {
   w: number
 }
 
-function setUpNode(font: string,
-  family: string): NodeSetup | undefined {
+function setUpNode(font: string, family: string): NodeSetup | undefined {
   if (IS_SERVER) {
     return
   }
@@ -221,11 +222,9 @@ export class FontManager {
       j = 0
       found = false
       while (j < jLen) {
-        if (
-          this.chars[j]?.style === chars[i]?.style
+        if (this.chars[j]?.style === chars[i]?.style
           && this.chars[j]?.fFamily === chars[i]?.fFamily
-          && this.chars[j]?.ch === chars[i]?.ch
-        ) {
+          && this.chars[j]?.ch === chars[i]?.ch) {
           found = true
         }
         j++
@@ -237,8 +236,7 @@ export class FontManager {
     }
   }
 
-  public addFonts(fontData?: { list: DocumentData[] },
-    defs?: HTMLElement | SVGDefsElement): void {
+  public addFonts(fontData?: { list: DocumentData[] }, defs?: HTMLElement | SVGDefsElement): void {
     if (!fontData) {
       this.isLoaded = true
 
@@ -274,17 +272,13 @@ export class FontManager {
       const fontList = fontData.list[i]
 
       fontList.loaded = false
-      fontList.monoCase = setUpNode(fontList.fFamily,
-        'monospace')
-      fontList.sansCase = setUpNode(fontList.fFamily,
-        'sans-serif')
+      fontList.monoCase = setUpNode(fontList.fFamily, 'monospace')
+      fontList.sansCase = setUpNode(fontList.fFamily, 'sans-serif')
       if (!fontList.fPath) {
         fontList.loaded = true
         _pendingFonts -= 1
       }
-      else if (
-        fontList.fOrigin === 'p' || fontList.origin === 3
-      ) {
+      else if (fontList.fOrigin === 'p' || fontList.origin === 3) {
         loadedSelector = document.querySelectorAll(`style[f-forigin="p"][f-family="${fontList.fFamily}"], style[f-origin="3"][f-family="${fontList.fFamily}"]`)
 
         if (loadedSelector.length > 0) {
@@ -301,9 +295,7 @@ export class FontManager {
           defs?.appendChild(s)
         }
       }
-      else if (
-        fontList.fOrigin === 'g' || fontList.origin === 1
-      ) {
+      else if (fontList.fOrigin === 'g' || fontList.origin === 1) {
         loadedSelector = document.querySelectorAll<HTMLLinkElement>('link[f-forigin="g"], link[f-origin="1"]')
 
         const { length: len } = loadedSelector
@@ -325,9 +317,7 @@ export class FontManager {
           document.body.appendChild(link)
         }
       }
-      else if (
-        fontList.fOrigin === 't' || fontList.origin === 2
-      ) {
+      else if (fontList.fOrigin === 't' || fontList.origin === 2) {
         loadedSelector = document.querySelectorAll<HTMLScriptElement>('script[f-forigin="t"], script[f-origin="2"]')
 
         const { length: len } = loadedSelector
@@ -369,19 +359,15 @@ export class FontManager {
     const { length } = this.chars ?? []
 
     while (i < length) {
-      if (
-        this.chars?.[i]?.ch === char
+      if (this.chars?.[i]?.ch === char
         && this.chars[i]?.style === style
-        && this.chars[i]?.fFamily === font
-      ) {
+        && this.chars[i]?.fFamily === font) {
         return this.chars[i]
       }
       i++
     }
-    if (
-      ((typeof char === 'string' && char.charCodeAt(0) !== 13) || !char)
-      && !this._warned
-    ) {
+    if (((typeof char === 'string' && char.charCodeAt(0) !== 13) || !char)
+      && !this._warned) {
       this._warned = true
       console.warn(
         'Missing character from exported characters list: ',
@@ -409,7 +395,9 @@ export class FontManager {
   }
 
   public measureText(
-    char: string, fontName?: string, size?: number
+    char: string,
+    fontName?: string,
+    size?: number
   ): number {
     const fontData = this.getFontByName(fontName),
       index = char
@@ -485,8 +473,7 @@ export class FontManager {
     setTimeout(this.setIsLoadedBinded, 10)
   }
 
-  private createHelper(fontData: FontList,
-    def?: HTMLElement | SVGDefsElement): { measureText: (text: string) => number } | undefined {
+  private createHelper(fontData: FontList, def?: HTMLElement | SVGDefsElement): { measureText: (text: string) => number } | undefined {
     if (IS_SERVER) {
       return
     }
@@ -521,17 +508,15 @@ export class FontManager {
       }
     }
 
-    return {
-      measureText: (text: string) => {
-        if (engine === RendererType.SVG) {
-          ; (helper as SVGTextElement).textContent = text
+    return {measureText: (text: string) => {
+      if (engine === RendererType.SVG) {
+        ; (helper as SVGTextElement).textContent = text
 
-          return (helper as SVGTextElement).getComputedTextLength()
-        }
+        return (helper as SVGTextElement).getComputedTextLength()
+      }
 
-        return (helper as OffscreenCanvasRenderingContext2D).measureText(text).width
-      },
-    }
+      return (helper as OffscreenCanvasRenderingContext2D).measureText(text).width
+    }}
   }
 
   private setIsLoaded(): void {

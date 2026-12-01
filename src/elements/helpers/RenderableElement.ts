@@ -23,10 +23,8 @@ export abstract class RenderableElement extends FrameElement {
     if (!this.data || !this.globalData) {
       return
     }
-    if (
-      this.data.ip - this.data.st <= num
-      && this.data.op - this.data.st > num
-    ) {
+    if (this.data.ip - this.data.st <= num
+      && this.data.op - this.data.st > num) {
       if (!this.isInRange) {
         this.globalData._mdf = true
         this._mdf = true
@@ -49,10 +47,8 @@ export abstract class RenderableElement extends FrameElement {
       throw new Error(`${this.constructor.name}: finalTransform is not implemented`)
     }
     if (Number(this.finalTransform.mProp.o?.v) <= 0) {
-      if (
-        !this.isTransparent
-        && (this.globalData?.renderConfig as SVGRendererConfig).hideOnTransparent
-      ) {
+      if (!this.isTransparent
+        && (this.globalData?.renderConfig as SVGRendererConfig).hideOnTransparent) {
         this.isTransparent = true
         this.hide()
       }
@@ -104,8 +100,7 @@ export abstract class RenderableElement extends FrameElement {
 
   removeRenderableComponent(component: RenderableComponent) {
     if (this.renderableComponents.includes(component)) {
-      this.renderableComponents.splice(this.renderableComponents.indexOf(component),
-        1)
+      this.renderableComponents.splice(this.renderableComponents.indexOf(component), 1)
     }
   }
 

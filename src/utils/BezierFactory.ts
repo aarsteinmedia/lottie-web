@@ -104,12 +104,17 @@ class BezierEasing {
     const guessForT = intervalStart + dist * this.kSampleStepSize
 
     const initialSlope = this.getSlope(
-      guessForT, mX1, mX2
+      guessForT,
+      mX1,
+      mX2
     )
 
     if (initialSlope >= this.NEWTON_MIN_SLOPE) {
       return this.newtonRaphsonIterate(
-        aX, guessForT, mX1, mX2
+        aX,
+        guessForT,
+        mX1,
+        mX2
       )
     }
     if (initialSlope === 0.0) {
@@ -158,7 +163,9 @@ class BezierEasing {
     }
 
     return this.calcBezier(
-      this._getTForX(x), mY1, mY2
+      this._getTForX(x),
+      mY1,
+      mY2
     )
   }
 
@@ -186,7 +193,9 @@ class BezierEasing {
     do {
       currentT = aA + (aB - aA) / 2.0
       currentX = this.calcBezier(
-        currentT, mX1, mX2
+        currentT,
+        mX1,
+        mX2
       ) - aX
       if (currentX > 0.0) {
         aB = currentT
@@ -212,7 +221,9 @@ class BezierEasing {
    * Returns x(t) given t, x1, and x2, or y(t) given t, y1, and y2.
    */
   private calcBezier(
-    aT: number, aA1: number, aA2: number
+    aT: number,
+    aA1: number,
+    aA2: number
   ) {
     return ((this.A(aA1, aA2) * aT + this.B(aA1, aA2)) * aT + this.C(aA1)) * aT
   }
@@ -221,7 +232,9 @@ class BezierEasing {
    * Returns dx/dt given t, x1, and x2, or dy/dt given t, y1, and y2.
    */
   private getSlope(
-    aT: number, aA1: number, aA2: number
+    aT: number,
+    aA1: number,
+    aA2: number
   ) {
     return (
       3.0 * this.A(aA1, aA2) * aT * aT
@@ -240,14 +253,18 @@ class BezierEasing {
 
     for (let i = 0; i < this.NEWTON_ITERATIONS; ++i) {
       const currentSlope = this.getSlope(
-        aGuessT, mX1, mX2
+        aGuessT,
+        mX1,
+        mX2
       )
 
       if (currentSlope === 0.0) {
         return aGuessT
       }
       const currentX = this.calcBezier(
-        aGuessT, mX1, mX2
+        aGuessT,
+        mX1,
+        mX2
       ) - aX
 
       aGuessT -= currentX / currentSlope

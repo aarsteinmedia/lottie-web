@@ -14,8 +14,7 @@ import { ShapeModifier } from '@/utils/shapes/modifiers/ShapeModifier'
 
 export class RoundCornersModifier extends ShapeModifier {
   rd?: ValueProperty
-  override initModifierProperties(elem: ElementInterfaceIntersect,
-    data: Shape) {
+  override initModifierProperties(elem: ElementInterfaceIntersect, data: Shape) {
     this.getValue = this.processKeys
     this.rd = PropertyFactory.getProp(
       elem,
@@ -50,12 +49,10 @@ export class RoundCornersModifier extends ShapeModifier {
       currentV = path.v[i]
       currentO = path.o[i]
       currentI = path.i[i]
-      if (
-        currentV[0] === currentO[0]
+      if (currentV[0] === currentO[0]
         && currentV[1] === currentO[1]
         && currentV[0] === currentI[0]
-        && currentV[1] === currentI[1]
-      ) {
+        && currentV[1] === currentI[1]) {
         if ((i === 0 || i === len - 1) && !path.c) {
           clonedPath.setTripleAt(
             currentV[0],
@@ -88,7 +85,13 @@ export class RoundCornersModifier extends ShapeModifier {
           oX = vX - (vX - currentV[0]) * ROUND_CORNER
           oY = vY - (vY - currentV[1]) * ROUND_CORNER
           clonedPath.setTripleAt(
-            vX, vY, oX, oY, iX, iY, index
+            vX,
+            vY,
+            oX,
+            oY,
+            iX,
+            iY,
+            index
           )
           index++
 
@@ -108,7 +111,13 @@ export class RoundCornersModifier extends ShapeModifier {
           iX = vX - (vX - currentV[0]) * ROUND_CORNER
           iY = vY - (vY - currentV[1]) * ROUND_CORNER
           clonedPath.setTripleAt(
-            vX, vY, oX, oY, iX, iY, index
+            vX,
+            vY,
+            oX,
+            oY,
+            iX,
+            iY,
+            index
           )
           index++
         }

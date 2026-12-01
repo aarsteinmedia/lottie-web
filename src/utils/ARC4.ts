@@ -19,7 +19,9 @@ export class ARC4 {
   private _width: number
 
   constructor(
-    keyFromProps: number[], width: number, mask: number
+    keyFromProps: number[],
+    width: number,
+    mask: number
   ) {
     this._mask = mask
     this._width = width

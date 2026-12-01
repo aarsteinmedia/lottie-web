@@ -3,7 +3,9 @@ import type { Unzipped } from 'fflate'
 import type { LottieAsset } from '@/types'
 
 import {
-  getExt, isAudio, isImage,
+  getExt,
+  isAudio,
+  isImage,
   parseBase64
 } from '@/utils'
 import { IS_SERVER } from '@/utils/helpers/constants'

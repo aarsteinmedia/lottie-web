@@ -10,7 +10,9 @@ export class ExpressionValue extends BaseProperty {
   }
 
   constructor(
-    elementProp: BaseProperty, multFromProps?: number, type?: string
+    elementProp: BaseProperty,
+    multFromProps?: number,
+    type?: string
   ) {
     super()
     this.prop = elementProp

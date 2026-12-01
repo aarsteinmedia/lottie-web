@@ -35,10 +35,7 @@ const hasExt = (path?: string) => {
 /**
  * Exported functions.
  */
-export const debounce = <F extends (...args: Parameters<F>) => void>(
-    fn: F,
-    delay = 300
-  ): (...args: Parameters<F>) => void => {
+export const debounce = <F extends (...args: Parameters<F>) => void>(fn: F, delay = 300): (...args: Parameters<F>) => void => {
     let timeout: ReturnType<typeof setTimeout> | undefined
 
     return (...args: Parameters<F>) => {
@@ -71,7 +68,9 @@ export const debounce = <F extends (...args: Parameters<F>) => void>(
   })(),
 
   clamp = (
-    n: number, minFromProps = 0, maxFromProps = 100
+    n: number,
+    minFromProps = 0,
+    maxFromProps = 100
   ) => {
     let min = minFromProps,
       max = maxFromProps
@@ -98,8 +97,7 @@ export const debounce = <F extends (...args: Parameters<F>) => void>(
   /**
    * Download file, either SVG or dotLottie.
    */
-  download = (data: string | ArrayBuffer,
-    options?: DownloadOptions) => {
+  download = (data: string | ArrayBuffer, options?: DownloadOptions) => {
     const blob = new Blob([data], { type: options?.mimeType ?? '' }),
       filename = options?.name || createElementID(),
       dataURL = URL.createObjectURL(blob),
@@ -224,7 +222,9 @@ export const debounce = <F extends (...args: Parameters<F>) => void>(
   radToDeg = (rad: number) => rad / DEG_TO_RAD,
 
   rgbToHex = (
-    rVal: number, gVal: number, bVal: number
+    rVal: number,
+    gVal: number,
+    bVal: number
   ) => {
     const colorMap: string[] = []
     let hex

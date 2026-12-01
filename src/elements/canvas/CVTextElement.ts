@@ -70,7 +70,9 @@ export class CVTextElement extends TextElement {
     this.renderType = RendererType.Canvas
 
     this.initElement(
-      data, globalData, comp
+      data,
+      globalData,
+      comp
     )
   }
 
@@ -143,8 +145,7 @@ export class CVTextElement extends TextElement {
       }
       const shapes = shapeData.shapes?.[0]?.it ?? []
 
-      matrixHelper.scale(Number(documentData.finalSize) / 100,
-        Number(documentData.finalSize) / 100)
+      matrixHelper.scale(Number(documentData.finalSize) / 100, Number(documentData.finalSize) / 100)
       if (singleShape) {
         this.applyTextPropertiesToMatrix(
           documentData,
@@ -169,10 +170,13 @@ export class CVTextElement extends TextElement {
         for (k = 1; k < kLen; k++) {
           if (k === 1) {
             pathArr.push(matrixHelper.applyToX(
-              pathNodes.v[0]?.[0] ?? 0, pathNodes.v[0]?.[1] ?? 0, 0
-            ),
-            matrixHelper.applyToY(
-              pathNodes.v[0]?.[0] ?? 0, pathNodes.v[0]?.[1] ?? 0, 0
+              pathNodes.v[0]?.[0] ?? 0,
+              pathNodes.v[0]?.[1] ?? 0,
+              0
+            ), matrixHelper.applyToY(
+              pathNodes.v[0]?.[0] ?? 0,
+              pathNodes.v[0]?.[1] ?? 0,
+              0
             ))
           }
           pathArr.push(
@@ -187,16 +191,24 @@ export class CVTextElement extends TextElement {
               0
             ),
             matrixHelper.applyToX(
-              pathNodes.i[k]?.[0] ?? 0, pathNodes.i[k]?.[1] ?? 0, 0
+              pathNodes.i[k]?.[0] ?? 0,
+              pathNodes.i[k]?.[1] ?? 0,
+              0
             ),
             matrixHelper.applyToY(
-              pathNodes.i[k]?.[0] ?? 0, pathNodes.i[k]?.[1] ?? 0, 0
+              pathNodes.i[k]?.[0] ?? 0,
+              pathNodes.i[k]?.[1] ?? 0,
+              0
             ),
             matrixHelper.applyToX(
-              pathNodes.v[k]?.[0] ?? 0, pathNodes.v[k]?.[1] ?? 0, 0
+              pathNodes.v[k]?.[0] ?? 0,
+              pathNodes.v[k]?.[1] ?? 0,
+              0
             ),
             matrixHelper.applyToY(
-              pathNodes.v[k]?.[0] ?? 0, pathNodes.v[k]?.[1] ?? 0, 0
+              pathNodes.v[k]?.[0] ?? 0,
+              pathNodes.v[k]?.[1] ?? 0,
+              0
             )
           )
         }
@@ -212,16 +224,24 @@ export class CVTextElement extends TextElement {
             0
           ),
           matrixHelper.applyToX(
-            pathNodes.i[0]?.[0] ?? 0, pathNodes.i[0]?.[1] ?? 0, 0
+            pathNodes.i[0]?.[0] ?? 0,
+            pathNodes.i[0]?.[1] ?? 0,
+            0
           ),
           matrixHelper.applyToY(
-            pathNodes.i[0]?.[0] ?? 0, pathNodes.i[0]?.[1] ?? 0, 0
+            pathNodes.i[0]?.[0] ?? 0,
+            pathNodes.i[0]?.[1] ?? 0,
+            0
           ),
           matrixHelper.applyToX(
-            pathNodes.v[0]?.[0] ?? 0, pathNodes.v[0]?.[1] ?? 0, 0
+            pathNodes.v[0]?.[0] ?? 0,
+            pathNodes.v[0]?.[1] ?? 0,
+            0
           ),
           matrixHelper.applyToY(
-            pathNodes.v[0]?.[0] ?? 0, pathNodes.v[0]?.[1] ?? 0, 0
+            pathNodes.v[0]?.[0] ?? 0,
+            pathNodes.v[0]?.[1] ?? 0,
+            0
           )
         )
         commands[commandsCounter] = pathArr
@@ -280,8 +300,7 @@ export class CVTextElement extends TextElement {
     ; (this.globalData.renderer as CanvasRenderer | undefined)?.ctxMiterLimit(4)
 
     if (!this.data.singleShape) {
-      this.textAnimator.getMeasures(this.textProperty.currentData,
-        this.lettersChangedFlag)
+      this.textAnimator.getMeasures(this.textProperty.currentData, this.lettersChangedFlag)
     }
 
     let j,
@@ -389,5 +408,7 @@ export class CVTextElement extends TextElement {
 }
 
 mixin(
-  CVTextElement, CVBaseElement, canvasMethods
+  CVTextElement,
+  CVBaseElement,
+  canvasMethods
 )

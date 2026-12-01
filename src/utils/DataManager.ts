@@ -15,12 +15,10 @@ interface MessageData {
   payload?: unknown
   status: string
 }
-interface Processes {
-  [key: string]: {
-    onComplete: (data: AnimationData) => void
-    onError?: undefined | ((error?: unknown) => void)
-  }
-}
+interface Processes {[key: string]: {
+  onComplete: (data: AnimationData) => void
+  onError?: undefined | ((error?: unknown) => void)
+}}
 interface WorkerSelf {
   dataManager?: typeof DataFunctions
   postMessage: (data: MessageData) => void
@@ -61,80 +59,77 @@ const functionNotImplemented = 'Function not implemented.',
       throw new Error(functionNotImplemented)
     },
   },
-  _workerSelf: WorkerSelf = {
-    postMessage: (data: MessageData) => {
-      if (!workerProxy.onmessage) {
-        return
-      }
-      workerProxy.onmessage({
-        AT_TARGET: 2,
-        bubbles: false,
-        BUBBLING_PHASE: 3,
-        cancelable: false,
-        // eslint-disable-next-line @typescript-eslint/no-deprecated
-        cancelBubble: false,
-        CAPTURING_PHASE: 1,
-        composed: false,
-        composedPath: (): EventTarget[] => {
-          throw new Error(functionNotImplemented)
-        },
-        currentTarget: null,
-        data,
-        defaultPrevented: false,
-        eventPhase: 0,
-        // eslint-disable-next-line @typescript-eslint/no-deprecated
-        initEvent: (
-          _type: string,
-          _bubbles?: boolean,
-          _cancelable?: boolean
-        ): void => {
-          throw new Error(functionNotImplemented)
-        },
-        // eslint-disable-next-line @typescript-eslint/no-deprecated
-        initMessageEvent: (
-          _type: string,
-          _bubbles?: boolean,
-          _cancelable?: boolean,
-          _data?: unknown,
-          _origin?: string,
-          _lastEventId?: string,
-          _source?: MessageEventSource | null,
-          _ports?: MessagePort[]
-        ): void => {
-          throw new Error(functionNotImplemented)
-        },
-        isTrusted: false,
-        lastEventId: '',
-        NONE: 0,
-        origin: '',
-        ports: [],
-        preventDefault: (): void => {
-          throw new Error(functionNotImplemented)
-        },
-        // eslint-disable-next-line @typescript-eslint/no-deprecated
-        returnValue: false,
-        source: null,
-        // eslint-disable-next-line @typescript-eslint/no-deprecated
-        srcElement: null,
-        stopImmediatePropagation: (): void => {
-          throw new Error(functionNotImplemented)
-        },
-        stopPropagation: (): void => {
-          throw new Error(functionNotImplemented)
-        },
-        target: null,
-        timeStamp: 0,
-        type: '',
-      })
-    },
-  },
+  _workerSelf: WorkerSelf = {postMessage: (data: MessageData) => {
+    if (!workerProxy.onmessage) {
+      return
+    }
+    workerProxy.onmessage({
+      AT_TARGET: 2,
+      bubbles: false,
+      BUBBLING_PHASE: 3,
+      cancelable: false,
+      // eslint-disable-next-line @typescript-eslint/no-deprecated
+      cancelBubble: false,
+      CAPTURING_PHASE: 1,
+      composed: false,
+      composedPath: (): EventTarget[] => {
+        throw new Error(functionNotImplemented)
+      },
+      currentTarget: null,
+      data,
+      defaultPrevented: false,
+      eventPhase: 0,
+      // eslint-disable-next-line @typescript-eslint/no-deprecated
+      initEvent: (
+        _type: string,
+        _bubbles?: boolean,
+        _cancelable?: boolean
+      ): void => {
+        throw new Error(functionNotImplemented)
+      },
+      // eslint-disable-next-line @typescript-eslint/no-deprecated
+      initMessageEvent: (
+        _type: string,
+        _bubbles?: boolean,
+        _cancelable?: boolean,
+        _data?: unknown,
+        _origin?: string,
+        _lastEventId?: string,
+        _source?: MessageEventSource | null,
+        _ports?: MessagePort[]
+      ): void => {
+        throw new Error(functionNotImplemented)
+      },
+      isTrusted: false,
+      lastEventId: '',
+      NONE: 0,
+      origin: '',
+      ports: [],
+      preventDefault: (): void => {
+        throw new Error(functionNotImplemented)
+      },
+      // eslint-disable-next-line @typescript-eslint/no-deprecated
+      returnValue: false,
+      source: null,
+      // eslint-disable-next-line @typescript-eslint/no-deprecated
+      srcElement: null,
+      stopImmediatePropagation: (): void => {
+        throw new Error(functionNotImplemented)
+      },
+      stopPropagation: (): void => {
+        throw new Error(functionNotImplemented)
+      },
+      target: null,
+      timeStamp: 0,
+      type: '',
+    })
+  }},
   processes: Processes = {}
 let workerInstance: Worker | undefined
 
 function createWorker(fn: (e: WorkerEvent) => unknown): Worker {
   if (!IS_SERVER && getWebWorker()) {
-    const blob = new Blob(['var _workerSelf = self; self.onmessage = ', fn.toString()],
-      { type: 'text/javascript' })
+    const blob = new Blob(['var _workerSelf = self; self.onmessage = ', fn.toString()], { type: 'text/javascript' })
     const url = URL.createObjectURL(blob)
 
     return new Worker(url)
@@ -213,7 +208,9 @@ function setupWorker() {
 
   workerInstance.onmessage = ({ data }) => {
     const {
-        id, payload, status
+        id,
+        payload,
+        status
       } = data as {
         id: string
         status: string
@@ -233,8 +230,7 @@ function setupWorker() {
   }
 }
 
-function createProcess(onComplete: (data: AnimationData) => void,
-  onError?: (error?: unknown) => void) {
+function createProcess(onComplete: (data: AnimationData) => void, onError?: (error?: unknown) => void) {
   _counterId++
   const id = `processId_${_counterId}`
 

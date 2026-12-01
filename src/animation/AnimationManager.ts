@@ -53,7 +53,9 @@ export function goToAndStop(
 ) {
   for (let i = 0; i < len; i++) {
     registeredAnimations[i]?.animation.goToAndStop(
-      value, isFrame, animation
+      value,
+      isFrame,
+      animation
     )
   }
 }
@@ -91,8 +93,7 @@ export function play(animation?: string) {
   }
 }
 
-export function registerAnimation(element: HTMLElement | null,
-  animationData?: AnimationData) {
+export function registerAnimation(element: HTMLElement | null, animationData?: AnimationData) {
   try {
     if (!element) {
       return null
@@ -100,10 +101,8 @@ export function registerAnimation(element: HTMLElement | null,
     let i = 0
 
     while (i < len) {
-      if (
-        registeredAnimations[i]?.elem === element
-        && registeredAnimations[i]?.elem !== null
-      ) {
+      if (registeredAnimations[i]?.elem === element
+        && registeredAnimations[i]?.elem !== null) {
         return registeredAnimations[i]?.animation
       }
       i++

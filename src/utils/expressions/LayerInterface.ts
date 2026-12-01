@@ -1,7 +1,9 @@
 import type { CVMaskElement } from '@/elements/canvas/CVMaskElement'
 import type { MaskElement } from '@/elements/MaskElement'
 import type {
-  ElementInterfaceIntersect, ExpressionInterface, SourceRect
+  ElementInterfaceIntersect,
+  ExpressionInterface,
+  SourceRect
 } from '@/types'
 import type { GroupEffectInterface } from '@/utils/expressions/EffectInterface'
 import type { ShapeExpressionInterface } from '@/utils/expressions/shapes/ShapeInterface'
@@ -63,7 +65,11 @@ export class LayerExpressionInterface {
 
     this.transformInterface = new TransformExpressionInterface(elem.finalTransform.mProp)
     const {
-      anchorPoint, opacity, position, rotation, scale
+      anchorPoint,
+      opacity,
+      position,
+      rotation,
+      scale
     } = this.transformInterface
 
     this.anchor_point = anchorPoint
@@ -94,7 +100,9 @@ export class LayerExpressionInterface {
     }
 
     return matrix.applyToPointArray(
-      arr[0] ?? 0, arr[1] ?? 0, arr[2] ?? 0
+      arr[0] ?? 0,
+      arr[1] ?? 0,
+      arr[2] ?? 0
     )
   }
 

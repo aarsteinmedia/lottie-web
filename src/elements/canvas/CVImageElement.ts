@@ -36,7 +36,9 @@ export class CVImageElement extends CVBaseElement {
 
     this.img = globalData.imageLoader.getAsset(this.assetData) as HTMLCanvasElement
     this.initElement(
-      data, globalData, comp
+      data,
+      globalData,
+      comp
     )
   }
 
@@ -47,13 +49,11 @@ export class CVImageElement extends CVBaseElement {
     if (!this.globalData) {
       throw new Error(`${this.constructor.name}: globalData is not implemented`)
     }
-    if (
-      !this.img.width
+    if (!this.img.width
       || !(
         this.assetData.w !== this.img.width
         || this.assetData.h !== this.img.height
-      )
-    ) {
+      )) {
       return
     }
     const canvas = createTag<HTMLCanvasElement>('canvas')
@@ -70,10 +70,8 @@ export class CVImageElement extends CVBaseElement {
       = this.assetData.pr
         || this.globalData.renderConfig?.imagePreserveAspectRatio
 
-    if (
-      (imgRel > canvasRel && par === PreserveAspectRatio.Cover)
-      || (imgRel < canvasRel && par !== PreserveAspectRatio.Cover)
-    ) {
+    if ((imgRel > canvasRel && par === PreserveAspectRatio.Cover)
+      || (imgRel < canvasRel && par !== PreserveAspectRatio.Cover)) {
       heightCrop = imgH
       widthCrop = heightCrop * canvasRel
     }
@@ -101,15 +99,21 @@ export class CVImageElement extends CVBaseElement {
 
   override renderInnerContent() {
     this.canvasContext?.drawImage(
-      this.img, 0, 0
+      this.img,
+      0,
+      0
     )
   }
 }
 
 mixin(
-  CVImageElement, SVGShapeElement, svgShapeMethods
+  CVImageElement,
+  SVGShapeElement,
+  svgShapeMethods
 )
 
 mixin(
-  CVImageElement, ImageElement, imageMethods
+  CVImageElement,
+  ImageElement,
+  imageMethods
 )

@@ -71,11 +71,9 @@ export const extendPrototype = (sources: Constructor[], destination: Constructor
         properties = Object.getOwnPropertyNames(sourcePrototype)
 
       for (let j = 0; j < properties.length; j++) {
-        if (
-          properties[j] === 'constructor'
+        if (properties[j] === 'constructor'
           || combinedPrototypes.some(({ prop }) => prop === properties[j])
-          || destinationProperties.includes(properties[j] ?? '')
-        ) {
+          || destinationProperties.includes(properties[j] ?? '')) {
           continue
         }
         combinedPrototypes.push({

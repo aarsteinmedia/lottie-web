@@ -15,46 +15,46 @@ import { createSizedArray } from '@/utils/helpers/arrays'
 import PropertyFactory from '@/utils/PropertyFactory'
 
 const rendererMethods = [
-  'addPendingElement',
-  'buildAllItems',
-  'buildElementParenting',
-  'buildItem',
-  'checkLayers',
-  'checkPendingElements',
-  'configAnimation',
-  'createAudio',
-  'createCamera',
-  'createFootage',
-  'createImage',
-  'createItem',
-  'createNull',
-  'createShape',
-  'createSolid',
-  'createText',
-  'ctxFill',
-  'ctxFillRect',
-  'ctxFillStyle',
-  'ctxLineCap',
-  'ctxLineJoin',
-  'ctxLineWidth',
-  'ctxMiterLimit',
-  'ctxOpacity',
-  'ctxStroke',
-  'ctxStrokeStyle',
-  'ctxTransform',
-  'getElementById',
-  'getElementByPath',
-  'includeLayers',
-  'initItems',
-  'reset',
-  'restore',
-  'save',
-  'searchExtraCompositions',
-  'setProjectInterface',
-  'setupGlobalData',
-  'syncDevicePixelRatio',
-  'updateContainerSize',
-] as const satisfies readonly (keyof CanvasRendererBase)[],
+    'addPendingElement',
+    'buildAllItems',
+    'buildElementParenting',
+    'buildItem',
+    'checkLayers',
+    'checkPendingElements',
+    'configAnimation',
+    'createAudio',
+    'createCamera',
+    'createFootage',
+    'createImage',
+    'createItem',
+    'createNull',
+    'createShape',
+    'createSolid',
+    'createText',
+    'ctxFill',
+    'ctxFillRect',
+    'ctxFillStyle',
+    'ctxLineCap',
+    'ctxLineJoin',
+    'ctxLineWidth',
+    'ctxMiterLimit',
+    'ctxOpacity',
+    'ctxStroke',
+    'ctxStrokeStyle',
+    'ctxTransform',
+    'getElementById',
+    'getElementByPath',
+    'includeLayers',
+    'initItems',
+    'reset',
+    'restore',
+    'save',
+    'searchExtraCompositions',
+    'setProjectInterface',
+    'setupGlobalData',
+    'syncDevicePixelRatio',
+    'updateContainerSize',
+  ] as const satisfies readonly (keyof CanvasRendererBase)[],
   canvasMethods = [
     'clearCanvas',
     'createContainerElements',
@@ -89,7 +89,9 @@ export class CVCompElement extends CompElement {
     this.layers = data.layers as LottieLayer[]
     this.elements = createSizedArray(this.layers.length)
     this.initElement(
-      data, globalData, comp
+      data,
+      globalData,
+      comp
     )
     this.tm = (
       data.tm
@@ -110,7 +112,9 @@ export class CVCompElement extends CompElement {
     }
 
     return new CVCompElement(
-      data, this.globalData, this
+      data,
+      this.globalData,
+      this
     )
   }
 
@@ -141,8 +145,13 @@ export class CVCompElement extends CompElement {
     }
 
     const {
+
+      canvasContext: ctx,
       // eslint-disable-next-line @typescript-eslint/naming-convention
-      canvasContext: ctx, completeLayers, data, elements, layers
+      completeLayers,
+      data,
+      elements,
+      layers
     } = this
 
     if (!ctx) {
@@ -165,8 +174,12 @@ export class CVCompElement extends CompElement {
 }
 
 mixin(
-  CVCompElement, CanvasRendererBase, rendererMethods
+  CVCompElement,
+  CanvasRendererBase,
+  rendererMethods
 )
 mixin(
-  CVCompElement, CVBaseElement, canvasMethods
+  CVCompElement,
+  CVBaseElement,
+  canvasMethods
 )

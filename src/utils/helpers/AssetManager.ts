@@ -16,8 +16,7 @@ function createLumaSvgFilter() {
   fil.id = id
   matrix.setAttribute('type', 'matrix')
   matrix.setAttribute('color-interpolation-filters', 'sRGB')
-  matrix.setAttribute('values',
-    '0.3, 0.3, 0.3, 0, 0, 0.3, 0.3, 0.3, 0, 0, 0.3, 0.3, 0.3, 0, 0, 0.3, 0.3, 0.3, 0, 0')
+  matrix.setAttribute('values', '0.3, 0.3, 0.3, 0, 0, 0.3, 0.3, 0.3, 0, 0, 0.3, 0.3, 0.3, 0, 0, 0.3, 0.3, 0.3, 0, 0')
   fil.appendChild(matrix)
   _svg.appendChild(fil)
   _svg.id = `${id}_svg`
@@ -40,7 +39,10 @@ function loadLumaCanvas() {
     lumaBufferCtx.filter = `url(#${id})`
     lumaBufferCtx.fillStyle = 'rgba(0,0,0,0)'
     lumaBufferCtx.fillRect(
-      0, 0, 1, 1
+      0,
+      0,
+      1,
+      1
     )
   }
 }

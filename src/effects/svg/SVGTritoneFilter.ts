@@ -20,8 +20,7 @@ export class SVGTritoneFilter {
 
     feColorMatrix.setAttribute('type', 'matrix')
     feColorMatrix.setAttribute('color-interpolation-filters', 'linearRGB')
-    feColorMatrix.setAttribute('values',
-      '0.3333 0.3333 0.3333 0 0 0.3333 0.3333 0.3333 0 0 0.3333 0.3333 0.3333 0 0 0 0 0 1 0')
+    feColorMatrix.setAttribute('values', '0.3333 0.3333 0.3333 0 0 0.3333 0.3333 0.3333 0 0 0.3333 0.3333 0.3333 0 0 0 0 0 1 0')
     filter.appendChild(feColorMatrix)
     const feComponentTransfer = createNS<SVGFEComponentTransferElement>('feComponentTransfer')
 
@@ -47,9 +46,8 @@ export class SVGTritoneFilter {
   }
 
   renderFrame(forceRender?: boolean) {
-    if (
-      !forceRender && !this.filterManager._mdf // ||
-      // !this.filterManager.effectElements
+    if (!forceRender && !this.filterManager._mdf // ||
+    // !this.filterManager.effectElements
     ) {
       return
     }

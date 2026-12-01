@@ -1,5 +1,7 @@
 import {
-  describe, expect, test
+  describe,
+  expect,
+  test
 } from 'vitest'
 
 import {
@@ -25,16 +27,24 @@ describe('utils', () => {
 
   test('clamps values and swaps inverted bounds', () => {
     expect(clamp(
-      5, 0, 10
+      5,
+      0,
+      10
     )).toBe(5)
     expect(clamp(
-      -1, 0, 10
+      -1,
+      0,
+      10
     )).toBe(0)
     expect(clamp(
-      15, 0, 10
+      15,
+      0,
+      10
     )).toBe(10)
     expect(clamp(
-      5, 10, 0
+      5,
+      10,
+      0
     )).toBe(5)
   })
 

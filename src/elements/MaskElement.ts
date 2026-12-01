@@ -12,7 +12,9 @@ import type { ShapePath } from '@/utils/shapes/ShapePath'
 
 import { createElementID } from '@/utils'
 import {
-  MaskMode, MatteModeName, ShapePropertyType
+  MaskMode,
+  MatteModeName,
+  ShapePropertyType
 } from '@/utils/enums'
 import { createSizedArray } from '@/utils/helpers/arrays'
 import { getLocationHref } from '@/utils/helpers/locationHref'
@@ -57,20 +59,16 @@ export class MaskElement {
       maskRef = 'clip-path'
 
     for (let i = 0; i < this.masksProperties.length; i++) {
-      if (
-        (properties[i]?.mode !== MaskMode.Add && properties[i]?.mode !== MaskMode.None)
+      if ((properties[i]?.mode !== MaskMode.Add && properties[i]?.mode !== MaskMode.None)
         || properties[i]?.inv
         || properties[i]?.o?.k !== 100
-        || properties[i]?.o?.x
-      ) {
+        || properties[i]?.o?.x) {
         maskType = 'mask'
         maskRef = 'mask'
       }
 
-      if (
-        (properties[i]?.mode === MaskMode.Subtract || properties[i]?.mode === MaskMode.Intersect)
-        && count === 0
-      ) {
+      if ((properties[i]?.mode === MaskMode.Subtract || properties[i]?.mode === MaskMode.Intersect)
+        && count === 0) {
         rect = createNS<SVGRectElement>('rect')
         rect.setAttribute('fill', '#ffffff')
         rect.setAttribute('width', `${Number(this.element.comp?.data?.w)}`)
@@ -106,8 +104,7 @@ export class MaskElement {
       }
       count++
 
-      path.setAttribute('fill',
-        properties[i]?.mode === MaskMode.Subtract ? '#000000' : '#ffffff')
+      path.setAttribute('fill', properties[i]?.mode === MaskMode.Subtract ? '#000000' : '#ffffff')
       path.setAttribute('clip-rule', 'nonzero')
       let filterID
 
@@ -135,8 +132,7 @@ export class MaskElement {
         feMorph.setAttribute('radius', '0')
         expander.appendChild(feMorph)
         defs.appendChild(expander)
-        path.setAttribute('stroke',
-          properties[i]?.mode === MaskMode.Subtract ? '#000000' : '#ffffff')
+        path.setAttribute('stroke', properties[i]?.mode === MaskMode.Subtract ? '#000000' : '#ffffff')
       }
 
       // TODO: move this to a factory or to a constructor
@@ -185,7 +181,9 @@ export class MaskElement {
           this.element
         ) as ValueProperty,
         prop: ShapePropertyFactory.getShapeProp(
-          this.element, properties[i], 3
+          this.element,
+          properties[i],
+          3
         ),
       }
 
@@ -208,8 +206,7 @@ export class MaskElement {
 
     if (count > 0) {
       this.maskElement.id = layerId
-      this.element.maskedElement?.setAttribute(maskRef,
-        `url(${getLocationHref()}#${layerId})`)
+      this.element.maskedElement?.setAttribute(maskRef, `url(${getLocationHref()}#${layerId})`)
       defs.appendChild(this.maskElement)
     }
     if (this.viewData.length > 0) {
@@ -237,11 +234,16 @@ export class MaskElement {
   }
 
   drawPath(
-    pathData: null | Shape | MaskShape, pathNodes: ShapePath, viewData: ViewData
+    pathData: null | Shape | MaskShape,
+    pathNodes: ShapePath,
+    viewData: ViewData
   ) {
     const len = pathNodes._length,
       pathString = buildShapeString(
-        pathNodes, len, pathNodes.c, this._identityMat
+        pathNodes,
+        len,
+        pathNodes.c,
+        this._identityMat
       )
 
     if (viewData.lastPath !== pathString) {
@@ -279,26 +281,20 @@ export class MaskElement {
         )
       }
       if (this.viewData[i]?.op._mdf || frame) {
-        this.viewData[i]?.elem.setAttribute('fill-opacity',
-          `${this.viewData[i]?.op.v ?? 1}`)
+        this.viewData[i]?.elem.setAttribute('fill-opacity', `${this.viewData[i]?.op.v ?? 1}`)
       }
       if (this.masksProperties[i]?.mode === MaskMode.None) {
         continue
       }
-      if (
-        this.viewData[i]?.invRect
+      if (this.viewData[i]?.invRect
         && (this.element.finalTransform?.mProp._mdf || frame)
-        && finalMat
-      ) {
-        this.viewData[i]?.invRect?.setAttribute('transform',
-          finalMat.getInverseMatrix().to2dCSS())
+        && finalMat) {
+        this.viewData[i]?.invRect?.setAttribute('transform', finalMat.getInverseMatrix().to2dCSS())
       }
       const storedData = this.storedData[i]
 
-      if (
-        !storedData.x
-        || !(storedData.x._mdf || frame)
-      ) {
+      if (!storedData.x
+        || !(storedData.x._mdf || frame)) {
         continue
       }
       const feMorph = storedData.expan
@@ -306,8 +302,7 @@ export class MaskElement {
       if (storedData.x.v < 0) {
         if (storedData.lastOperator !== 'erode') {
           storedData.lastOperator = 'erode'
-          storedData.elem.setAttribute('filter',
-            `url(${getLocationHref()}#${storedData.filterId})`)
+          storedData.elem.setAttribute('filter', `url(${getLocationHref()}#${storedData.filterId})`)
         }
         feMorph?.setAttribute('radius', `${-storedData.x.v}`)
         continue
@@ -316,8 +311,7 @@ export class MaskElement {
         storedData.lastOperator = 'dilate'
         storedData.elem.removeAttribute('filter')
       }
-      storedData.elem.setAttribute('stroke-width',
-        `${storedData.x.v * 2}`)
+      storedData.elem.setAttribute('stroke-width', `${storedData.x.v * 2}`)
     }
   }
 }

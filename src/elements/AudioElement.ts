@@ -35,7 +35,9 @@ export class AudioElement extends RenderableElement {
     this.initRenderable()
     this.assetData = globalData.getAssetData(data.refId) ?? null
     this.initBaseData(
-      data, globalData, comp
+      data,
+      globalData,
+      comp
     )
     const assetPath = this.globalData?.getAssetsPath(this.assetData)
 
@@ -54,9 +56,7 @@ export class AudioElement extends RenderableElement {
     ) as ValueProperty
     this.lv = PropertyFactory.getProp(
       this as unknown as ElementInterfaceIntersect,
-      (data.au?.lv ?? { k: [100] }) as VectorProperty<
-        number[]
-      >,
+      (data.au?.lv ?? { k: [100] }) as VectorProperty<number[]>,
       1,
       0.01,
       this as unknown as ElementInterfaceIntersect
@@ -115,11 +115,9 @@ export class AudioElement extends RenderableElement {
       return
     }
 
-    if (
-      !this.audio.playing()
+    if (!this.audio.playing()
       || Math.abs(this._currentTime / Number(this.globalData?.frameRate)
-        - this.audio.seek()) > 0.1
-    ) {
+        - this.audio.seek()) > 0.1) {
       this.audio.seek(this._currentTime / Number(this.globalData?.frameRate))
     }
   }

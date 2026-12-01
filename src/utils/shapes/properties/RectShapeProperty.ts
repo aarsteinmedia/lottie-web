@@ -1,5 +1,8 @@
 import type {
-  ElementInterfaceIntersect, MaskShape, Shape, VectorProperty
+  ElementInterfaceIntersect,
+  MaskShape,
+  Shape,
+  VectorProperty
 } from '@/types'
 import type { MultiDimensionalProperty } from '@/utils/properties/MultiDimensionalProperty'
 import type { ValueProperty } from '@/utils/properties/ValueProperty'
@@ -73,7 +76,9 @@ export class RectShapeProperty extends ShapeBaseProperty {
       v0 = this.s.v[0] / 2,
       v1 = this.s.v[1] / 2,
       round = Math.min(
-        v0, v1, this.r.v
+        v0,
+        v1,
+        this.r.v
       ),
       cPoint = round * (1 - ROUND_CORNER)
 

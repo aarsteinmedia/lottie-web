@@ -1,14 +1,14 @@
 import type {
-  ElementInterfaceIntersect, Vector2, VectorProperty
+  ElementInterfaceIntersect,
+  Vector2,
+  VectorProperty
 } from '@/types'
 
 import { ArrayType, PropType } from '@/utils/enums'
 import { createTypedArray } from '@/utils/helpers/arrays'
 import { BaseProperty } from '@/utils/properties/BaseProperty'
 
-export class MultiDimensionalProperty<
-  T extends number[] = Vector2,
-> extends BaseProperty {
+export class MultiDimensionalProperty<T extends number[] = Vector2> extends BaseProperty {
   override v: T
   constructor(
     elem: ElementInterfaceIntersect,

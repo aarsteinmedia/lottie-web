@@ -53,7 +53,9 @@ export abstract class SVGRendererBase extends BaseRenderer {
     }
 
     const {
-      elements, globalData, layers
+      elements,
+      globalData,
+      layers
     } = this
 
     if (elements[pos] || layers[pos]?.ty === LayerType.None) {
@@ -81,11 +83,9 @@ export abstract class SVGRendererBase extends BaseRenderer {
       if (elementIndex === -1) {
         return
       }
-      if (
-        !elements[elementIndex]
+      if (!elements[elementIndex]
         || elements[elementIndex]
-        === (true as unknown as ElementInterfaceIntersect)
-      ) {
+        === (true as unknown as ElementInterfaceIntersect)) {
         this.buildItem(elementIndex)
         this.addPendingElement(element)
 
@@ -141,8 +141,7 @@ export abstract class SVGRendererBase extends BaseRenderer {
 
       this.svgElement.setAttribute('xmlns', NAMESPACE_SVG)
       if (this.renderConfig.viewBoxSize) {
-        this.svgElement.setAttribute('viewBox',
-          this.renderConfig.viewBoxSize)
+        this.svgElement.setAttribute('viewBox', this.renderConfig.viewBoxSize)
       }
       else {
         this.svgElement.setAttribute('viewBox', `0 0 ${animData.w} ${animData.h}`)
@@ -172,12 +171,10 @@ export abstract class SVGRendererBase extends BaseRenderer {
         this.svgElement.id = this.renderConfig.id
       }
       if (this.renderConfig.focusable !== undefined) {
-        this.svgElement.setAttribute('focusable',
-          `${this.renderConfig.focusable}`)
+        this.svgElement.setAttribute('focusable', `${this.renderConfig.focusable}`)
       }
       if (this.renderConfig.preserveAspectRatio) {
-        this.svgElement.setAttribute('preserveAspectRatio',
-          this.renderConfig.preserveAspectRatio)
+        this.svgElement.setAttribute('preserveAspectRatio', this.renderConfig.preserveAspectRatio)
       }
 
       this.animationItem.wrapper?.appendChild(this.svgElement)
@@ -199,8 +196,7 @@ export abstract class SVGRendererBase extends BaseRenderer {
 
       maskElement.id = maskId
       maskElement.appendChild(rect)
-      this.layerElement?.setAttribute('clip-path',
-        `url(${getLocationHref()}#${maskId})`)
+      this.layerElement?.setAttribute('clip-path', `url(${getLocationHref()}#${maskId})`)
 
       defs.appendChild(maskElement)
       this.layers = animData.layers
@@ -300,11 +296,9 @@ export abstract class SVGRendererBase extends BaseRenderer {
 
   renderFrame(numFromProps?: number | false) {
     try {
-      if (
-        !this.globalData
+      if (!this.globalData
         || this.renderedFrame === numFromProps
-        || this.destroyed
-      ) {
+        || this.destroyed) {
         return
       }
       let num = numFromProps

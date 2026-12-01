@@ -1,5 +1,9 @@
 import type {
-  Caching, ElementInterfaceIntersect, Keyframe, Vector2, VectorProperty
+  Caching,
+  ElementInterfaceIntersect,
+  Keyframe,
+  Vector2,
+  VectorProperty
 } from '@/types'
 
 import { pointOnLine2D, pointOnLine3D } from '@/utils/Bezier'
@@ -7,9 +11,7 @@ import { ArrayType, PropType } from '@/utils/enums'
 import { createTypedArray } from '@/utils/helpers/arrays'
 import { BaseProperty } from '@/utils/properties/BaseProperty'
 
-export class KeyframeMultidimensionalProperty<
-  T extends number[] = Vector2,
-> extends BaseProperty {
+export class KeyframeMultidimensionalProperty<T extends number[] = Vector2> extends BaseProperty {
   override pv: T
   override v: T
 
@@ -34,61 +36,62 @@ export class KeyframeMultidimensionalProperty<
       e = data.k[i + 1]?.s as number[]
       to = data.k[i]?.to as number[]
       ti = data.k[i]?.ti as number[]
-      if (
-        (s.length === 2
-          && !(s[0] === e[0] && s[1] === e[1])
-          && pointOnLine2D(
-            s[0] ?? 0, s[1] ?? 0, e[0] ?? 0, e[1] ?? 0, (s[0] ?? 0) + (to[0] ?? 0), (s[1] ?? 0) + (to[1] ?? 0)
-          )
-          && pointOnLine2D(
+      if ((s.length === 2
+        && !(s[0] === e[0] && s[1] === e[1])
+        && pointOnLine2D(
+          s[0] ?? 0,
+          s[1] ?? 0,
+          e[0] ?? 0,
+          e[1] ?? 0,
+          (s[0] ?? 0) + (to[0] ?? 0),
+          (s[1] ?? 0) + (to[1] ?? 0)
+        )
+        && pointOnLine2D(
+          s[0] ?? 0,
+          s[1] ?? 0,
+          e[0] ?? 0,
+          e[1] ?? 0,
+          (e[0] ?? 0) + (ti[0] ?? 0),
+          (e[1] ?? 0) + (ti[1] ?? 0)
+        ))
+        || (s.length === 3
+          && !(s[0] === e[0] && s[1] === e[1] && s[2] === e[2])
+          && pointOnLine3D(
             s[0] ?? 0,
             s[1] ?? 0,
+            s[2] ?? 0,
             e[0] ?? 0,
             e[1] ?? 0,
+            e[2] ?? 0,
+            (s[0] ?? 0) + (to[0] ?? 0),
+            (s[1] ?? 0) + (to[1] ?? 0),
+            (s[2] ?? 0) + (to[2] ?? 0)
+          )
+          && pointOnLine3D(
+            s[0] ?? 0,
+            s[1] ?? 0,
+            s[2] ?? 0,
+            e[0] ?? 0,
+            e[1] ?? 0,
+            e[2] ?? 0,
             (e[0] ?? 0) + (ti[0] ?? 0),
-            (e[1] ?? 0) + (ti[1] ?? 0)
-          ))
-          || (s.length === 3
-            && !(s[0] === e[0] && s[1] === e[1] && s[2] === e[2])
-            && pointOnLine3D(
-              s[0] ?? 0,
-              s[1] ?? 0,
-              s[2] ?? 0,
-              e[0] ?? 0,
-              e[1] ?? 0,
-              e[2] ?? 0,
-              (s[0] ?? 0) + (to[0] ?? 0),
-              (s[1] ?? 0) + (to[1] ?? 0),
-              (s[2] ?? 0) + (to[2] ?? 0)
-            )
-            && pointOnLine3D(
-              s[0] ?? 0,
-              s[1] ?? 0,
-              s[2] ?? 0,
-              e[0] ?? 0,
-              e[1] ?? 0,
-              e[2] ?? 0,
-              (e[0] ?? 0) + (ti[0] ?? 0),
-              (e[1] ?? 0) + (ti[1] ?? 0),
-              (e[2] ?? 0) + (ti[2] ?? 0)
-            ))
-      ) {
+            (e[1] ?? 0) + (ti[1] ?? 0),
+            (e[2] ?? 0) + (ti[2] ?? 0)
+          ))) {
         data.k[i].to = null
         data.k[i].ti = null
       }
-      if (
-        s[0] === e[0]
+      if (s[0] === e[0]
         && s[1] === e[1]
         && to[0] === 0
         && to[1] === 0
         && ti[0] === 0
         && ti[1] === 0 && (
-          s.length === 2
-          || (s[2] === e[2]
-            && to[2] === 0
-            && ti[2] === 0)
-        )
-      ) {
+        s.length === 2
+        || (s[2] === e[2]
+          && to[2] === 0
+          && ti[2] === 0)
+      )) {
         data.k[i].to = null
         data.k[i].ti = null
       }

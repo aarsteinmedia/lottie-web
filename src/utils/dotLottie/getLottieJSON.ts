@@ -1,9 +1,13 @@
 import {
-  strFromU8, unzip as unzipOrg, type Unzipped
+  strFromU8,
+  unzip as unzipOrg,
+  type Unzipped
 } from 'fflate'
 
 import type {
-  AnimationData, LottieManifest, Shape
+  AnimationData,
+  LottieManifest,
+  Shape
 } from '@/types'
 
 import { resolveAssets } from '@/utils/dotLottie/resolveAssets'
@@ -17,15 +21,14 @@ interface ExpressionProp {
 const unzip = async (resp: Response): Promise<Unzipped> => {
     const u8 = new Uint8Array(await resp.arrayBuffer()),
       unzipped = await new Promise<Unzipped>((resolve, reject) => {
-        unzipOrg(u8,
-          (err, file) => {
-            if (err) {
-              reject(err)
+        unzipOrg(u8, (err, file) => {
+          if (err) {
+            reject(err)
 
-              return
-            }
-            resolve(file)
-          })
+            return
+          }
+          resolve(file)
+        })
       })
 
     return unzipped
@@ -48,12 +51,12 @@ const unzip = async (resp: Response): Promise<Unzipped> => {
   prepareString = (str: string) =>
     str
       .replaceAll(new RegExp(/"""/, 'g'), '""')
-      // .replaceAll(/(["'])(.*?)\1/g, (
-      //   _match, quote: string, content: string
-      // ) => {
-      //   // Avoid aggressive sanitization here — it mangled text layers and expressions.
-      //   return `${quote}${content}${quote}`
-      // })
+// .replaceAll(/(["'])(.*?)\1/g, (
+//   _match, quote: string, content: string
+// ) => {
+//   // Avoid aggressive sanitization here — it mangled text layers and expressions.
+//   return `${quote}${content}${quote}`
+// })
 
 export async function getLottieJSON(resp: Response) {
   const unzipped = await unzip(resp),

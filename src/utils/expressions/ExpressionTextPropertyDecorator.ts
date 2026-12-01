@@ -8,7 +8,9 @@ function searchExpressions(this: TextProperty) {
   if (this.data.d?.x) {
     // @ts-expect-error
     this.calculateExpression = ExpressionManager.initiateExpression.bind(this as unknown as KeyframeValueProperty)(
-      this.elem, this.data.d as unknown as ExpressionProperty, this as unknown as KeyframeValueProperty
+      this.elem,
+      this.data.d as unknown as ExpressionProperty,
+      this as unknown as KeyframeValueProperty
     )
     // @ts-expect-error
     this.addEffect(this.getExpressionValue.bind(this))

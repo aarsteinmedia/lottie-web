@@ -1,7 +1,11 @@
 /* eslint-disable @typescript-eslint/naming-convention */
 import type {
   Cartesian3D,
-  ElementInterfaceIntersect, ExpressionProperty, ExpressionReturn, Shape, Vector2,
+  ElementInterfaceIntersect,
+  ExpressionProperty,
+  ExpressionReturn,
+  Shape,
+  Vector2,
   Vector3,
   Vector4,
 } from '@/types'
@@ -26,7 +30,9 @@ import {
 import BezierFactory from '@/utils/BezierFactory'
 import BMMath from '@/utils/BMMath'
 import {
-  ArrayType, LayerType, PropType
+  ArrayType,
+  LayerType,
+  PropType
 } from '@/utils/enums'
 import { createTypedArray } from '@/utils/helpers/arrays'
 import shapePool from '@/utils/pooling/ShapePool'
@@ -68,19 +74,33 @@ const $bm_div = div,
   add = sum,
 
   easeInBez = BezierFactory.getBezierEasing(
-    0.333, 0, 0.833, 0.833, 'easeIn'
+    0.333,
+    0,
+    0.833,
+    0.833,
+    'easeIn'
   ).get,
 
   easeInOutBez = BezierFactory.getBezierEasing(
-    0.33, 0, 0.667, 1, 'easeInOut'
+    0.33,
+    0,
+    0.667,
+    1,
+    'easeInOut'
   ).get,
 
   easeOutBez = BezierFactory.getBezierEasing(
-    0.167, 0.167, 0.667, 1, 'easeOut'
+    0.167,
+    0.167,
+    0.667,
+    1,
+    'easeOut'
   ).get
 
 const hueToRGB = (
-    p: number, q: number, tFromProps: number
+    p: number,
+    q: number,
+    tFromProps: number
   ) => {
     let t = tFromProps
 
@@ -120,13 +140,19 @@ const hueToRGB = (
       const p = 2 * l - q
 
       r = hueToRGB(
-        p, q, h + 1 / 3
+        p,
+        q,
+        h + 1 / 3
       )
       g = hueToRGB(
-        p, q, h
+        p,
+        q,
+        h
       )
       b = hueToRGB(
-        p, q, h - 1 / 3
+        p,
+        q,
+        h - 1 / 3
       )
     }
 
@@ -142,10 +168,14 @@ const hueToRGB = (
       g = val[1],
       b = val[2],
       max = Math.max(
-        r, g, b
+        r,
+        g,
+        b
       ),
       min = Math.min(
-        r, g, b
+        r,
+        g,
+        b
       )
     let h = 0,
       s
@@ -210,7 +240,10 @@ function $bm_neg(a: unknown) {
 }
 
 function createPath(
-  points: Vector2[], inTangents: Vector2[], outTangents: Vector2[], closed?: boolean
+  points: Vector2[],
+  inTangents: Vector2[],
+  outTangents: Vector2[],
+  closed?: boolean
 ) {
   const { length: len } = points
   const path = shapePool.newElement() as ShapePath
@@ -224,7 +257,14 @@ function createPath(
     inVertexPoint = inTangents[i] ?? arrPlaceholder
     outVertexPoint = outTangents[i] ?? arrPlaceholder
     path.setTripleAt(
-      points[i]?.[0] ?? 0, points[i]?.[1] ?? 0, outVertexPoint[0] + (points[i]?.[0] ?? 0), outVertexPoint[1] + (points[i]?.[1] ?? 0), inVertexPoint[0] + (points[i]?.[0] ?? 0), inVertexPoint[1] + (points[i]?.[1] ?? 0), i, true
+      points[i]?.[0] ?? 0,
+      points[i]?.[1] ?? 0,
+      outVertexPoint[0] + (points[i]?.[0] ?? 0),
+      outVertexPoint[1] + (points[i]?.[1] ?? 0),
+      inVertexPoint[0] + (points[i]?.[0] ?? 0),
+      inVertexPoint[1] + (points[i]?.[1] ?? 0),
+      i,
+      true
     )
   }
 
@@ -232,7 +272,12 @@ function createPath(
 }
 
 function applyEase(
-  fn: typeof easeInOutBez, tFromProps: number, tMin: number, tMax: number, val1FromProps?: number, val2FromProps?: number
+  fn: typeof easeInOutBez,
+  tFromProps: number,
+  tMin: number,
+  tMax: number,
+  val1FromProps?: number,
+  val2FromProps?: number
 ) {
   let t = tFromProps,
     val1 = val1FromProps,
@@ -270,26 +315,53 @@ function applyEase(
 }
 
 function easeOut(
-  t: number, tMin: number, tMax: number, val1?: number, val2?: number
+  t: number,
+  tMin: number,
+  tMax: number,
+  val1?: number,
+  val2?: number
 ) {
   return applyEase(
-    easeOutBez, t, tMin, tMax, val1, val2
+    easeOutBez,
+    t,
+    tMin,
+    tMax,
+    val1,
+    val2
   )
 }
 
 function easeIn(
-  t: number, tMin: number, tMax: number, val1?: number, val2?: number
+  t: number,
+  tMin: number,
+  tMax: number,
+  val1?: number,
+  val2?: number
 ) {
   return applyEase(
-    easeInBez, t, tMin, tMax, val1, val2
+    easeInBez,
+    t,
+    tMin,
+    tMax,
+    val1,
+    val2
   )
 }
 
 function ease(
-  t: number, tMin: number, tMax: number, val1?: number, val2?: number
+  t: number,
+  tMin: number,
+  tMax: number,
+  val1?: number,
+  val2?: number
 ) {
   return applyEase(
-    easeInOutBez, t, tMin, tMax, val1, val2
+    easeInOutBez,
+    t,
+    tMin,
+    tMax,
+    val1,
+    val2
   )
 }
 
@@ -314,7 +386,12 @@ function initiateExpression(
     needsVelocity = /velocity\b/.test(val),
     _needsRandom = val.includes('random'),
     {
-      ip, nm, op, sh = 0, sw = 0, ty: elemType
+      ip,
+      nm,
+      op,
+      sh = 0,
+      sw = 0,
+      ty: elemType
     } = elem.data
 
   let $bm_transform: undefined | TransformExpressionInterface,
@@ -327,11 +404,11 @@ function initiateExpression(
   thisProperty._name = nm
   thisProperty.valueAtTime = thisProperty.getValueAtTime
   Object.defineProperty(
-    thisProperty, 'value', {
-      get() {
-        return thisProperty.v
-      },
-    }
+    thisProperty,
+    'value',
+    {get() {
+      return thisProperty.v
+    }}
   )
   elem.comp.frameDuration = 1 / elem.comp.globalData.frameRate
   elem.comp.displayStartTime = 0
@@ -528,13 +605,17 @@ function initiateExpression(
 
   function loopInDuration(type: string, duration: number) {
     loopIn(
-      type, duration, true
+      type,
+      duration,
+      true
     )
   }
 
   function loopOutDuration(type: string, duration: number) {
     loopOut(
-      type, duration, true
+      type,
+      duration,
+      true
     )
   }
 
@@ -867,7 +948,11 @@ function initiateExpression(
 }
 
 function linear(
-  t: number, tMinFromProps: number, tMaxFromProps: number, value1FromProps?: number | number[], value2FromProps?: number | number[]
+  t: number,
+  tMinFromProps: number,
+  tMaxFromProps: number,
+  value1FromProps?: number | number[],
+  value2FromProps?: number | number[]
 ) {
   let tMin = tMinFromProps,
     tMax = tMaxFromProps,

@@ -126,12 +126,9 @@ export class AnimationConfigErrorEvent {
 }
 
 export abstract class BaseEvent {
-  _cbs: Partial<
-    Record<PlayerEvent, ((ev?: LottieEvent) => unknown)[] | null>
-  > = {}
+  _cbs: Partial<Record<PlayerEvent, ((ev?: LottieEvent) => unknown)[] | null>> = {}
 
-  addEventListener(eventName: PlayerEvent,
-    callback: (ev?: LottieEvent) => unknown): () => void {
+  addEventListener(eventName: PlayerEvent, callback: (ev?: LottieEvent) => unknown): () => void {
     this._cbs[eventName] = this._cbs[eventName] ?? []
     this._cbs[eventName].push(callback)
 
@@ -140,8 +137,7 @@ export abstract class BaseEvent {
     }
   }
 
-  removeEventListener(eventName: PlayerEvent,
-    callback?: (ev: LottieEvent) => unknown): void {
+  removeEventListener(eventName: PlayerEvent, callback?: (ev: LottieEvent) => unknown): void {
     if (!callback) {
       this._cbs[eventName] = null
 
@@ -178,13 +174,13 @@ export abstract class BaseEvent {
   }
 }
 
-export type LottieEvent
-  = | AnimationConfigErrorEvent
-    | EnterFrameEvent
-    | CompleteEvent
-    | CompleteLoopEvent
-    | SegmentStartEvent
+export type LottieEvent =
+  | AnimationConfigErrorEvent
+  | EnterFrameEvent
+  | CompleteEvent
+  | CompleteLoopEvent
+  | SegmentStartEvent
 
-    | ConfigErrorEvent
-    | DestroyEvent
-    | DrawnFrameEvent
+  | ConfigErrorEvent
+  | DestroyEvent
+  | DrawnFrameEvent

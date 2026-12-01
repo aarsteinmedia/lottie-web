@@ -1,7 +1,9 @@
 // @ts-nocheck: TODO:
 import type { SVGShapeData } from '@/elements/helpers/shapes/SVGShapeData'
 import type {
-  ElementInterfaceIntersect, Shape, Vector2
+  ElementInterfaceIntersect,
+  Shape,
+  Vector2
 } from '@/types'
 import type { ShapeCollection } from '@/utils/shapes/ShapeCollection'
 import type { ShapePath } from '@/utils/shapes/ShapePath'
@@ -38,7 +40,9 @@ export class MouseModifier extends ShapeModifier {
       o: Vector2[]
       i: Vector2[]
       c: Vector2[]
-    }, mouseCoords: Vector2, positions: {
+    },
+    mouseCoords: Vector2,
+    positions: {
       v: Vector2[]
       o: Vector2[]
       i: Vector2[]
@@ -64,8 +68,7 @@ export class MouseModifier extends ShapeModifier {
         positions.distO[i] = 0
         positions.distI[i] = 0
       }
-      theta = Math.atan2(path.v[i][1] - mouseCoords[1],
-        path.v[i][0] - mouseCoords[0])
+      theta = Math.atan2(path.v[i][1] - mouseCoords[1], path.v[i][0] - mouseCoords[0])
 
       x = mouseCoords[0] - positions.v[i][0]
       y = mouseCoords[1] - positions.v[i][1]
@@ -76,8 +79,7 @@ export class MouseModifier extends ShapeModifier {
       positions.v[i][0] = Math.cos(theta) * Math.max(0, maxDist - positions.distV[i]) / 2 + path.v[i][0]
       positions.v[i][1] = Math.sin(theta) * Math.max(0, maxDist - positions.distV[i]) / 2 + path.v[i][1]
 
-      theta = Math.atan2(path.o[i][1] - mouseCoords[1],
-        path.o[i][0] - mouseCoords[0])
+      theta = Math.atan2(path.o[i][1] - mouseCoords[1], path.o[i][0] - mouseCoords[0])
 
       x = mouseCoords[0] - positions.o[i][0]
       y = mouseCoords[1] - positions.o[i][1]
@@ -87,8 +89,7 @@ export class MouseModifier extends ShapeModifier {
       positions.o[i][0] = Math.cos(theta) * Math.max(0, maxDist - positions.distO[i]) / 2 + path.o[i][0]
       positions.o[i][1] = Math.sin(theta) * Math.max(0, maxDist - positions.distO[i]) / 2 + path.o[i][1]
 
-      theta = Math.atan2(path.i[i][1] - mouseCoords[1],
-        path.i[i][0] - mouseCoords[0])
+      theta = Math.atan2(path.i[i][1] - mouseCoords[1], path.i[i][0] - mouseCoords[0])
 
       x = mouseCoords[0] - positions.i[i][0]
       y = mouseCoords[1] - positions.i[i][1]
@@ -157,7 +158,10 @@ export class MouseModifier extends ShapeModifier {
           }
           newPaths.push(this.processPath(
             // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
-            shapePaths[j], localMouseCoords, this.positions[i][j]
+            shapePaths[j],
+            localMouseCoords,
+            // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
+            this.positions[i][j]
           ))
         }
         if (shapeData.shape) {

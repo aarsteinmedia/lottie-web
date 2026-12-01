@@ -1,7 +1,11 @@
 import type { CVShapeElement } from '@/elements/canvas/CVShapeElement'
 import type { SVGShapeElement } from '@/elements/svg/SVGShapeElement'
 import type {
-  Caching, CompElementInterface, ElementInterfaceIntersect, ExpressionProperty, KeyframesMetadata,
+  Caching,
+  CompElementInterface,
+  ElementInterfaceIntersect,
+  ExpressionProperty,
+  KeyframesMetadata,
   MaskShape,
   Shape,
 } from '@/types'
@@ -111,12 +115,10 @@ export abstract class ShapeBaseProperty extends DynamicPropertyContainer {
           if (keyframeMetadata.__fnct) {
             fnc = keyframeMetadata.__fnct
           }
-          else if (
-            typeof keyData.o.x === 'number'
+          else if (typeof keyData.o.x === 'number'
             && typeof keyData.o.y === 'number'
             && typeof keyData.i.x === 'number'
-            && typeof keyData.i.y === 'number'
-          ) {
+            && typeof keyData.i.y === 'number') {
             fnc = getBezierEasing(
               keyData.o.x,
               keyData.o.y,
@@ -135,10 +137,8 @@ export abstract class ShapeBaseProperty extends DynamicPropertyContainer {
       }
       keyPropS = keyData.s?.[0]
     }
-    if (
-      !keyPropS || typeof keyPropS === 'number' || isArray(keyPropS)
-      || typeof keyPropE === 'number'
-    ) {
+    if (!keyPropS || typeof keyPropS === 'number' || isArray(keyPropS)
+      || typeof keyPropE === 'number') {
       return
     }
 
@@ -181,17 +181,17 @@ export abstract class ShapeBaseProperty extends DynamicPropertyContainer {
       endTime = (this.keyframes[this.keyframes.length - 1]?.t ?? 0) - this.offsetTime,
       { lastFrame, lastIndex } = this._caching
 
-    if (
-      !(
-        lastFrame !== INITIAL_DEFAULT_FRAME
-        && (((lastFrame < initTime) && (frameNum < initTime))
-          || ((lastFrame > endTime) && (frameNum > endTime)))
-      )
-    ) {
+    if (!(
+      lastFrame !== INITIAL_DEFAULT_FRAME
+      && (((lastFrame < initTime) && (frameNum < initTime))
+        || ((lastFrame > endTime) && (frameNum > endTime)))
+    )) {
       this._caching.lastIndex
         = lastFrame < frameNum ? lastIndex : 0
       this.interpolateShape(
-        frameNum, this.pv, this._caching
+        frameNum,
+        this.pv,
+        this._caching
       )
     }
     this._caching.lastFrame = frameNum
@@ -270,14 +270,12 @@ export abstract class ShapeBaseProperty extends DynamicPropertyContainer {
     const len = shape1._length || 0
 
     for (let i = 0; i < len; i++) {
-      if (
-        shape1.v[i]?.[0] !== shape2.v[i]?.[0]
+      if (shape1.v[i]?.[0] !== shape2.v[i]?.[0]
         || shape1.v[i]?.[1] !== shape2.v[i]?.[1]
         || shape1.o[i]?.[0] !== shape2.o[i]?.[0]
         || shape1.o[i]?.[1] !== shape2.o[i]?.[1]
         || shape1.i[i]?.[0] !== shape2.i[i]?.[0]
-        || shape1.i[i]?.[1] !== shape2.i[i]?.[1]
-      ) {
+        || shape1.i[i]?.[1] !== shape2.i[i]?.[1]) {
         return false
       }
     }

@@ -43,7 +43,9 @@ export abstract class RenderableDOMElement extends RenderableElement {
   ) {
     this.initFrame()
     this.initBaseData(
-      data, globalData, comp
+      data,
+      globalData,
+      comp
     )
     this.initTransform()
     this.initHierarchy()

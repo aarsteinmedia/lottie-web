@@ -2,7 +2,9 @@
 import type { EffectsManager } from '@/effects/EffectsManager'
 import type { BaseElement } from '@/elements/BaseElement'
 import type {
-  Effect, ElementInterfaceIntersect, LottieLayer
+  Effect,
+  ElementInterfaceIntersect,
+  LottieLayer
 } from '@/types'
 import type { LayerExpressionInterface } from '@/utils/expressions/LayerInterface'
 import type { BaseProperty } from '@/utils/properties/BaseProperty'
@@ -57,7 +59,10 @@ export class EffectsExpressionInterface {
       for (let i = 0; i < len; i++) {
         this.effectElements.push(this.createGroupInterface(
           // eslint-disable-next-line @typescript-eslint/no-unsafe-enum-assignment
-          this.effectsData[i], elem.effectsManager.effectElements[i], propertyGroup, elem
+          this.effectsData[i],
+          elem.effectsManager.effectElements[i],
+          propertyGroup,
+          elem
         ))
       }
 
@@ -70,7 +75,10 @@ export class EffectsExpressionInterface {
   }
 
   private createGroupInterface(
-    data: LottieLayer, elements: EffectsManager, propertyGroup: (val: number | string) => BaseProperty, elem: ElementInterfaceIntersect
+    data: LottieLayer,
+    elements: EffectsManager,
+    propertyGroup: (val: number | string) => BaseProperty,
+    elem: ElementInterfaceIntersect
   ) {
     const groupInterface = (name: string | number) => {
       const effects = data.ef ?? []
@@ -100,34 +108,39 @@ export class EffectsExpressionInterface {
     for (let i = 0; i < length; i += 1) {
       if (data.ef?.[i].ty === EffectType.Custom) {
         this.effectElements.push(this.createGroupInterface(
-          // eslint-disable-next-line @typescript-eslint/no-unsafe-argument, @typescript-eslint/no-unsafe-enum-assignment
-          data.ef[i], elements.effectElements[i], elements.effectElements[i].propertyGroup, elem
+          // eslint-disable-next-line @typescript-eslint/no-unsafe-enum-assignment
+          data.ef[i],
+          elements.effectElements[i],
+          // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
+          elements.effectElements[i].propertyGroup,
+          elem
         ))
       }
       else {
         this.effectElements.push(this.createValueInterface(
-          elements.effectElements[i], data.ef[i].ty, elem, _propertyGroup
+          elements.effectElements[i],
+          data.ef[i].ty,
+          elem,
+          _propertyGroup
         ))
       }
     }
 
     if (data.mn === 'ADBE Color Control') {
       Object.defineProperty(
-        groupInterface, 'color', {
-          get() {
-            // eslint-disable-next-line @typescript-eslint/no-unsafe-return, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-member-access
-            return this.effectElements[0]()
-          },
-        }
+        groupInterface,
+        'color',
+        {get() {
+          // eslint-disable-next-line @typescript-eslint/no-unsafe-return, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-member-access
+          return this.effectElements[0]()
+        }}
       )
     }
     Object.defineProperties(groupInterface, {
       _name: { value: data.nm },
-      numProperties: {
-        get() {
-          return data.np
-        },
-      },
+      numProperties: {get() {
+        return data.np
+      }},
       propertyGroup: { value: _propertyGroup },
     })
     groupInterface.enabled = data.en !== 0
@@ -137,7 +150,10 @@ export class EffectsExpressionInterface {
   }
 
   private createValueInterface(
-    element: ShapeProperty, type: number, elem: ElementInterfaceIntersect, propertyGroup: PropertyGroupFactory
+    element: ShapeProperty,
+    type: number,
+    elem: ElementInterfaceIntersect,
+    propertyGroup: PropertyGroupFactory
   ) {
     const expressionProperty = expressionPropertyFactory(element.p)
 

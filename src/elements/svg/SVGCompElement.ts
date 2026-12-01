@@ -19,33 +19,33 @@ import PropertyFactory from '@/utils/PropertyFactory'
  * Each list below drives both the type (interface) and the runtime copy (mixin).
  */
 const rendererMethods = [
-  'addPendingElement',
-  'appendElementInPos',
-  'buildAllItems',
-  'buildElementParenting',
-  'buildItem',
-  'checkLayers',
-  'checkPendingElements',
-  'configAnimation',
-  'createAudio',
-  'createCamera',
-  'createFootage',
-  'createImage',
-  'createItem',
-  'createNull',
-  'createShape',
-  'createSolid',
-  'createText',
-  'findIndexByInd',
-  'getElementById',
-  'getElementByPath',
-  'includeLayers',
-  'initItems',
-  'searchExtraCompositions',
-  'setProjectInterface',
-  'setupGlobalData',
-  'updateContainerSize',
-] as const satisfies readonly (keyof SVGRendererBase)[],
+    'addPendingElement',
+    'appendElementInPos',
+    'buildAllItems',
+    'buildElementParenting',
+    'buildItem',
+    'checkLayers',
+    'checkPendingElements',
+    'configAnimation',
+    'createAudio',
+    'createCamera',
+    'createFootage',
+    'createImage',
+    'createItem',
+    'createNull',
+    'createShape',
+    'createSolid',
+    'createText',
+    'findIndexByInd',
+    'getElementById',
+    'getElementByPath',
+    'includeLayers',
+    'initItems',
+    'searchExtraCompositions',
+    'setProjectInterface',
+    'setupGlobalData',
+    'updateContainerSize',
+  ] as const satisfies readonly (keyof SVGRendererBase)[],
   compMethods = [
     'createContent',
     'destroy',
@@ -87,17 +87,25 @@ export class SVGCompElement extends SVGBaseElement {
     this.elements = this.layers ? createSizedArray(this.layers.length) : []
 
     this.initElement(
-      data, globalData, comp
+      data,
+      globalData,
+      comp
     )
     this.tm = (data.tm
       ? PropertyFactory.getProp(
-        this as unknown as ElementInterfaceIntersect, data.tm, 0, globalData.frameRate, this as unknown as ElementInterfaceIntersect
+        this as unknown as ElementInterfaceIntersect,
+        data.tm,
+        0,
+        globalData.frameRate,
+        this as unknown as ElementInterfaceIntersect
       )
       : { _placeholder: true }) as KeyframeValueProperty
   }
 
   createComp(
-    data: LottieLayer, _container?: HTMLElement, comp?: CompElementInterface
+    data: LottieLayer,
+    _container?: HTMLElement,
+    comp?: CompElementInterface
   ) {
     if (!this.globalData) {
       throw new Error(`${this.constructor.name}: Cannot access global data`)
@@ -112,8 +120,12 @@ export class SVGCompElement extends SVGBaseElement {
 }
 
 mixin(
-  SVGCompElement, SVGRendererBase, rendererMethods
+  SVGCompElement,
+  SVGRendererBase,
+  rendererMethods
 )
 mixin(
-  SVGCompElement, CompElement, compMethods
+  SVGCompElement,
+  CompElement,
+  compMethods
 )

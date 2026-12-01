@@ -22,7 +22,9 @@ export class SVGStrokeStyleData extends SVGFillStyleData {
     styleObj: SVGStyleData
   ) {
     super(
-      elem, data, styleObj
+      elem,
+      data,
+      styleObj
     )
     this.initDynamicPropertyContainer(elem)
     this.getValue = this.iterateDynamicProperties

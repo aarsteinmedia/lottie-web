@@ -1,5 +1,10 @@
 import {
-  afterEach, beforeEach, describe, expect, test, vi
+  afterEach,
+  beforeEach,
+  describe,
+  expect,
+  test,
+  vi
 } from 'vitest'
 
 import type { AnimationData, LottieAsset } from '@/types'
@@ -68,10 +73,8 @@ const createAsset = () => ({
    * path in ImageElement never runs.
    */
   stubSVGImageElement = () => {
-    vi.stubGlobal('SVGImageElement', {
-      [Symbol.hasInstance]: (el: unknown) =>
-        el instanceof Element && el.localName === 'image'
-    })
+    vi.stubGlobal('SVGImageElement', {[Symbol.hasInstance]: (el: unknown) =>
+      el instanceof Element && el.localName === 'image'})
   }
 
 describe('ImagePreloader (SVG)', () => {

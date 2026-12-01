@@ -2,7 +2,9 @@ import type { CVShapeData } from '@/elements/helpers/shapes/CVShapeData'
 import type { SVGShapeData } from '@/elements/helpers/shapes/SVGShapeData'
 import type { SVGStyleData } from '@/elements/helpers/shapes/SVGStyleData'
 import type {
-  ShapeDataInterface, SVGElementInterface, Transformer,
+  ShapeDataInterface,
+  SVGElementInterface,
+  Transformer,
   TransformNode,
 } from '@/types'
 import type { ShapeType } from '@/utils/enums'

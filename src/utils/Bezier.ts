@@ -1,5 +1,9 @@
 import type {
-  BezierLength, BezierPoint, SegmentLength, Tuple, Vector2
+  BezierLength,
+  BezierPoint,
+  SegmentLength,
+  Tuple,
+  Vector2
 } from '@/types'
 import type { ShapePath } from '@/utils/shapes/ShapePath'
 
@@ -51,8 +55,7 @@ export function buildBezierData(
         pt2[1],
         pt2[0] + pt4[0],
         pt2[1] + pt4[1]
-      )
-    ) {
+      )) {
       curveSegments = 2
     }
     const bezierData = new BezierData(curveSegments)
@@ -250,7 +253,12 @@ export function pointOnLine3D(
 ) {
   if (z1 === 0 && z2 === 0 && z3 === 0) {
     return pointOnLine2D(
-      x1, y1, x2, y2, x3, y3
+      x1,
+      y1,
+      x2,
+      y2,
+      x3,
+      y3
     )
   }
   const dist1 = Math.sqrt(Math.pow(x2 - x1, 2) + Math.pow(y2 - y1, 2) + Math.pow(z2 - z1, 2)),
@@ -319,20 +327,19 @@ function getBezierLength(
   return lengthData
 }
 
-function getDistancePerc(perc: number,
-  {
-    addedLength, lengths, percents
-  }: ReturnType<typeof getBezierLength>) {
+function getDistancePerc(perc: number, {
+  addedLength,
+  lengths,
+  percents
+}: ReturnType<typeof getBezierLength>) {
   const { length } = percents
   let initPos = Math.floor((length - 1) * perc)
   const lengthPos = perc * addedLength
   let lPerc = 0
 
-  if (
-    initPos === length - 1
+  if (initPos === length - 1
     || initPos === 0
-    || lengthPos === lengths[initPos]
-  ) {
+    || lengthPos === lengths[initPos]) {
     return percents[initPos]
   }
   const dir = (lengths[initPos] ?? 0) > lengthPos ? -1 : 1

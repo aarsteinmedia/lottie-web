@@ -3,9 +3,7 @@ import type { ElementInterfaceIntersect, VectorProperty } from '@/types'
 import { PropType } from '@/utils/enums'
 import { BaseProperty } from '@/utils/properties/BaseProperty'
 
-export class ValueProperty<
-  T extends number | number[] = number,
-> extends BaseProperty {
+export class ValueProperty<T extends number | number[] = number> extends BaseProperty {
   override pv: T
   override v: T
   constructor(

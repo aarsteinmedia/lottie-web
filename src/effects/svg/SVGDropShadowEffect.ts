@@ -77,9 +77,7 @@ export class SVGDropShadowEffect extends SVGComposableEffect {
   }
 
   renderFrame(forceRender?: boolean) {
-    if (
-      !forceRender && !this.filterManager._mdf
-    ) {
+    if (!forceRender && !this.filterManager._mdf) {
       return
     }
     if (forceRender || this.filterManager.effectElements[4]?.p._mdf) {
@@ -90,22 +88,18 @@ export class SVGDropShadowEffect extends SVGComposableEffect {
     if (forceRender || this.filterManager.effectElements[0]?.p._mdf) {
       const col = this.filterManager.effectElements[0]?.p.v as Vector3
 
-      this.feFlood.setAttribute('flood-color',
-        rgbToHex(
-          Math.round(col[0] * 255),
-          Math.round(col[1] * 255),
-          Math.round(col[2] * 255)
-        ))
+      this.feFlood.setAttribute('flood-color', rgbToHex(
+        Math.round(col[0] * 255),
+        Math.round(col[1] * 255),
+        Math.round(col[2] * 255)
+      ))
     }
     if (forceRender || this.filterManager.effectElements[1]?.p._mdf) {
-      this.feFlood.setAttribute('flood-opacity',
-        `${(this.filterManager.effectElements[1]?.p.v as number) / 255}`)
+      this.feFlood.setAttribute('flood-opacity', `${(this.filterManager.effectElements[1]?.p.v as number) / 255}`)
     }
-    if (
-      forceRender
+    if (forceRender
       || this.filterManager.effectElements[2]?.p._mdf
-      || this.filterManager.effectElements[3]?.p._mdf
-    ) {
+      || this.filterManager.effectElements[3]?.p._mdf) {
       const distance = this.filterManager.effectElements[3]?.p.v as number
       const angle
         = degToRad((this.filterManager.effectElements[2]?.p.v as number) - 90)

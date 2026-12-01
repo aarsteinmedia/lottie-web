@@ -1,5 +1,8 @@
 import {
-  describe, expect, vi, test
+  describe,
+  expect,
+  vi,
+  test
 } from 'vitest'
 
 import { BaseEvent } from '@/events'

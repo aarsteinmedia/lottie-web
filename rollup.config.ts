@@ -49,114 +49,124 @@ const isProd = process.env.NODE_ENV !== 'development',
 
     // Capitalize each word and join them
     return words
-      .map((word) => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase())
+      .map(word => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase())
       .join('')
   },
 
   pkg = JSON.parse(readFileSync(new URL('./package.json', url), 'utf-8')) as typeof PackageJSON,
 
-  plugins = ((): Plugin[] => isProd ? [
-    typescriptPaths(),
-    nodeResolve({
-      extensions: ['.ts'],
-      preferBuiltins: true,
-    }),
-    replace({
-      '[[BM_VERSION]]': pkg.version,
-      preventAssignment: true
-    }),
-    swc(),
-    stripComments(),
-    pluginSummary(),
-  ] : [
-    typescriptPaths(),
-    nodeResolve({
-      extensions: ['.ts'],
-      preferBuiltins: true,
-    }),
-    replace({
-      preventAssignment: true,
-      'process.env.NODE_ENV': JSON.stringify('development')
-    }),
-    swc(),
-    serve({
-      browser: 'firefox',
-      open: true,
-      port: 1002
-    }),
-    livereload()
-  ])(),
+  plugins = ((): Plugin[] => isProd
+    ? [
+      typescriptPaths(),
+      nodeResolve({
+        extensions: ['.ts'],
+        preferBuiltins: true,
+      }),
+      replace({
+        '[[BM_VERSION]]': pkg.version,
+        'preventAssignment': true
+      }),
+      swc(),
+      stripComments(),
+      pluginSummary(),
+    ]
+    : [
+      typescriptPaths(),
+      nodeResolve({
+        extensions: ['.ts'],
+        preferBuiltins: true,
+      }),
+      replace({
+        'preventAssignment': true,
+        'process.env.NODE_ENV': JSON.stringify('development')
+      }),
+      swc(),
+      serve({
+        browser: 'firefox',
+        open: true,
+        port: 1002
+      }),
+      livereload()
+    ])(),
 
   inputs = [
     {
       file: resolve(
-        __dirname, 'src', 'Lottie.ts'
+        __dirname,
+        'src',
+        'Lottie.ts'
       ),
       name: 'lottie'
     },
     {
       file: resolve(
-        __dirname, 'src', 'LottieLight.ts'
+        __dirname,
+        'src',
+        'LottieLight.ts'
       ),
       name: 'lottie-light'
     },
     {
       file: resolve(
-        __dirname, 'src', 'LottieSvg.ts'
+        __dirname,
+        'src',
+        'LottieSvg.ts'
       ),
       name: 'lottie-svg'
     },
     {
       file: resolve(
-        __dirname, 'src', 'LottieCanvas.ts'
+        __dirname,
+        'src',
+        'LottieCanvas.ts'
       ),
       name: 'lottie-canvas'
     },
     {
       file: resolve(
-        __dirname, 'src', 'LottieUtils.ts'
+        __dirname,
+        'src',
+        'LottieUtils.ts'
       ),
       name: 'lottie-utils'
     },
     {
       file: resolve(
-        __dirname, 'src', 'Dotlottie.ts'
+        __dirname,
+        'src',
+        'Dotlottie.ts'
       ),
       name: 'dotlottie'
     },
   ],
 
-  jsInput = Object.fromEntries(inputs.map((i) => [i.name, i.file])),
-  dtsInput = Object.fromEntries(inputs.map((i) => [
-    i.name, resolve(
-      __dirname, 'types', `${toPascalCase(i.name)}.d.ts`
-    ),
-  ])),
+  jsInput = Object.fromEntries(inputs.map(i => [i.name, i.file])),
+  dtsInput = Object.fromEntries(inputs.map(i => [i.name, resolve(
+    __dirname,
+    'types',
+    `${toPascalCase(i.name)}.d.ts`
+  )])),
 
-  output: RollupOptions[] = [
-    // Build all JS entrypoints together so shared modules (e.g. enums) become shared chunks.
-    {
-      external: ['fflate'],
-      input: jsInput,
-      output: {
-        chunkFileNames: 'chunks/[name]-[hash].js',
-        dir: resolve(__dirname, 'dist'),
-        entryFileNames: '[name].js',
-        exports: 'named',
-        format: 'esm',
-      },
-      plugins,
-    }, {
-      // Build all d.ts entrypoints together so shared declarations are de-duplicated.
-      input: dtsInput,
-      output: {
-        chunkFileNames: 'chunks/[name]-[hash].d.ts',
-        dir: resolve(__dirname, 'dist'),
-        entryFileNames: '[name].d.ts',
-        format: 'esm',
-      },
-      plugins: [dts()]
+  output: RollupOptions[] = [{
+    external: ['fflate'],
+    input: jsInput,
+    output: {
+      chunkFileNames: 'chunks/[name]-[hash].js',
+      dir: resolve(__dirname, 'dist'),
+      entryFileNames: '[name].js',
+      exports: 'named',
+      format: 'esm',
     },
-  ]
+    plugins,
+  }, {
+    input: dtsInput,
+    output: {
+      chunkFileNames: 'chunks/[name]-[hash].d.ts',
+      dir: resolve(__dirname, 'dist'),
+      entryFileNames: '[name].d.ts',
+      format: 'esm',
+    },
+    plugins: [dts()]
+  }]
 
 export default isProd ? output : output[0]

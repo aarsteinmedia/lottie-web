@@ -49,7 +49,9 @@ export abstract class CompElement extends RenderableDOMElement {
   ) {
     this.initFrame()
     this.initBaseData(
-      data, globalData, comp
+      data,
+      globalData,
+      comp
     )
     this.initTransform()
     this.initRenderable()

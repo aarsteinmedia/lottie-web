@@ -18,7 +18,9 @@ import {
   GradientType,
   GradientTypeName,
   GradientUnitName,
-  lineCapEnum, lineJoinEnum, ShapeType,
+  lineCapEnum,
+  lineJoinEnum,
+  ShapeType,
   SpreadMethod,
   StrokeLinecap,
   StrokeLinejoin
@@ -58,7 +60,9 @@ export class SVGGradientFillStyleData extends DynamicPropertyContainer {
     this.initDynamicPropertyContainer(elem)
     this.getValue = this.iterateDynamicProperties
     this.initGradientData(
-      elem, data, styleData
+      elem,
+      data,
+      styleData
     )
   }
 
@@ -131,8 +135,7 @@ export class SVGGradientFillStyleData extends DynamicPropertyContainer {
       gfill.appendChild(stop)
       stops.push(stop)
     }
-    pathElement.setAttribute(data.ty === ShapeType.GradientFill ? 'fill' : 'stroke',
-      `url(${getLocationHref()}#${gradientId})`)
+    pathElement.setAttribute(data.ty === ShapeType.GradientFill ? 'fill' : 'stroke', `url(${getLocationHref()}#${gradientId})`)
     this.gf = gfill
     this.cst = stops
   }
@@ -167,8 +170,7 @@ export class SVGGradientFillStyleData extends DynamicPropertyContainer {
       opFill.appendChild(stop)
       stops.push(stop)
     }
-    maskElement.setAttribute(data.ty === ShapeType.GradientFill ? 'fill' : 'stroke',
-      `url(${getLocationHref()}#${opacityId})`)
+    maskElement.setAttribute(data.ty === ShapeType.GradientFill ? 'fill' : 'stroke', `url(${getLocationHref()}#${opacityId})`)
     if (data.ty === ShapeType.GradientStroke) {
       maskElement.setAttribute('stroke-linecap', lineCapEnum[data.lc ?? StrokeLinecap.Round])
       maskElement.setAttribute('stroke-linejoin', lineJoinEnum[data.lj ?? StrokeLinejoin.Round])

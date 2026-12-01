@@ -6,7 +6,9 @@ import { PoolFactory } from '@/utils/pooling/PoolFactory'
 import { ShapePath } from '@/utils/shapes/ShapePath'
 
 const _factory = new PoolFactory(
-  4, _create, _release
+  4,
+  _create,
+  _release
 )
 
 export const { newElement } = _factory,

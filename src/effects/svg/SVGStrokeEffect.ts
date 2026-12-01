@@ -1,6 +1,8 @@
 import type { GroupEffect } from '@/effects/GroupEffect'
 import type {
-  ElementInterfaceIntersect, Vector3, ViewData
+  ElementInterfaceIntersect,
+  Vector3,
+  ViewData
 } from '@/types'
 
 import { createElementID, toRGBString } from '@/utils'
@@ -74,10 +76,8 @@ export class SVGStrokeEffect {
       this.masker = mask
       groupPath.setAttribute('stroke', '#fff')
     }
-    else if (
-      this.filterManager.effectElements[10]?.p.v === 1
-      || this.filterManager.effectElements[10]?.p.v === 2
-    ) {
+    else if (this.filterManager.effectElements[10]?.p.v === 1
+      || this.filterManager.effectElements[10]?.p.v === 2) {
       if (this.filterManager.effectElements[10].p.v === 2) {
         elemChildren = [...this.elem.layerElement?.children
         ?? this.elem.layerElement?.childNodes
@@ -106,32 +106,24 @@ export class SVGStrokeEffect {
       }
       mask = this.elem.maskManager?.viewData[this.paths[i]?.m ?? 0] as ViewData | undefined
       path = this.paths[i]?.p
-      if (
-        mask
-        && (forceRender || this.filterManager._mdf || mask.prop?._mdf)
-      ) {
+      if (mask
+        && (forceRender || this.filterManager._mdf || mask.prop?._mdf)) {
         path.setAttribute('d', mask.lastPath)
       }
-      if (
-        forceRender
+      if (forceRender
         || this.filterManager.effectElements[9]?.p._mdf
         || this.filterManager.effectElements[4]?.p._mdf
         || this.filterManager.effectElements[7]?.p._mdf
         || this.filterManager.effectElements[8]?.p._mdf
-        || mask?.prop?._mdf
-      ) {
+        || mask?.prop?._mdf) {
         let dasharrayValue
 
-        if (
-          this.filterManager.effectElements[7]?.p.v !== 0
-          || this.filterManager.effectElements[8]?.p.v !== 100
-        ) {
+        if (this.filterManager.effectElements[7]?.p.v !== 0
+          || this.filterManager.effectElements[8]?.p.v !== 100) {
           const s
-            = Math.min(this.filterManager.effectElements[7]?.p.v as number,
-              this.filterManager.effectElements[8]?.p.v as number) * 0.01
+            = Math.min(this.filterManager.effectElements[7]?.p.v as number, this.filterManager.effectElements[8]?.p.v as number) * 0.01
           const e
-            = Math.max(this.filterManager.effectElements[7]?.p.v as number,
-              this.filterManager.effectElements[8]?.p.v as number) * 0.01
+            = Math.max(this.filterManager.effectElements[7]?.p.v as number, this.filterManager.effectElements[8]?.p.v as number) * 0.01
           const l = path.getTotalLength()
 
           dasharrayValue = `0 0 0 ${l * s} `
@@ -164,20 +156,16 @@ export class SVGStrokeEffect {
       }
     }
     if (forceRender || this.filterManager.effectElements[4]?.p._mdf) {
-      this.pathMasker?.setAttribute('stroke-width',
-        `${(this.filterManager.effectElements[4]?.p.v as number) * 2}`)
+      this.pathMasker?.setAttribute('stroke-width', `${(this.filterManager.effectElements[4]?.p.v as number) * 2}`)
     }
 
     if (forceRender || this.filterManager.effectElements[6]?.p._mdf) {
-      this.pathMasker?.setAttribute('opacity',
-        `${Number(this.filterManager.effectElements[6]?.p.v)}`)
+      this.pathMasker?.setAttribute('opacity', `${Number(this.filterManager.effectElements[6]?.p.v)}`)
     }
     if ((this.filterManager.effectElements[10]?.p.v === 1
       || this.filterManager.effectElements[10]?.p.v === 2)
-    && (forceRender || this.filterManager.effectElements[3]?.p._mdf)
-    ) {
-      this.pathMasker?.setAttribute('stroke',
-        toRGBString(this.filterManager.effectElements[3]?.p.v as Vector3))
+    && (forceRender || this.filterManager.effectElements[3]?.p._mdf)) {
+      this.pathMasker?.setAttribute('stroke', toRGBString(this.filterManager.effectElements[3]?.p.v as Vector3))
     }
   }
 }

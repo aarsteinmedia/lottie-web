@@ -18,12 +18,12 @@ export class TextExpressionInterface {
       // If stringValue is an empty string, eval returns undefined, so it has to be returned as a String primitive
       this._sourceText.value = (stringValue || String(stringValue)) as string
       Object.defineProperty(
-        this._sourceText, 'style', {
-          get() {
-            // eslint-disable-next-line @typescript-eslint/no-unsafe-member-access
-            return { fillColor: this.elem.textProperty.currentData.fc }
-          },
-        }
+        this._sourceText,
+        'style',
+        {get() {
+          // eslint-disable-next-line @typescript-eslint/no-unsafe-member-access
+          return { fillColor: this.elem.textProperty.currentData.fc }
+        }}
       )
     }
 

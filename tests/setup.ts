@@ -1,5 +1,9 @@
 import {
-  afterEach, beforeAll, describe, expect, test
+  afterEach,
+  beforeAll,
+  describe,
+  expect,
+  test
 } from 'vitest'
 import 'vitest-canvas-mock'
 
@@ -12,14 +16,18 @@ interface AnimatedLength {
 
 const defineAnimatedLengthProperty = (proto: object, key: 'x' | 'y' | 'width' | 'height' | 'rx' | 'ry') => {
     Object.defineProperty(
-      proto, key, {
+      proto,
+      key,
+      {
         configurable: true,
         get() {
           const storeKey = `__mock_${key}`
 
           if (!(storeKey in this)) {
             Object.defineProperty(
-              this, storeKey, {
+              this,
+              storeKey,
+              {
                 configurable: true,
                 value: {
                   animVal: { value: 0 },
@@ -36,14 +44,18 @@ const defineAnimatedLengthProperty = (proto: object, key: 'x' | 'y' | 'width' | 
   },
   defineNumericBaseValProperty = (proto: object, key: 'dx' | 'dy') => {
     Object.defineProperty(
-      proto, key, {
+      proto,
+      key,
+      {
         configurable: true,
         get() {
           const storeKey = `__mock_${key}`
 
           if (!(storeKey in this)) {
             Object.defineProperty(
-              this, storeKey, {
+              this,
+              storeKey,
+              {
                 configurable: true,
                 value: { baseVal: 0 },
               }
@@ -57,14 +69,18 @@ const defineAnimatedLengthProperty = (proto: object, key: 'x' | 'y' | 'width' | 
   },
   defineStringBaseValProperty = (proto: object, key: 'in2' | 'result') => {
     Object.defineProperty(
-      proto, key, {
+      proto,
+      key,
+      {
         configurable: true,
         get() {
           const storeKey = `__mock_${key}`
 
           if (!(storeKey in this)) {
             Object.defineProperty(
-              this, storeKey, {
+              this,
+              storeKey,
+              {
                 configurable: true,
                 value: { baseVal: '' },
               }
@@ -78,12 +94,16 @@ const defineAnimatedLengthProperty = (proto: object, key: 'x' | 'y' | 'width' | 
   },
   defineHrefBaseVal = (proto: object) => {
     Object.defineProperty(
-      proto, 'href', {
+      proto,
+      'href',
+      {
         configurable: true,
         get() {
           if (!('__mock_href' in this)) {
             Object.defineProperty(
-              this, '__mock_href', {
+              this,
+              '__mock_href',
+              {
                 configurable: true,
                 value: {
                   animVal: '',

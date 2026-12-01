@@ -1,5 +1,7 @@
 import type {
-  ElementInterfaceIntersect, Shape, Vector2
+  ElementInterfaceIntersect,
+  Shape,
+  Vector2
 } from '@/types'
 import type { ValueProperty } from '@/utils/properties/ValueProperty'
 import type { ShapeProperty } from '@/utils/shapes/properties/ShapeProperty'
@@ -41,18 +43,30 @@ export class TrimModifier extends ShapeModifier {
     isNewShape?: boolean
   ) {
     shapePath.setXYAt(
-      pt2[0], pt2[1], BezierProperty.OutTangents, pos
+      pt2[0],
+      pt2[1],
+      BezierProperty.OutTangents,
+      pos
     )
     shapePath.setXYAt(
-      pt3[0], pt3[1], BezierProperty.InTangents, pos + 1
+      pt3[0],
+      pt3[1],
+      BezierProperty.InTangents,
+      pos + 1
     )
     if (isNewShape) {
       shapePath.setXYAt(
-        pt1[0], pt1[1], BezierProperty.Vertices, pos
+        pt1[0],
+        pt1[1],
+        BezierProperty.Vertices,
+        pos
       )
     }
     shapePath.setXYAt(
-      pt4[0], pt4[1], BezierProperty.Vertices, pos + 1
+      pt4[0],
+      pt4[1],
+      BezierProperty.Vertices,
+      pos + 1
     )
   }
 
@@ -63,18 +77,30 @@ export class TrimModifier extends ShapeModifier {
     isNewShape?: boolean
   ) {
     shapePath.setXYAt(
-      points[1] ?? 0, points[5] ?? 0, BezierProperty.OutTangents, pos
+      points[1] ?? 0,
+      points[5] ?? 0,
+      BezierProperty.OutTangents,
+      pos
     )
     shapePath.setXYAt(
-      points[2] ?? 0, points[6] ?? 0, BezierProperty.InTangents, pos + 1
+      points[2] ?? 0,
+      points[6] ?? 0,
+      BezierProperty.InTangents,
+      pos + 1
     )
     if (isNewShape) {
       shapePath.setXYAt(
-        points[0] ?? 0, points[4] ?? 0, BezierProperty.Vertices, pos
+        points[0] ?? 0,
+        points[4] ?? 0,
+        BezierProperty.Vertices,
+        pos
       )
     }
     shapePath.setXYAt(
-      points[3] ?? 0, points[7] ?? 0, BezierProperty.Vertices, pos + 1
+      points[3] ?? 0,
+      points[7] ?? 0,
+      BezierProperty.Vertices,
+      pos + 1
     )
   }
 
@@ -127,10 +153,8 @@ export class TrimModifier extends ShapeModifier {
           shapePath.c = false
           break
         }
-        if (
-          shapeSegment.s <= addedLength
-          && shapeSegment.e >= addedLength + currentLengthData.addedLength
-        ) {
+        if (shapeSegment.s <= addedLength
+          && shapeSegment.e >= addedLength + currentLengthData.addedLength) {
           this.addSegment(
             shapePaths[i]?.v[j - 1],
             shapePaths[i]?.o[j - 1],
@@ -153,7 +177,10 @@ export class TrimModifier extends ShapeModifier {
             lengths[j - 1]
           )
           this.addSegmentFromArray(
-            segment, shapePath, segmentCount, isNewShape
+            segment,
+            shapePath,
+            segmentCount,
+            isNewShape
           )
           isNewShape = false
           shapePath.c = false
@@ -166,10 +193,8 @@ export class TrimModifier extends ShapeModifier {
         if (addedLength <= shapeSegment.e) {
           const segmentLength = lengths[j - 1]?.addedLength ?? 0
 
-          if (
-            shapeSegment.s <= addedLength
-            && shapeSegment.e >= addedLength + segmentLength
-          ) {
+          if (shapeSegment.s <= addedLength
+            && shapeSegment.e >= addedLength + segmentLength) {
             this.addSegment(
               shapePaths[i]?.v[j - 1],
               shapePaths[i]?.o[j - 1],
@@ -192,7 +217,10 @@ export class TrimModifier extends ShapeModifier {
               lengths[j - 1]
             )
             this.addSegmentFromArray(
-              segment, shapePath, segmentCount, isNewShape
+              segment,
+              shapePath,
+              segmentCount,
+              isNewShape
             )
             isNewShape = false
             shapePath.c = false
@@ -271,12 +299,10 @@ export class TrimModifier extends ShapeModifier {
     const shapeSegments = []
 
     for (let i = 0; i < segments.length; i++) {
-      if (
-        !(
-          (segments[i]?.e ?? 0) * totalModifierLength < addedLength
-          || (segments[i]?.s ?? 0) * totalModifierLength > addedLength + shapeLength
-        )
-      ) {
+      if (!(
+        (segments[i]?.e ?? 0) * totalModifierLength < addedLength
+        || (segments[i]?.s ?? 0) * totalModifierLength > addedLength + shapeLength
+      )) {
         let shapeS
         let shapeE
 
@@ -304,8 +330,7 @@ export class TrimModifier extends ShapeModifier {
     return shapeSegments
   }
 
-  override initModifierProperties(elem: ElementInterfaceIntersect,
-    data: Shape) {
+  override initModifierProperties(elem: ElementInterfaceIntersect, data: Shape) {
     this.s = PropertyFactory.getProp(
       elem,
       data.s,
@@ -417,12 +442,10 @@ export class TrimModifier extends ShapeModifier {
         shapeData = this.shapes[k]
 
         // if shape hasn't changed and trim properties haven't changed, cached previous path can be used
-        if (
-          !shapeData.shape?._mdf
+        if (!shapeData.shape?._mdf
           && !this._mdf
           && !_isFirstFrame
-          && this.m !== StackingOrder.Below
-        ) {
+          && this.m !== StackingOrder.Below) {
           if (shapeData.shape) {
             shapeData.shape.paths = shapeData.localShapeCollection
           }
@@ -504,8 +527,7 @@ export class TrimModifier extends ShapeModifier {
               segments.push({
                 e: Number(shapeData.totalShapeLength),
                 s: Number(shapeData.totalShapeLength) * shapeS,
-              },
-              {
+              }, {
                 e: Number(shapeData.totalShapeLength) * (shapeE - 1),
                 s: 0,
               })

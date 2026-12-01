@@ -1,5 +1,7 @@
 import type {
-  ConvertParams, LottieManifest, Result
+  ConvertParams,
+  LottieManifest,
+  Result
 } from '@/types'
 
 import { getFilename } from '@/utils'

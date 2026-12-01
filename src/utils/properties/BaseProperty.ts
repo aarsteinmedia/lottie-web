@@ -22,7 +22,9 @@ import type { ValueProperty } from '@/utils/properties/ValueProperty'
 import type { ShapePath } from '@/utils/shapes/ShapePath'
 
 import {
-  degToRad, isArray, radToDeg
+  degToRad,
+  isArray,
+  radToDeg
 } from '@/utils'
 import { buildBezierData } from '@/utils/Bezier'
 import { getBezierEasing } from '@/utils/BezierFactory'
@@ -36,11 +38,9 @@ const quaternionToEuler = (out: Vector3, quat: Vector4) => {
       qy = quat[1],
       qz = quat[2],
       qw = quat[3],
-      heading = Math.atan2(2 * qy * qw - 2 * qx * qz,
-        1 - 2 * qy * qy - 2 * qz * qz),
+      heading = Math.atan2(2 * qy * qw - 2 * qx * qz, 1 - 2 * qy * qy - 2 * qz * qz),
       attitude = Math.asin(2 * qx * qy + 2 * qz * qw),
-      bank = Math.atan2(2 * qx * qw - 2 * qy * qz,
-        1 - 2 * qx * qx - 2 * qz * qz)
+      bank = Math.atan2(2 * qx * qw - 2 * qy * qz, 1 - 2 * qx * qx - 2 * qz * qz)
 
     out[0] = radToDeg(heading)
     out[1] = radToDeg(attitude)
@@ -72,7 +72,9 @@ const quaternionToEuler = (out: Vector3, quat: Vector4) => {
    * Based on Toji's https://github.com/toji/gl-matrix/.
    */
   slerp = (
-    a: Vector4, b: Vector4, t: number
+    a: Vector4,
+    b: Vector4,
+    t: number
   ): Vector4 => {
     const out: Vector4 = [
         0,
@@ -174,7 +176,10 @@ export abstract class BaseProperty extends DynamicPropertyContainer {
     }
 
     const {
-        _caching, comp, keyframes, offsetTime
+        _caching,
+        comp,
+        keyframes,
+        offsetTime
       } = this,
       frameNum = Number(comp?.renderedFrame) - offsetTime,
       initTime = (keyframes[0]?.t ?? 0) - offsetTime,
@@ -182,14 +187,12 @@ export abstract class BaseProperty extends DynamicPropertyContainer {
       endTime = (keyframes[length]?.t ?? 0) - offsetTime,
       { lastFrame } = _caching
 
-    if (
-      !(
-        (frameNum === lastFrame
-          || lastFrame !== INITIAL_DEFAULT_FRAME)
-        && ((lastFrame >= endTime && frameNum >= endTime)
-          || (lastFrame < initTime && frameNum < initTime))
-      )
-    ) {
+    if (!(
+      (frameNum === lastFrame
+        || lastFrame !== INITIAL_DEFAULT_FRAME)
+      && ((lastFrame >= endTime && frameNum >= endTime)
+        || (lastFrame < initTime && frameNum < initTime))
+    )) {
       if (lastFrame >= frameNum) {
         _caching._lastKeyframeIndex = -1
         _caching.lastIndex = 0
@@ -213,7 +216,9 @@ export abstract class BaseProperty extends DynamicPropertyContainer {
   }
 
   initiateExpression(
-    _elem: ElementInterfaceIntersect, _data: ExpressionProperty, _property: KeyframeValueProperty
+    _elem: ElementInterfaceIntersect,
+    _data: ExpressionProperty,
+    _property: KeyframeValueProperty
   ): EffectFunction {
     throw new Error('Method not implemented')
   }
@@ -227,11 +232,12 @@ export abstract class BaseProperty extends DynamicPropertyContainer {
     ]
 
     if (this.propType === PropType.MultiDimensional && pv) {
-      newValue = createTypedArray(ArrayType.Float32,
-        (pv as number[]).length) as Vector3
+      newValue = createTypedArray(ArrayType.Float32, (pv as number[]).length) as Vector3
     }
     const {
-      keyframes = [], keyframesMetadata, propType
+      keyframes = [],
+      keyframesMetadata,
+      propType
     } = this
     let iterationIndex = caching.lastIndex || 0,
       i = iterationIndex,
@@ -324,11 +330,9 @@ export abstract class BaseProperty extends DynamicPropertyContainer {
         jLen = bezierData.points.length
         while (shouldInterpolate) {
           addedLength += bezierData.points[j]?.partialLength ?? 0
-          if (
-            distanceInLine === 0
+          if (distanceInLine === 0
             || perc === 0
-            || j === bezierData.points.length - 1
-          ) {
+            || j === bezierData.points.length - 1) {
             kLen = bezierData.points[j]?.point.length ?? 0
             for (let k = 0; k < kLen; k++) {
               newValue[k] = bezierData.points[j]?.point[k] ?? 0
@@ -336,11 +340,9 @@ export abstract class BaseProperty extends DynamicPropertyContainer {
             break
           }
 
-          if (
-            distanceInLine >= addedLength
+          if (distanceInLine >= addedLength
             && distanceInLine
-            < addedLength + (bezierData.points[j + 1]?.partialLength ?? 0)
-          ) {
+            < addedLength + (bezierData.points[j + 1]?.partialLength ?? 0)) {
             segmentPerc
               = (distanceInLine - addedLength)
                 / (bezierData.points[j + 1]?.partialLength ?? 0)
@@ -394,7 +396,9 @@ export abstract class BaseProperty extends DynamicPropertyContainer {
             time = (frameNum - keyTime) / (nextKeyTime - keyTime)
 
           quaternionToEuler(newValue, slerp(
-            quatStart, quatEnd, time
+            quatStart,
+            quatEnd,
+            time
           ))
         }
       }
@@ -413,11 +417,9 @@ export abstract class BaseProperty extends DynamicPropertyContainer {
                 if ((keyframeMetadata.__fnct as any)[i]) {
                   fnc = (keyframeMetadata.__fnct as any)[i]
                 }
-                else if (
-                  isArray(keyData.o.y)
+                else if (isArray(keyData.o.y)
                   && isArray(keyData.i.y)
-                  && isArray(keyData.i.x)
-                ) {
+                  && isArray(keyData.i.x)) {
                   outX
                     = keyData.o.x[i] ?? keyData.o.x[0]
                   outY
@@ -427,7 +429,10 @@ export abstract class BaseProperty extends DynamicPropertyContainer {
                   inY
                     = keyData.i.y[i] ?? keyData.i.y[0]
                   fnc = getBezierEasing(
-                    outX, outY, inX, inY
+                    outX,
+                    outY,
+                    inX,
+                    inY
                   ).get
                   ; (keyframeMetadata.__fnct as any)[i] = fnc
                 }
@@ -441,7 +446,10 @@ export abstract class BaseProperty extends DynamicPropertyContainer {
                 inX = keyData.i.x as number
                 inY = keyData.i.y as number
                 fnc = getBezierEasing(
-                  outX, outY, inX, inY
+                  outX,
+                  outY,
+                  inX,
+                  inY
                 ).get
                 keyData.keyframeMetadata = fnc
               }

@@ -6,7 +6,9 @@ import { SVGEffects } from '@/elements/svg/SVGEffects'
 import { createElementID } from '@/utils'
 import {
   BlendMode,
-  LayerType, MatteMode, MatteModeName
+  LayerType,
+  MatteMode,
+  MatteModeName
 } from '@/utils/enums'
 import { featureSupport } from '@/utils/featureSupport'
 import { createAlphaToLuminanceFilter, createFilter } from '@/utils/FiltersFactory'
@@ -76,9 +78,8 @@ export abstract class SVGBaseElement extends RenderableDOMElement {
       const cp = createNS<SVGClipPathElement>('clipPath'),
         pt = createNS<SVGPathElement>('path')
 
-      pt.setAttribute('d',
-        `M0,0 L${this.data.w},0 L${this.data.w},${this.data.h} L0,${this.data.h
-        }z`)
+      pt.setAttribute('d', `M0,0 L${this.data.w},0 L${this.data.w},${this.data.h} L0,${this.data.h
+      }z`)
       const clipId = createElementID()
 
       cp.id = clipId
@@ -100,8 +101,7 @@ export abstract class SVGBaseElement extends RenderableDOMElement {
         }
       }
       else {
-        this.layerElement.setAttribute('clip-path',
-          `url(${getLocationHref()}#${clipId})`)
+        this.layerElement.setAttribute('clip-path', `url(${getLocationHref()}#${clipId})`)
       }
     }
     if (this.data.bm !== BlendMode.Normal) {
@@ -160,8 +160,7 @@ export abstract class SVGBaseElement extends RenderableDOMElement {
           const masker = createNS<SVGMaskElement>('mask')
 
           masker.id = id
-          masker.setAttribute('mask-type',
-            matteType === MatteMode.Luminance ? MatteModeName.Luminance : MatteModeName.Alpha)
+          masker.setAttribute('mask-type', matteType === MatteMode.Luminance ? MatteModeName.Luminance : MatteModeName.Alpha)
           useElement = createNS<SVGUseElement>('use')
           useElement.setAttributeNS(
             NAMESPACE_X_LINK,
@@ -254,12 +253,10 @@ export abstract class SVGBaseElement extends RenderableDOMElement {
       throw new Error(`${this.constructor.name}: finalTransform is not implemented`)
     }
     if (this.finalTransform._localMatMdf) {
-      this.transformedElement?.setAttribute('transform',
-        this.finalTransform.localMat.to2dCSS())
+      this.transformedElement?.setAttribute('transform', this.finalTransform.localMat.to2dCSS())
     }
     if (this.finalTransform._opMdf) {
-      this.transformedElement?.setAttribute('opacity',
-        `${this.finalTransform.localOpacity}`)
+      this.transformedElement?.setAttribute('opacity', `${this.finalTransform.localOpacity}`)
     }
   }
 

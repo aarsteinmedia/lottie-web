@@ -22,7 +22,9 @@ export abstract class ShapeExpressions extends ShapeProperty {
 
   normalOnPath(perc: number, time: number) {
     return this.vectorOnPath(
-      perc, time, 'normal'
+      perc,
+      time,
+      'normal'
     )
   }
 
@@ -57,7 +59,12 @@ export abstract class ShapeExpressions extends ShapeProperty {
 
         if (shapePath) {
           pt = Bezier.getPointInSegment(
-            shapePath.v[initIndex], shapePath.v[endIndex], shapePath.o[initIndex], shapePath.i[endIndex], segmentPerc, lengths[i]
+            shapePath.v[initIndex],
+            shapePath.v[endIndex],
+            shapePath.o[initIndex],
+            shapePath.i[endIndex],
+            segmentPerc,
+            lengths[i]
           )
         }
 
@@ -79,12 +86,16 @@ export abstract class ShapeExpressions extends ShapeProperty {
 
   tangentOnPath(perc: number, time: number) {
     return this.vectorOnPath(
-      perc, time, 'tangent'
+      perc,
+      time,
+      'tangent'
     )
   }
 
   vectorOnPath(
-    percFromProps: number, time: number, vectorType: string
+    percFromProps: number,
+    time: number,
+    vectorType: string
   ) {
     let perc = percFromProps
 

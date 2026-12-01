@@ -96,8 +96,7 @@ export class SVGMatte3Effect {
     }
   }
 
-  setElementAsMask(elem: ElementInterfaceIntersect,
-    mask: ElementInterfaceIntersect) {
+  setElementAsMask(elem: ElementInterfaceIntersect, mask: ElementInterfaceIntersect) {
     if (!this.findSymbol(mask)) {
       const symbolId = createElementID(),
         masker = createNS<SVGMaskElement>('mask')

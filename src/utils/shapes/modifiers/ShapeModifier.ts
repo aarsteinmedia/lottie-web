@@ -17,13 +17,13 @@ import { INITIAL_DEFAULT_FRAME } from '@/utils/helpers/constants'
 import { DynamicPropertyContainer } from '@/utils/helpers/DynamicPropertyContainer'
 import { newShapeCollection } from '@/utils/pooling/ShapeCollectionPool'
 
-export type ModifierInterface
-  = | OffsetPathModifier
-    | PuckerAndBloatModifier
-    | RepeaterModifier
-    | RoundCornersModifier
-    | TrimModifier
-    | ZigZagModifier
+export type ModifierInterface =
+  | OffsetPathModifier
+  | PuckerAndBloatModifier
+  | RepeaterModifier
+  | RoundCornersModifier
+  | TrimModifier
+  | ZigZagModifier
 
 export class ShapeModifier extends DynamicPropertyContainer {
   closed?: boolean

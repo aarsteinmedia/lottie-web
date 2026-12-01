@@ -8,8 +8,7 @@ import { ShapeModifier } from '@/utils/shapes/modifiers/ShapeModifier'
 
 export class PuckerAndBloatModifier extends ShapeModifier {
   amount?: ValueProperty
-  override initModifierProperties(elem: ElementInterfaceIntersect,
-    data: Shape) {
+  override initModifierProperties(elem: ElementInterfaceIntersect, data: Shape) {
     this.getValue = this.processKeys
     this.amount = PropertyFactory.getProp(
       elem,
@@ -46,7 +45,13 @@ export class PuckerAndBloatModifier extends ShapeModifier {
       iX = (path.i[i]?.[0] ?? 0) + ((centerPoint[0] ?? 0) - (path.i[i]?.[0] ?? 0)) * -percent
       iY = (path.i[i]?.[1] ?? 0) + ((centerPoint[1] ?? 0) - (path.i[i]?.[1] ?? 0)) * -percent
       clonedPath.setTripleAt(
-        vX, vY, oX, oY, iX, iY, i
+        vX,
+        vY,
+        oX,
+        oY,
+        iX,
+        iY,
+        i
       )
     }
 

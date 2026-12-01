@@ -36,12 +36,16 @@ function getShapeProp(
 
       if (keys?.length) {
         prop = new KeyframeShapeProperty(
-          elem, data, type
+          elem,
+          data,
+          type
         )
         break
       }
       prop = new ShapeProperty(
-        elem, data, type
+        elem,
+        data,
+        type
       )
       break
     }

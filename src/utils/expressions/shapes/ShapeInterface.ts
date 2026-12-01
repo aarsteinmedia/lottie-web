@@ -41,27 +41,37 @@ export class ShapeExpressionInterface {
   parentGroup: LayerExpressionInterface
   propertyGroup: PropertyGroupFactory
   constructor(
-    shapes: Shape[], view: ShapeGroupData, propertyGroup: LayerExpressionInterface
+    shapes: Shape[],
+    view: ShapeGroupData,
+    propertyGroup: LayerExpressionInterface
   ) {
     this.parentGroup = propertyGroup
     this.propertyGroup = new PropertyGroupFactory(this, this.parentGroupWrapper)
     this.interfaces = this.iterateElements(
-      shapes, view, this.propertyGroup
+      shapes,
+      view,
+      this.propertyGroup
     )
     this.numProperties = this.interfaces.length
   }
 
   contentsInterfaceFactory(
-    shape: Shape, view: ShapeGroupData, propertyGroup: PropertyGroupFactory
+    shape: Shape,
+    view: ShapeGroupData,
+    propertyGroup: PropertyGroupFactory
   ) {
     ContentInterface.prototype.propertyGroup = new PropertyGroupFactory(ContentInterface, propertyGroup)
 
     this.interfaces = this.iterateElements(
-      shape.it ?? null, view.it, ContentInterface.prototype.propertyGroup
+      shape.it ?? null,
+      view.it,
+      ContentInterface.prototype.propertyGroup
     )
     ContentInterface.prototype.numProperties = this.interfaces.length
     const transformInterface = this.transformInterfaceFactory(
-      shape.it[shape.it.length - 1], view.it[view.it.length - 1], ContentInterface.prototype.propertyGroup
+      shape.it[shape.it.length - 1],
+      view.it[view.it.length - 1],
+      ContentInterface.prototype.propertyGroup
     )
 
     ContentInterface.prototype.transform = transformInterface
@@ -76,7 +86,9 @@ export class ShapeExpressionInterface {
   }
 
   ellipseInterfaceFactory(
-    shape: Shape, view: SVGShapeData, propertyGroup: PropertyGroupFactory
+    shape: Shape,
+    view: SVGShapeData,
+    propertyGroup: PropertyGroupFactory
   ) {
     const _propertyGroup = new PropertyGroupFactory(EllipseInterface, propertyGroup)
 
@@ -95,7 +107,9 @@ export class ShapeExpressionInterface {
   }
 
   fillInterfaceFactory(
-    shape: Shape, view: SVGFillStyleData, propertyGroup: PropertyGroupFactory
+    shape: Shape,
+    view: SVGFillStyleData,
+    propertyGroup: PropertyGroupFactory
   ) {
     FillInterface.prototype._name = shape.nm
     FillInterface.prototype.c = view.c
@@ -134,7 +148,9 @@ export class ShapeExpressionInterface {
   }
 
   gradientFillInterfaceFactory(
-    shape: Shape, view: SVGGradientFillStyleData, propertyGroup: PropertyGroupFactory
+    shape: Shape,
+    view: SVGGradientFillStyleData,
+    propertyGroup: PropertyGroupFactory
   ) {
     GradientFillInterface.prototype._name = shape.nm
     GradientFillInterface.prototype.prop = view
@@ -148,14 +164,20 @@ export class ShapeExpressionInterface {
   }
 
   groupInterfaceFactory(
-    shape: Shape, view: ShapeGroupData, propertyGroup: PropertyGroupFactory
+    shape: Shape,
+    view: ShapeGroupData,
+    propertyGroup: PropertyGroupFactory
   ) {
     GroupInterface.prototype.propertyGroup = new PropertyGroupFactory(GroupInterface, propertyGroup)
     const content = this.contentsInterfaceFactory(
-      shape, view, GroupInterface.prototype.propertyGroup
+      shape,
+      view,
+      GroupInterface.prototype.propertyGroup
     )
     const transformInterface = this.transformInterfaceFactory(
-      shape.it[shape.it.length - 1], view.it[view.it.length - 1], GroupInterface.prototype.propertyGroup
+      shape.it[shape.it.length - 1],
+      view.it[view.it.length - 1],
+      GroupInterface.prototype.propertyGroup
     )
 
     GroupInterface.prototype.content = content
@@ -171,7 +193,9 @@ export class ShapeExpressionInterface {
   }
 
   iterateElements(
-    shapes: null | Shape[], view: ShapeGroupData | ShapeGroupData[], propertyGroup: PropertyGroupFactory
+    shapes: null | Shape[],
+    view: ShapeGroupData | ShapeGroupData[],
+    propertyGroup: PropertyGroupFactory
   ) {
     const arr: ShapePathInterface[] = [],
       { length } = shapes ?? []
@@ -183,28 +207,36 @@ export class ShapeExpressionInterface {
       switch (shapes[i].ty) {
         case ShapeType.Group: {
           arr.push(this.groupInterfaceFactory(
-            shapes[i], (view as ShapeGroupData[])[i], propertyGroup
+            shapes[i],
+            (view as ShapeGroupData[])[i],
+            propertyGroup
           ))
 
           break
         }
         case ShapeType.Fill: {
           arr.push(this.fillInterfaceFactory(
-            shapes[i], (view as ShapeGroupData[])[i], propertyGroup
+            shapes[i],
+            (view as ShapeGroupData[])[i],
+            propertyGroup
           ))
 
           break
         }
         case ShapeType.Stroke: {
           arr.push(this.strokeInterfaceFactory(
-            shapes[i], (view as ShapeGroupData[])[i], propertyGroup
+            shapes[i],
+            (view as ShapeGroupData[])[i],
+            propertyGroup
           ))
 
           break
         }
         case ShapeType.Trim: {
           arr.push(this.trimInterfaceFactory(
-            shapes[i], (view as ShapeGroupData[])[i], propertyGroup
+            shapes[i],
+            (view as ShapeGroupData[])[i],
+            propertyGroup
           ))
 
           break
@@ -216,56 +248,72 @@ export class ShapeExpressionInterface {
         }
         case ShapeType.Ellipse: {
           arr.push(this.ellipseInterfaceFactory(
-            shapes[i], (view as ShapeGroupData[])[i], propertyGroup
+            shapes[i],
+            (view as ShapeGroupData[])[i],
+            propertyGroup
           ))
 
           break
         }
         case ShapeType.PolygonStar: {
           arr.push(this.starInterfaceFactory(
-            shapes[i], (view as ShapeGroupData[])[i], propertyGroup
+            shapes[i],
+            (view as ShapeGroupData[])[i],
+            propertyGroup
           ))
 
           break
         }
         case ShapeType.Path: {
           arr.push(new ShapePathInterface(
-            shapes[i], (view as ShapeGroupData[])[i], propertyGroup
+            shapes[i],
+            (view as ShapeGroupData[])[i],
+            propertyGroup
           ))
 
           break
         }
         case ShapeType.Rectangle: {
           arr.push(this.rectInterfaceFactory(
-            shapes[i], (view as ShapeGroupData[])[i], propertyGroup
+            shapes[i],
+            (view as ShapeGroupData[])[i],
+            propertyGroup
           ))
 
           break
         }
         case ShapeType.RoundedCorners: {
           arr.push(this.roundedInterfaceFactory(
-            shapes[i], (view as ShapeGroupData[])[i], propertyGroup
+            shapes[i],
+            (view as ShapeGroupData[])[i],
+            propertyGroup
           ))
 
           break
         }
         case ShapeType.Repeater: {
           arr.push(this.repeaterInterfaceFactory(
-            shapes[i], (view as ShapeGroupData[])[i], propertyGroup
+            shapes[i],
+            (view as ShapeGroupData[])[i],
+            propertyGroup
           ))
 
           break
         }
         case ShapeType.GradientFill: {
           arr.push(this.gradientFillInterfaceFactory(
-            shapes[i], (view as ShapeGroupData[])[i], propertyGroup
+            shapes[i],
+            (view as ShapeGroupData[])[i],
+            propertyGroup
           ))
 
           break
         }
         default: {
           arr.push(this.defaultInterfaceFactory(
-            shapes[i], (view as ShapeGroupData[])[i], propertyGroup
+            shapes[i],
+            (view as ShapeGroupData[])[i],
+            propertyGroup
           ))
         }
       }
@@ -279,7 +327,9 @@ export class ShapeExpressionInterface {
   }
 
   rectInterfaceFactory(
-    shape: Shape, view: SVGShapeData, propertyGroup: PropertyGroupFactory
+    shape: Shape,
+    view: SVGShapeData,
+    propertyGroup: PropertyGroupFactory
   ) {
     RectInterface.prototype.shape = shape
     const _propertyGroup = new PropertyGroupFactory(RectInterface, propertyGroup),
@@ -299,7 +349,9 @@ export class ShapeExpressionInterface {
   }
 
   repeaterInterfaceFactory(
-    shape: Shape, view: RepeaterModifier, propertyGroup: LayerExpressionInterface
+    shape: Shape,
+    view: RepeaterModifier,
+    propertyGroup: LayerExpressionInterface
   ) {
     RepeaterInterface.prototype.shape = shape
     RepeaterInterface.prototype.propertyIndex = shape.ix
@@ -318,7 +370,9 @@ export class ShapeExpressionInterface {
   }
 
   roundedInterfaceFactory(
-    shape: Shape, view: RoundCornersModifier, propertyGroup: PropertyGroupFactory
+    shape: Shape,
+    view: RoundCornersModifier,
+    propertyGroup: PropertyGroupFactory
   ) {
     RoundCornersInterface.prototype.shape = shape
     RoundCornersInterface.prototype._name = shape.nm
@@ -334,7 +388,9 @@ export class ShapeExpressionInterface {
   }
 
   starInterfaceFactory(
-    shape: Shape, view: ShapeData, propertyGroup: PropertyGroupFactory,
+    shape: Shape,
+    view: ShapeData,
+    propertyGroup: PropertyGroupFactory,
   ) {
     StarInterface.prototype.shape = shape
 
@@ -360,7 +416,9 @@ export class ShapeExpressionInterface {
   }
 
   strokeInterfaceFactory(
-    shape: Shape, view: SVGStrokeStyleData, propertyGroup: PropertyGroupFactory
+    shape: Shape,
+    view: SVGStrokeStyleData,
+    propertyGroup: PropertyGroupFactory
   ) {
     const dashOb: Record<PropertyKey, unknown> = {},
       _propertyGroup = new PropertyGroupFactory(StrokeInterface, propertyGroup),
@@ -368,7 +426,9 @@ export class ShapeExpressionInterface {
 
     function addPropertyToDashOb(it: number) {
       Object.defineProperty(
-        dashOb, (shape.d as StrokeData[] | undefined)?.[it].nm, { get: expressionPropertyFactory(view.d.dataProps[it].p) }
+        dashOb,
+        (shape.d as StrokeData[] | undefined)?.[it].nm,
+        { get: expressionPropertyFactory(view.d.dataProps[it].p) }
       )
     }
 
@@ -392,7 +452,9 @@ export class ShapeExpressionInterface {
   }
 
   transformInterfaceFactory(
-    shape: Shape, view: SVGTransformData | SVGFillStyleData, propertyGroup: PropertyGroupFactory
+    shape: Shape,
+    view: SVGTransformData | SVGFillStyleData,
+    propertyGroup: PropertyGroupFactory
   ) {
     TransformInterface.prototype.shape = shape
     const _propertyGroup = new PropertyGroupFactory(TransformInterface, propertyGroup)
@@ -419,7 +481,9 @@ export class ShapeExpressionInterface {
   }
 
   trimInterfaceFactory(
-    shape: Shape, view: TrimModifier, propertyGroup: PropertyGroupFactory
+    shape: Shape,
+    view: TrimModifier,
+    propertyGroup: PropertyGroupFactory
   ) {
     TrimInterface.prototype.shape = shape
     const _propertyGroup = new PropertyGroupFactory(TrimInterface, propertyGroup)

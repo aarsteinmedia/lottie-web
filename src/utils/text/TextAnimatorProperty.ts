@@ -17,7 +17,9 @@ import type { StarShapeProperty } from '@/utils/shapes/properties/StarShapePrope
 
 import {
   degToRad,
-  devError, isArray, toRGBString
+  devError,
+  isArray,
+  toRGBString
 } from '@/utils'
 import { buildBezierData, type BezierData } from '@/utils/Bezier'
 import { RendererType } from '@/utils/enums'
@@ -29,13 +31,19 @@ import { LetterProps } from '@/utils/text/LetterProps'
 import { TextAnimatorDataProperty } from '@/utils/text/TextAnimatorDataProperty'
 
 const rgbToHSV = (
-    r: number, g: number, b: number
+    r: number,
+    g: number,
+    b: number
   ): Vector3 => {
     const max = Math.max(
-        r, g, b
+        r,
+        g,
+        b
       ),
       min = Math.min(
-        r, g, b
+        r,
+        g,
+        b
       ),
       d = max - min
     let h = 0
@@ -73,7 +81,9 @@ const rgbToHSV = (
     ]
   },
   HSVtoRGB = (
-    h: number, s: number, v: number
+    h: number,
+    s: number,
+    v: number
   ): Vector3 => {
     let r = 0,
       g = 0,
@@ -134,7 +144,9 @@ const rgbToHSV = (
   },
   addBrightnessToRGB = (color: Vector3, offset: number) => {
     const hsv = rgbToHSV(
-      color[0] * 255, color[1] * 255, color[2] * 255
+      color[0] * 255,
+      color[1] * 255,
+      color[2] * 255
     )
 
     hsv[2] += offset
@@ -146,12 +158,16 @@ const rgbToHSV = (
     }
 
     return HSVtoRGB(
-      hsv[0], hsv[1], hsv[2]
+      hsv[0],
+      hsv[1],
+      hsv[2]
     )
   },
   addHueToRGB = (color: Vector3, offset: number): Vector3 => {
     const hsv = rgbToHSV(
-      color[0] * 255, color[1] * 255, color[2] * 255
+      color[0] * 255,
+      color[1] * 255,
+      color[2] * 255
     )
 
     hsv[0] += offset / 360
@@ -163,12 +179,16 @@ const rgbToHSV = (
     }
 
     return HSVtoRGB(
-      hsv[0], hsv[1], hsv[2]
+      hsv[0],
+      hsv[1],
+      hsv[2]
     )
   },
   addSaturationToRGB = (color: Vector3, offset: number) => {
     const hsv = rgbToHSV(
-      color[0] * 255, color[1] * 255, color[2] * 255
+      color[0] * 255,
+      color[1] * 255,
+      color[2] * 255
     )
 
     hsv[1] += offset
@@ -180,7 +200,9 @@ const rgbToHSV = (
     }
 
     return HSVtoRGB(
-      hsv[0], hsv[1], hsv[2]
+      hsv[0],
+      hsv[1],
+      hsv[2]
     )
   }
 
@@ -215,12 +237,10 @@ export class TextAnimatorProperty extends DynamicPropertyContainer {
   getMeasures(documentData: DocumentData, lettersChangedFlag?: boolean) {
     try {
       this.lettersChangedFlag = Boolean(lettersChangedFlag)
-      if (
-        !this._mdf
+      if (!this._mdf
         && !this._isFirstFrame
         && !lettersChangedFlag
-        && (!this._hasMaskedPath || !this._pathData.m?._mdf)
-      ) {
+        && (!this._hasMaskedPath || !this._pathData.m?._mdf)) {
         return
       }
       this._isFirstFrame = false
@@ -403,8 +423,7 @@ export class TextAnimatorProperty extends DynamicPropertyContainer {
               animatorFirstCharOffset += animVal * justifyOffsetMult
             }
             animatorSelector = animators[j]?.s
-            mult = animatorSelector?.getMult(letters[i]?.anIndexes[j],
-              textData.a?.[j]?.s?.totalChars)
+            mult = animatorSelector?.getMult(letters[i]?.anIndexes[j], textData.a?.[j]?.s?.totalChars)
 
             if (mult !== undefined) {
               if (isArray(mult)) {
@@ -488,8 +507,7 @@ export class TextAnimatorProperty extends DynamicPropertyContainer {
               animatorProps = animators[j]?.a
               if (animatorProps?.p.propType) {
                 animatorSelector = animators[j]?.s
-                mult = animatorSelector?.getMult(letters[i]?.anIndexes[j],
-                  textData.a?.[j]?.s?.totalChars)
+                mult = animatorSelector?.getMult(letters[i]?.anIndexes[j], textData.a?.[j]?.s?.totalChars)
                 if (!mult) {
                   continue
                 }
@@ -506,8 +524,7 @@ export class TextAnimatorProperty extends DynamicPropertyContainer {
                 continue
               }
               animatorSelector = animators[j]?.s
-              mult = animatorSelector?.getMult(letters[i]?.anIndexes[j],
-                textData.a?.[j]?.s?.totalChars)
+              mult = animatorSelector?.getMult(letters[i]?.anIndexes[j], textData.a?.[j]?.s?.totalChars)
               if (!mult) {
                 continue
               }
@@ -535,10 +552,8 @@ export class TextAnimatorProperty extends DynamicPropertyContainer {
               currentLength += Number(this._pathData.f?.v)
             }
             while (shouldMeasure) {
-              if (
-                segmentLength + partialLength >= currentLength + animatorOffset
-                || !points
-              ) {
+              if (segmentLength + partialLength >= currentLength + animatorOffset
+                || !points) {
                 factor
                   = (currentLength + animatorOffset - segmentLength)
                     / (currentPoint?.partialLength || 0)
@@ -550,8 +565,7 @@ export class TextAnimatorProperty extends DynamicPropertyContainer {
                   = Number(prevPoint?.point[1])
                     + (Number(currentPoint?.point[1]) - Number(prevPoint?.point[1]))
                     * factor
-                matrixHelper.translate(-alignment[0] * (letters[i]?.an ?? 0) * 0.005,
-                  -(alignment[1] * yOff) * 0.01)
+                matrixHelper.translate(-alignment[0] * (letters[i]?.an ?? 0) * 0.005, -(alignment[1] * yOff) * 0.01)
                 shouldMeasure = false
               }
               else if (points.length > 0) {
@@ -581,13 +595,17 @@ export class TextAnimatorProperty extends DynamicPropertyContainer {
             }
             off = (letters[i]?.an ?? 0) / 2 - (letters[i]?.add ?? 0)
             matrixHelper.translate(
-              -off, 0, 0
+              -off,
+              0,
+              0
             )
           }
           else {
             off = (letters[i]?.an ?? 0) / 2 - (letters[i]?.add ?? 0)
             matrixHelper.translate(
-              -off, 0, 0
+              -off,
+              0,
+              0
             )
 
             // Grouping alignment
@@ -604,8 +622,7 @@ export class TextAnimatorProperty extends DynamicPropertyContainer {
               continue
             }
             animatorSelector = animators[j]?.s
-            mult = animatorSelector?.getMult(letters[i]?.anIndexes[j],
-              textData.a?.[j]?.s?.totalChars)
+            mult = animatorSelector?.getMult(letters[i]?.anIndexes[j], textData.a?.[j]?.s?.totalChars)
             // This condition is to prevent applying tracking to first character in each line. Might be better to use a boolean "isNewLine"
             if (xPos !== 0 || documentData.j !== 0) {
               if (this._hasMaskedPath) {
@@ -655,8 +672,7 @@ export class TextAnimatorProperty extends DynamicPropertyContainer {
             animatorProps = animators[j]?.a ?? {}
             if (animatorProps.a?.propType) {
               animatorSelector = animators[j]?.s
-              mult = animatorSelector?.getMult(letters[i]?.anIndexes[j],
-                textData.a?.[j]?.s?.totalChars)
+              mult = animatorSelector?.getMult(letters[i]?.anIndexes[j], textData.a?.[j]?.s?.totalChars)
               if (!mult || !isArray(animatorProps.a.v)) {
                 continue
               }
@@ -680,8 +696,7 @@ export class TextAnimatorProperty extends DynamicPropertyContainer {
             animatorProps = animators[j]?.a ?? {}
             if (animatorProps.s?.propType) {
               animatorSelector = animators[j]?.s
-              mult = animatorSelector?.getMult(letters[i]?.anIndexes[j],
-                textData.a?.[j]?.s?.totalChars)
+              mult = animatorSelector?.getMult(letters[i]?.anIndexes[j], textData.a?.[j]?.s?.totalChars)
               if (!mult || !isArray(animatorProps.s.v)) {
                 continue
               }
@@ -704,19 +719,16 @@ export class TextAnimatorProperty extends DynamicPropertyContainer {
           for (j = 0; j < animators.length; j++) {
             animatorProps = animators[j]?.a ?? {}
             animatorSelector = animators[j]?.s
-            mult = animatorSelector?.getMult(letters[i]?.anIndexes[j],
-              textData.a?.[j]?.s?.totalChars)
+            mult = animatorSelector?.getMult(letters[i]?.anIndexes[j], textData.a?.[j]?.s?.totalChars)
             if (!mult) {
               continue
             }
             if (animatorProps.sk?.propType) {
               if (isArray(mult)) {
-                matrixHelper.skewFromAxis(-Number(animatorProps.sk.v) * (mult[0] ?? 1),
-                  Number(animatorProps.sa?.v) * (mult[1] ?? 1))
+                matrixHelper.skewFromAxis(-Number(animatorProps.sk.v) * (mult[0] ?? 1), Number(animatorProps.sa?.v) * (mult[1] ?? 1))
               }
               else {
-                matrixHelper.skewFromAxis(-Number(animatorProps.sk.v) * mult,
-                  Number(animatorProps.sa?.v) * mult)
+                matrixHelper.skewFromAxis(-Number(animatorProps.sk.v) * mult, Number(animatorProps.sa?.v) * mult)
               }
             }
             if (animatorProps.r?.propType) {
@@ -761,11 +773,9 @@ export class TextAnimatorProperty extends DynamicPropertyContainer {
                 sw += Number(animatorProps.sw.v) * mult
               }
             }
-            if (
-              documentData.strokeColorAnim
+            if (documentData.strokeColorAnim
               && animatorProps.sc?.propType
-              && isArray(animatorProps.sc.v)
-            ) {
+              && isArray(animatorProps.sc.v)) {
               for (k = 0; k < 3; k++) {
                 if (isArray(mult)) {
                   ;sc[k] += ((animatorProps.sc.v[k] ?? 0) - (sc[k] ?? 0)) * (mult[0] ?? 1)
@@ -799,8 +809,7 @@ export class TextAnimatorProperty extends DynamicPropertyContainer {
               }
               if (animatorProps.fs?.propType) {
                 if (isArray(mult)) {
-                  fc = addSaturationToRGB(fc,
-                    Number(animatorProps.fs.v) * (mult[0] ?? 1))
+                  fc = addSaturationToRGB(fc, Number(animatorProps.fs.v) * (mult[0] ?? 1))
                 }
                 else {
                   fc = addSaturationToRGB(fc, Number(animatorProps.fs.v) * mult)
@@ -808,8 +817,7 @@ export class TextAnimatorProperty extends DynamicPropertyContainer {
               }
               if (animatorProps.fb?.propType) {
                 if (isArray(mult)) {
-                  fc = addBrightnessToRGB(fc,
-                    Number(animatorProps.fb.v) * (mult[0] ?? 1))
+                  fc = addBrightnessToRGB(fc, Number(animatorProps.fb.v) * (mult[0] ?? 1))
                 }
                 else {
                   fc = addBrightnessToRGB(fc, Number(animatorProps.fb.v) * mult)
@@ -823,8 +831,7 @@ export class TextAnimatorProperty extends DynamicPropertyContainer {
 
             if (animatorProps.p?.propType) {
               animatorSelector = animators[j]?.s
-              mult = animatorSelector?.getMult(letters[i]?.anIndexes[j],
-                textData.a?.[j]?.s?.totalChars)
+              mult = animatorSelector?.getMult(letters[i]?.anIndexes[j], textData.a?.[j]?.s?.totalChars)
               if (!mult || !isArray(animatorProps.p.v)) {
                 continue
               }
@@ -874,7 +881,9 @@ export class TextAnimatorProperty extends DynamicPropertyContainer {
             matrixHelper.translate(0, -Number(documentData.ls))
 
             matrixHelper.translate(
-              0, alignment[1] * yOff * 0.01 + yPos, 0
+              0,
+              alignment[1] * yOff * 0.01 + yPos,
+              0
             )
             if (this._pathData.p?.v) {
               tanAngle
@@ -888,7 +897,9 @@ export class TextAnimatorProperty extends DynamicPropertyContainer {
               matrixHelper.rotate(degToRad(-rot))
             }
             matrixHelper.translate(
-              xPathPos, yPathPos, 0
+              xPathPos,
+              yPathPos,
+              0
             )
             currentLength -= alignment[0] * (letters[i]?.an ?? 0) * 0.005
             if (letters[i + 1] && ind !== letters[i + 1]?.ind) {
@@ -899,7 +910,9 @@ export class TextAnimatorProperty extends DynamicPropertyContainer {
           }
           else {
             matrixHelper.translate(
-              xPos, yPos, 0
+              xPos,
+              yPos,
+              0
             )
 
             if (documentData.ps) {
@@ -940,7 +953,9 @@ export class TextAnimatorProperty extends DynamicPropertyContainer {
             }
             matrixHelper.translate(0, -Number(documentData.ls))
             matrixHelper.translate(
-              off, 0, 0
+              off,
+              0,
+              0
             )
             matrixHelper.translate(
               alignment[0] * letters[i]?.an * 0.005,
@@ -1036,20 +1051,40 @@ export class TextAnimatorProperty extends DynamicPropertyContainer {
     if (this._textData.p && 'm' in this._textData.p && this._elem.maskManager) {
       this._pathData = {
         a: getProp(
-          this._elem, this._textData.p.a, 0, 0, this as unknown as ElementInterfaceIntersect
+          this._elem,
+          this._textData.p.a,
+          0,
+          0,
+          this as unknown as ElementInterfaceIntersect
         ) as ValueProperty,
         f: getProp(
-          this._elem, this._textData.p.f, 0, 0, this as unknown as ElementInterfaceIntersect
+          this._elem,
+          this._textData.p.f,
+          0,
+          0,
+          this as unknown as ElementInterfaceIntersect
         ) as ValueProperty,
         l: getProp(
-          this._elem, this._textData.p.l, 0, 0, this as unknown as ElementInterfaceIntersect
+          this._elem,
+          this._textData.p.l,
+          0,
+          0,
+          this as unknown as ElementInterfaceIntersect
         ) as ValueProperty,
         m: this._elem.maskManager.getMaskProperty(this._textData.p.m),
         p: getProp(
-          this._elem, this._textData.p.p, 0, 0, this as unknown as ElementInterfaceIntersect
+          this._elem,
+          this._textData.p.p,
+          0,
+          0,
+          this as unknown as ElementInterfaceIntersect
         ) as ValueProperty,
         r: getProp(
-          this._elem, this._textData.p.r, 0, 0, this as unknown as ElementInterfaceIntersect
+          this._elem,
+          this._textData.p.r,
+          0,
+          0,
+          this as unknown as ElementInterfaceIntersect
         ) as ValueProperty,
       }
       this._hasMaskedPath = true
@@ -1058,7 +1093,11 @@ export class TextAnimatorProperty extends DynamicPropertyContainer {
       this._hasMaskedPath = false
     }
     this._moreOptions.alignment = getProp(
-      this._elem, this._textData.m?.a, 1, 0, this as unknown as ElementInterfaceIntersect
+      this._elem,
+      this._textData.m?.a,
+      1,
+      0,
+      this as unknown as ElementInterfaceIntersect
     ) as MultiDimensionalProperty
   }
 }

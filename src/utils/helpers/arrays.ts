@@ -39,10 +39,8 @@ const createTypedArray = (() => {
 
     return createRegularArray(type, len)
   }
-  if (
-    typeof Uint8ClampedArray === 'function'
-    && typeof Float32Array === 'function'
-  ) {
+  if (typeof Uint8ClampedArray === 'function'
+    && typeof Float32Array === 'function') {
     return createTypedArrayFactory
   }
 

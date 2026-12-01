@@ -1,5 +1,8 @@
 import type {
-  ElementInterfaceIntersect, Shape, Vector2, VectorProperty
+  ElementInterfaceIntersect,
+  Shape,
+  Vector2,
+  VectorProperty
 } from '@/types'
 import type { ValueProperty } from '@/utils/properties/ValueProperty'
 import type { ShapePath } from '@/utils/shapes/ShapePath'
@@ -29,18 +32,26 @@ const crossProduct = (a: number[], b: number[]) => [
   ],
 
   polarOffset = (
-    p: Vector2, angle: number, length: number
+    p: Vector2,
+    angle: number,
+    length: number
   ): Vector2 => [p[0] + Math.cos(angle) * length, p[1] - Math.sin(angle) * length],
 
   linearOffset = (
-    p1: Vector2, p2: Vector2, amount: number
+    p1: Vector2,
+    p2: Vector2,
+    amount: number
   ): Vector2[] => {
     const angle = Math.atan2(p2[0] - p1[0], p2[1] - p1[1])
 
     return [polarOffset(
-      p1, angle, amount
+      p1,
+      angle,
+      amount
     ), polarOffset(
-      p2, angle, amount
+      p2,
+      angle,
+      amount
     )]
   },
 
@@ -109,25 +120,36 @@ const crossProduct = (a: number[], b: number[]) => [
         center = lineIntersection(
           p0,
           polarOffset(
-            p0, angleOut + Math.PI / 2, 100
+            p0,
+            angleOut + Math.PI / 2,
+            100
           ),
           p1,
           polarOffset(
-            p1, angleOut + Math.PI / 2, 100
+            p1,
+            angleOut + Math.PI / 2,
+            100
           )
         ),
         radius = center ? pointDistance(center, p0) : pointDistance(p0, p1) / 2
 
       let tan = polarOffset(
-        p0, angleOut, 2 * radius * ROUND_CORNER
+        p0,
+        angleOut,
+        2 * radius * ROUND_CORNER
       )
 
       outputBezier.setXYAt(
-        tan[0], tan[1], BezierProperty.OutTangents, outputBezier.length() - 1
+        tan[0],
+        tan[1],
+        BezierProperty.OutTangents,
+        outputBezier.length() - 1
       )
 
       tan = polarOffset(
-        p1, angleIn, 2 * radius * ROUND_CORNER
+        p1,
+        angleIn,
+        2 * radius * ROUND_CORNER
       )
       outputBezier.setTripleAt(
         p1[0],
@@ -146,7 +168,10 @@ const crossProduct = (a: number[], b: number[]) => [
     const t0 = pointEqual(p0, seg1.points[2]) ? seg1.points[0] : seg1.points[2],
       t1 = pointEqual(p1, seg2.points[1]) ? seg2.points[3] : seg2.points[1],
       intersection = lineIntersection(
-        t0, p0, p1, t1
+        t0,
+        p0,
+        p1,
+        t1
       )
 
     if (intersection && pointDistance(intersection, p0) < miterLimit) {
@@ -168,19 +193,25 @@ const crossProduct = (a: number[], b: number[]) => [
 
   offsetSegment = (segment: Segment, amount: number) => {
     let e = linearOffset(
-      segment.points[0], segment.points[1], amount
+      segment.points[0],
+      segment.points[1],
+      amount
     )
     const p0 = e[0],
       p1a = e[1]
 
     e = linearOffset(
-      segment.points[1], segment.points[2], amount
+      segment.points[1],
+      segment.points[2],
+      amount
     )
     const p1b = e[0],
       p2b = e[1]
 
     e = linearOffset(
-      segment.points[2], segment.points[3], amount
+      segment.points[2],
+      segment.points[3],
+      amount
     )
     const p2a = e[0],
       p3 = e[1]
@@ -202,7 +233,10 @@ const crossProduct = (a: number[], b: number[]) => [
     p2 = p2 ?? p2a
 
     return new PolynomialBezier(
-      p0, p1, p2, p3
+      p0,
+      p1,
+      p2,
+      p3
     )
   },
 
@@ -299,8 +333,7 @@ export class OffsetPathModifier extends ShapeModifier {
   amount?: ValueProperty
   lineJoin = StrokeLinejoin.Miter
   miterLimit?: ValueProperty
-  override initModifierProperties(elem: ElementInterfaceIntersect,
-    data: Shape) {
+  override initModifierProperties(elem: ElementInterfaceIntersect, data: Shape) {
     this.getValue = this.processKeys
     this.amount = PropertyFactory.getProp(
       elem,
@@ -455,7 +488,10 @@ export class OffsetPathModifier extends ShapeModifier {
             }
 
             localShapeCollection?.addShape(this.processPath(
-              shapePath, amount, lineJoin, miterLimit
+              shapePath,
+              amount,
+              lineJoin,
+              miterLimit
             ))
           }
         }

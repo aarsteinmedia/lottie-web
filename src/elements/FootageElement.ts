@@ -29,7 +29,9 @@ export class FootageElement extends RenderableElement {
     }
     this.footageData = globalData.imageLoader.getAsset(this.assetData) as SVGElement
     this.initBaseData(
-      data, globalData, comp
+      data,
+      globalData,
+      comp
     )
   }
 

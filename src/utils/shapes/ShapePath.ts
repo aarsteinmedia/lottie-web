@@ -66,18 +66,34 @@ export class ShapePath {
     replace?: boolean
   ) {
     this.setXYAt(
-      vX, vY, BezierProperty.Vertices, pos, replace
+      vX,
+      vY,
+      BezierProperty.Vertices,
+      pos,
+      replace
     )
     this.setXYAt(
-      oX, oY, BezierProperty.OutTangents, pos, replace
+      oX,
+      oY,
+      BezierProperty.OutTangents,
+      pos,
+      replace
     )
     this.setXYAt(
-      iX, iY, BezierProperty.InTangents, pos, replace
+      iX,
+      iY,
+      BezierProperty.InTangents,
+      pos,
+      replace
     )
   }
 
   setXYAt(
-    x: number, y: number, type: BezierProperty, pos: number, replace?: boolean
+    x: number,
+    y: number,
+    type: BezierProperty,
+    pos: number,
+    replace?: boolean
   ) {
     let arr: number[][]
 

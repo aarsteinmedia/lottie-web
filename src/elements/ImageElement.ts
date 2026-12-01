@@ -29,7 +29,9 @@ export class ImageElement extends SVGBaseElement {
     }
 
     this.initElement(
-      data, globalData, comp
+      data,
+      globalData,
+      comp
     )
     this.sourceRect = {
       height: Number(this.assetData?.h),

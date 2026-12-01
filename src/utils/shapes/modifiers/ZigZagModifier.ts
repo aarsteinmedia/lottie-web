@@ -132,8 +132,7 @@ export class ZigZagModifier extends ShapeModifier {
   frequency?: ValueProperty
   pointsType?: ValueProperty
 
-  override initModifierProperties(elem: ElementInterfaceIntersect,
-    data: Shape) {
+  override initModifierProperties(elem: ElementInterfaceIntersect, data: Shape) {
     this.getValue = this.processKeys
     this.amplitude = PropertyFactory.getProp(
       elem,
@@ -247,7 +246,10 @@ export class ZigZagModifier extends ShapeModifier {
 
           for (let j = 0; j < _length; j++) {
             localShapeCollection?.addShape(this.processPath(
-              shapePaths[j], amplitude, frequency, pointType
+              shapePaths[j],
+              amplitude,
+              frequency,
+              pointType
             ))
           }
         }

@@ -119,14 +119,14 @@ export interface TextSpan {
   style?: undefined | CSSStyleDeclaration
 }
 
-export type SVGElementInterface
-  = | SVGShapeData
-    | SVGTransformData
-    | SVGFillStyleData
-    | SVGStrokeStyleData
-    | SVGNoStyleData
-    | SVGGradientFillStyleData
-    | SVGGradientStrokeStyleData
+export type SVGElementInterface =
+  | SVGShapeData
+  | SVGTransformData
+  | SVGFillStyleData
+  | SVGStrokeStyleData
+  | SVGNoStyleData
+  | SVGGradientFillStyleData
+  | SVGGradientStrokeStyleData
 export interface Transformer {
   _localMatMdf: boolean
   _matMdf: boolean
@@ -162,16 +162,16 @@ type RenderableComponentIntersect
     & CVEffects
     & CVTextElement
 
-export type RenderableComponent
-  = | ImageElement
-    | AudioElement
-    | MaskElement
-    | SVGShapeElement
-    | SVGEffects
-    | SVGTextLottieElement
-    | CVMaskElement
-    | CVEffects
-    | CVTextElement
+export type RenderableComponent =
+  | ImageElement
+  | AudioElement
+  | MaskElement
+  | SVGShapeElement
+  | SVGEffects
+  | SVGTextLottieElement
+  | CVMaskElement
+  | CVEffects
+  | CVTextElement
 
 export interface TransformCanvas {
   h: number
@@ -262,9 +262,7 @@ export interface CompInterface extends AnimationItem {
   tm: number
 }
 
-export type GetInterface = (
-  type: keyof ExpressionInterfaces
-) => ExpressionInterface
+export type GetInterface = (type: keyof ExpressionInterfaces) => ExpressionInterface
 
 export type ExpressionInterface
   = ExpressionInterfaces[keyof ExpressionInterfaces]
@@ -292,10 +290,10 @@ export interface AnimatedContent {
   fn: null | CreateRenderFunction
 }
 
-export type CompElementInterface
-  = | BaseRenderer
-    | CVCompElement
-    | SVGCompElement
+export type CompElementInterface =
+  | BaseRenderer
+  | CVCompElement
+  | SVGCompElement
 
 export interface CVStyleElement {
   closed: boolean
@@ -413,10 +411,8 @@ export type HTMLRendererConfig = BaseRendererConfig & {
   runExpressions?: undefined | boolean
 }
 
-export interface AnimationConfiguration<
-  T extends RendererType = | RendererType.Canvas
-    | RendererType.SVG,
-> {
+export interface AnimationConfiguration<T extends RendererType = | RendererType.Canvas
+  | RendererType.SVG> {
   animationData?: undefined | AnimationData
   animType?: undefined | RendererType
   assetsPath?: undefined | string
@@ -977,25 +973,25 @@ export interface TextPathData {
   v?: undefined | ValueProperty
 }
 
-export type EffectElement
-  = | typeof SliderEffect
-    | typeof AngleEffect
-    | typeof ColorEffect
-    | typeof PointEffect
-    | typeof CheckboxEffect
-    | typeof NoValueEffect
-    | typeof LayerIndexEffect
-    | typeof MaskIndexEffect
-    | typeof SVGTintFilter
-    | typeof SVGFillFilter
-    | typeof SVGStrokeEffect
-    | typeof SVGTritoneFilter
-    | typeof SVGProLevelsFilter
-    | typeof SVGDropShadowEffect
-    | typeof SVGMatte3Effect
-    | typeof SVGGaussianBlurEffect
-    | typeof SVGTransformEffect
-    | typeof CVTransformEffect
+export type EffectElement =
+  | typeof SliderEffect
+  | typeof AngleEffect
+  | typeof ColorEffect
+  | typeof PointEffect
+  | typeof CheckboxEffect
+  | typeof NoValueEffect
+  | typeof LayerIndexEffect
+  | typeof MaskIndexEffect
+  | typeof SVGTintFilter
+  | typeof SVGFillFilter
+  | typeof SVGStrokeEffect
+  | typeof SVGTritoneFilter
+  | typeof SVGProLevelsFilter
+  | typeof SVGDropShadowEffect
+  | typeof SVGMatte3Effect
+  | typeof SVGGaussianBlurEffect
+  | typeof SVGTransformEffect
+  | typeof CVTransformEffect
 export interface EffectValue {
   ty: number
   v: {
@@ -1197,15 +1193,13 @@ export interface DataFunctionManager {
   completeLayers?: (layers: LottieLayer[], comps: LottieComp[]) => void
 }
 
-export interface WorkerEvent {
-  data: {
-    id: string
-    type: string
-    path: string
-    fullPath: string
-    animation: AnimationData
-  }
-}
+export interface WorkerEvent {data: {
+  id: string
+  type: string
+  path: string
+  fullPath: string
+  animation: AnimationData
+}}
 
 export type Merge<A, B> = Partial<A | B> & {
   [K in keyof (A | B)]: (A & B)[K]
@@ -1280,10 +1274,7 @@ export interface Keyframe {
 
 export type EffectFunction = (...args: any[]) => any
 
-export type TextEffectFunction = (
-  data: DocumentData,
-  value: string
-) => DocumentData
+export type TextEffectFunction = (data: DocumentData, value: string) => DocumentData
 
 export interface Caching {
   _lastAddedLength: number

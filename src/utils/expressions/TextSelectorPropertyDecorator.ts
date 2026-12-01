@@ -1,5 +1,7 @@
 import type {
-  ElementInterfaceIntersect, ExpressionProperty, TextRangeValue,
+  ElementInterfaceIntersect,
+  ExpressionProperty,
+  TextRangeValue,
   Vector3
 } from '@/types'
 import type { KeyframeValueProperty } from '@/utils/properties/KeyframeValueProperty'
@@ -17,7 +19,9 @@ export class TextExpressionSelectorPropFactory extends BaseProperty {
   selectorValue: number
 
   constructor(
-    elem: ElementInterfaceIntersect, data: TextRangeValue & ExpressionProperty, _arr?: unknown[]
+    elem: ElementInterfaceIntersect,
+    data: TextRangeValue & ExpressionProperty,
+    _arr?: unknown[]
   ) {
     super()
     this.pv = 1
@@ -35,7 +39,9 @@ export class TextExpressionSelectorPropFactory extends BaseProperty {
     this.k = true
     this.x = true
     this.getValue = ExpressionManager.initiateExpression.bind(this as unknown as KeyframeValueProperty)(
-      elem, data, this as unknown as KeyframeValueProperty
+      elem,
+      data,
+      this as unknown as KeyframeValueProperty
     )
     this.getMult = this.getValueProxy
     this.getVelocityAtTime = expressionHelpers.getVelocityAtTime
@@ -53,7 +59,9 @@ export class TextExpressionSelectorPropFactory extends BaseProperty {
   }
 
   getTextSelectorProp(
-    _elem: ElementInterfaceIntersect, _data: TextRangeValue, _arr: unknown[]
+    _elem: ElementInterfaceIntersect,
+    _data: TextRangeValue,
+    _arr: unknown[]
   ): KeyframeValueProperty {
     throw new Error(notImplemented)
   }
@@ -70,16 +78,22 @@ export class TextExpressionSelectorPropFactory extends BaseProperty {
 const propertyGetTextProp = TextSelectorProperty.prototype.getTextSelectorProp
 
 TextSelectorProperty.prototype.getTextSelectorProp = function (
-  elem: ElementInterfaceIntersect, data: TextRangeValue & ExpressionProperty, arr: unknown[]
+  elem: ElementInterfaceIntersect,
+  data: TextRangeValue & ExpressionProperty,
+  arr: unknown[]
 ) {
   if (data.t === 1) {
     return new TextExpressionSelectorPropFactory(
-      elem, data, arr
+      elem,
+      data,
+      arr
     )
   }
 
   propertyGetTextProp(
-    elem, data, arr
+    elem,
+    data,
+    arr
   )
 
   return null

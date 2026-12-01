@@ -14,7 +14,9 @@ import { CVSolidElement } from '@/elements/canvas/CVSolidElement'
 import { CVTextElement } from '@/elements/canvas/CVTextElement'
 import { BaseRenderer } from '@/renderers/BaseRenderer'
 import {
-  debounce, devError, getDevicePixelRatio
+  debounce,
+  devError,
+  getDevicePixelRatio
 } from '@/utils'
 import { LayerType, PreserveAspectRatio } from '@/utils/enums'
 import { createSizedArray } from '@/utils/helpers/arrays'
@@ -34,10 +36,8 @@ export abstract class CanvasRendererBase extends BaseRenderer {
   private _resizeObserver?: undefined | ResizeObserver
 
   addResizeObserver() {
-    if (
-      !this.animationItem?.wrapper
-      || this._resizeObserver
-    ) {
+    if (!this.animationItem?.wrapper
+      || this._resizeObserver) {
       return
     }
 
@@ -196,13 +196,19 @@ export abstract class CanvasRendererBase extends BaseRenderer {
   }
 
   ctxFillRect(
-    x: number, y: number, w: number, h: number
+    x: number,
+    y: number,
+    w: number,
+    h: number
   ) {
     if (!this.canvasContext) {
       throw new Error(`${this.constructor.name}: canvasContext is not implemented`)
     }
     this.canvasContext.fillRect(
-      x, y, w, h
+      x,
+      y,
+      w,
+      h
     )
   }
 
@@ -266,14 +272,12 @@ export abstract class CanvasRendererBase extends BaseRenderer {
     if (!this.canvasContext) {
       throw new Error(`${this.constructor.name}: canvasContext is not implemented`)
     }
-    if (
-      props[0] === 1
+    if (props[0] === 1
       && props[1] === 0
       && props[4] === 0
       && props[5] === 1
       && props[12] === 0
-      && props[13] === 0
-    ) {
+      && props[13] === 0) {
       return
     }
     this.canvasContext.transform(
@@ -327,14 +331,12 @@ export abstract class CanvasRendererBase extends BaseRenderer {
         throw new Error('animationItem is not implemented')
       }
 
-      if (
-        num === false
+      if (num === false
         || (this.renderedFrame === num
           && this.renderConfig?.clearCanvas === true
           && (!forceRender
             || this.destroyed
-            || num === -1))
-      ) {
+            || num === -1))) {
         return
       }
       this.renderedFrame = num
@@ -493,10 +495,8 @@ export abstract class CanvasRendererBase extends BaseRenderer {
     let elementRel,
       animationRel
 
-    if (
-      preserveAspectRatio.includes('meet')
-      || preserveAspectRatio.includes('slice')
-    ) {
+    if (preserveAspectRatio.includes('meet')
+      || preserveAspectRatio.includes('slice')) {
       const par = preserveAspectRatio.split(' '),
         fillType = par[1] || 'meet',
         pos = par[0] || 'xMidYMid',
@@ -505,10 +505,8 @@ export abstract class CanvasRendererBase extends BaseRenderer {
 
       elementRel = elementWidth / elementHeight
       animationRel = this.transformCanvas.w / this.transformCanvas.h
-      if (
-        (animationRel > elementRel && fillType === 'meet')
-        || (animationRel < elementRel && fillType === 'slice')
-      ) {
+      if ((animationRel > elementRel && fillType === 'meet')
+        || (animationRel < elementRel && fillType === 'slice')) {
         this.transformCanvas.sx
           = elementWidth / (this.transformCanvas.w / dpr)
         this.transformCanvas.sy
@@ -521,22 +519,18 @@ export abstract class CanvasRendererBase extends BaseRenderer {
           = elementHeight / (this.transformCanvas.h / dpr)
       }
 
-      if (
-        xPos === 'xMid'
+      if (xPos === 'xMid'
         && ((animationRel < elementRel && fillType === 'meet')
-          || (animationRel > elementRel && fillType === 'slice'))
-      ) {
+          || (animationRel > elementRel && fillType === 'slice'))) {
         this.transformCanvas.tx
           = (elementWidth
             - this.transformCanvas.w * (elementHeight / this.transformCanvas.h))
           / 2
           * dpr
       }
-      else if (
-        xPos === 'xMax'
+      else if (xPos === 'xMax'
         && ((animationRel < elementRel && fillType === 'meet')
-          || (animationRel > elementRel && fillType === 'slice'))
-      ) {
+          || (animationRel > elementRel && fillType === 'slice'))) {
         this.transformCanvas.tx
           = (elementWidth
             - this.transformCanvas.w * (elementHeight / this.transformCanvas.h))
@@ -545,22 +539,18 @@ export abstract class CanvasRendererBase extends BaseRenderer {
       else {
         this.transformCanvas.tx = 0
       }
-      if (
-        yPos === 'YMid'
+      if (yPos === 'YMid'
         && ((animationRel > elementRel && fillType === 'meet')
-          || (animationRel < elementRel && fillType === 'slice'))
-      ) {
+          || (animationRel < elementRel && fillType === 'slice'))) {
         this.transformCanvas.ty
           = (elementHeight
             - this.transformCanvas.h * (elementWidth / this.transformCanvas.w))
           / 2
           * dpr
       }
-      else if (
-        yPos === 'YMax'
+      else if (yPos === 'YMax'
         && ((animationRel > elementRel && fillType === 'meet')
-          || (animationRel < elementRel && fillType === 'slice'))
-      ) {
+          || (animationRel < elementRel && fillType === 'slice'))) {
         this.transformCanvas.ty
           = (elementHeight
             - this.transformCanvas.h * (elementWidth / this.transformCanvas.w))

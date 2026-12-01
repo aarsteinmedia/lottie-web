@@ -1,5 +1,7 @@
 import type {
-  IntersectData, SVGGeometry, Vector2
+  IntersectData,
+  SVGGeometry,
+  Vector2
 } from '@/types'
 import type { ShapePath } from '@/utils/shapes/ShapePath'
 
@@ -9,7 +11,9 @@ import {
 } from '@/utils'
 
 const quadRoots = (
-    a: number, b: number, c: number
+    a: number,
+    b: number,
+    c: number
   ) => {
   // no root
     if (a === 0) {
@@ -34,7 +38,10 @@ const quadRoots = (
   },
 
   polynomialCoefficients = (
-    p0: number, p1: number, p2: number, p3: number
+    p0: number,
+    p1: number,
+    p2: number,
+    p3: number
   ) => [
     -p0 + 3 * p1 - 3 * p2 + p3,
     3 * p0 - 6 * p1 + 3 * p2,
@@ -43,16 +50,24 @@ const quadRoots = (
   ],
 
   lerp = (
-    p0: number, p1: number, amount: number
+    p0: number,
+    p1: number,
+    amount: number
   ) =>
     p0 * (1 - amount) + p1 * amount,
 
   lerpPoint = (
-    p0: Vector2, p1: Vector2, amount: number
+    p0: Vector2,
+    p1: Vector2,
+    amount: number
   ): Vector2 => [lerp(
-    p0[0], p1[0], amount
+    p0[0],
+    p1[0],
+    amount
   ), lerp(
-    p0[1], p1[1], amount
+    p0[1],
+    p1[1],
+    amount
   )],
 
   boxIntersect = (b1: SVGGeometry, b2: SVGGeometry) =>
@@ -86,9 +101,13 @@ const quadRoots = (
     }
 
     return [intersectData(
-      split[0], data.t1, data.t
+      split[0],
+      data.t1,
+      data.t
     ), intersectData(
-      split[1], data.t, data.t2
+      split[1],
+      data.t,
+      data.t2
     )]
   },
 
@@ -103,13 +122,11 @@ const quadRoots = (
     if (!boxIntersect(d1, d2)) {
       return
     }
-    if (
-      depth >= maxRecursion
+    if (depth >= maxRecursion
       || (d1.width <= tolerance
         && d1.height <= tolerance
         && d2.width <= tolerance
-        && d2.height <= tolerance)
-    ) {
+        && d2.height <= tolerance)) {
       intersections.push([d1.t, d2.t])
 
       return
@@ -155,7 +172,11 @@ const quadRoots = (
     )
   },
   singlePoint = (p: Vector2) => new PolynomialBezier(
-    p, p, p, p, false
+    p,
+    p,
+    p,
+    p,
+    false
   )
 
 export class PolynomialBezier {
@@ -163,7 +184,12 @@ export class PolynomialBezier {
   b: Vector2
   c: Vector2
   d: Vector2
-  points: [Vector2, Vector2, Vector2, Vector2]
+  points: [
+    Vector2,
+    Vector2,
+    Vector2,
+    Vector2
+  ]
   constructor(
     p0: Vector2,
     p1FromProps: Vector2,
@@ -176,19 +202,29 @@ export class PolynomialBezier {
 
     if (linearize && pointEqual(p0, p1)) {
       p1 = lerpPoint(
-        p0, p3, 1 / 3
+        p0,
+        p3,
+        1 / 3
       )
     }
     if (linearize && pointEqual(p2, p3)) {
       p2 = lerpPoint(
-        p0, p3, 2 / 3
+        p0,
+        p3,
+        2 / 3
       )
     }
     const coeffx = polynomialCoefficients(
-        p0[0], p1[0], p2[0], p3[0]
+        p0[0],
+        p1[0],
+        p2[0],
+        p3[0]
       ),
       coeffy = polynomialCoefficients(
-        p0[1], p1[1], p2[1], p3[1]
+        p0[1],
+        p1[1],
+        p2[1],
+        p3[1]
       )
 
     this.a = [coeffx[0], coeffy[0]]
@@ -271,10 +307,14 @@ export class PolynomialBezier {
 
     intersectsImpl(
       intersectData(
-        this, 0, 1
+        this,
+        0,
+        1
       ),
       intersectData(
-        other, 0, 1
+        other,
+        0,
+        1
       ),
       0,
       tolerance,
@@ -303,28 +343,48 @@ export class PolynomialBezier {
       return [this, singlePoint(this.points[this.points.length - 1])]
     }
     const p10 = lerpPoint(
-        this.points[0], this.points[1], t
+        this.points[0],
+        this.points[1],
+        t
       ),
       p11 = lerpPoint(
-        this.points[1], this.points[2], t
+        this.points[1],
+        this.points[2],
+        t
       ),
       p12 = lerpPoint(
-        this.points[2], this.points[3], t
+        this.points[2],
+        this.points[3],
+        t
       ),
       p20 = lerpPoint(
-        p10, p11, t
+        p10,
+        p11,
+        t
       ),
       p21 = lerpPoint(
-        p11, p12, t
+        p11,
+        p12,
+        t
       ),
       p3 = lerpPoint(
-        p20, p21, t
+        p20,
+        p21,
+        t
       )
 
     return [new PolynomialBezier(
-      this.points[0], p10, p20, p3, true
+      this.points[0],
+      p10,
+      p20,
+      p3,
+      true
     ), new PolynomialBezier(
-      p3, p21, p12, this.points[3], true
+      p3,
+      p21,
+      p12,
+      this.points[3],
+      true
     )]
   }
 
@@ -346,7 +406,9 @@ export class PolynomialBezier {
     }
     // Derivative roots to find min/max
     const f = quadRoots(
-      3 * (bez.a[comp] ?? 0), 2 * (bez.b[comp] ?? 0), bez.c[comp] ?? 0
+      3 * (bez.a[comp] ?? 0),
+      2 * (bez.b[comp] ?? 0),
+      bez.c[comp] ?? 0
     )
 
     for (let i = 0; i < f.length; i++) {

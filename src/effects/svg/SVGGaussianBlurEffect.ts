@@ -28,9 +28,7 @@ export class SVGGaussianBlurEffect {
   }
 
   renderFrame(forceRender?: boolean) {
-    if (
-      !forceRender && !this.filterManager._mdf
-    ) {
+    if (!forceRender && !this.filterManager._mdf) {
       return
     }
     // Empirical value, matching AE's blur appearance.

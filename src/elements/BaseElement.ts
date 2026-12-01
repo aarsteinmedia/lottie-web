@@ -53,10 +53,8 @@ export abstract class BaseElement {
     const { length } = this.data.masksProperties ?? []
 
     while (i < length) {
-      if (
-        this.data.masksProperties?.[i]?.mode !== MaskMode.None
-        && this.data.masksProperties?.[i]?.cl !== 0
-      ) {
+      if (this.data.masksProperties?.[i]?.mode !== MaskMode.None
+        && this.data.masksProperties?.[i]?.cl !== 0) {
         return true
       }
       i++

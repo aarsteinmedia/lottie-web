@@ -15,7 +15,9 @@ export class NullElement extends FrameElement {
     super()
     this.initFrame()
     this.initBaseData(
-      data, globalData, comp
+      data,
+      globalData,
+      comp
     )
     this.initTransform()
     this.initHierarchy()

@@ -1,5 +1,10 @@
 import type {
-  ElementInterfaceIntersect, MaskShape, Shape, StrokeData, Vector2, VectorProperty
+  ElementInterfaceIntersect,
+  MaskShape,
+  Shape,
+  StrokeData,
+  Vector2,
+  VectorProperty
 } from '@/types'
 import type { MultiDimensionalProperty } from '@/utils/properties/MultiDimensionalProperty'
 import type { ValueProperty } from '@/utils/properties/ValueProperty'

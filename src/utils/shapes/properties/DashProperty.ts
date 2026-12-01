@@ -1,7 +1,9 @@
 import type { ElementInterfaceIntersect, StrokeData } from '@/types'
 
 import {
-  ArrayType, RendererType, StrokeAttributeName
+  ArrayType,
+  RendererType,
+  StrokeAttributeName
 } from '@/utils/enums'
 import { createSizedArray, createTypedArray } from '@/utils/helpers/arrays'
 import { DynamicPropertyContainer } from '@/utils/helpers/DynamicPropertyContainer'
@@ -26,8 +28,7 @@ export class DashProperty extends DynamicPropertyContainer {
     this.elem = elem
     this.dataProps = createSizedArray(data.length)
     this.renderer = renderer
-    this.dashArray = createTypedArray(ArrayType.Float32,
-      data.length > 0 ? data.length - 1 : 0) as Float32Array
+    this.dashArray = createTypedArray(ArrayType.Float32, data.length > 0 ? data.length - 1 : 0) as Float32Array
     this.initDynamicPropertyContainer(container)
     const len = data.length || 0
     let prop

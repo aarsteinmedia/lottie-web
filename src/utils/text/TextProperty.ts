@@ -169,7 +169,9 @@ export class TextProperty extends BaseProperty {
       throw new Error(`${this.constructor.name}: FontManager not loaded to globalData`)
     }
     const {
-      canResize, data, minimumFontSize
+      canResize,
+      data,
+      minimumFontSize
     } = this
     const letters: Letter[] = []
     let len: number,
@@ -254,7 +256,9 @@ export class TextProperty extends BaseProperty {
             currentHeight
               += documentData.finalLineHeight || documentData.finalSize * 1.2
             finalText.splice(
-              j, lastSpaceIndex === j ? 1 : 0, '\r'
+              j,
+              lastSpaceIndex === j ? 1 : 0,
+              '\r'
             )
             lastSpaceIndex = -1
             lineWidth = 0
@@ -267,11 +271,9 @@ export class TextProperty extends BaseProperty {
 
         currentHeight
           += Number(fontData.ascent) * documentData.finalSize / 100
-        if (
-          canResize
+        if (canResize
           && documentData.finalSize > minimumFontSize
-          && boxHeight < currentHeight
-        ) {
+          && boxHeight < currentHeight) {
           documentData.finalSize -= 1
           documentData.finalLineHeight
             = documentData.finalSize * documentData.lh / documentData.s
@@ -423,12 +425,10 @@ export class TextProperty extends BaseProperty {
       if (animatorData.a?.sw) {
         documentData.strokeWidthAnim = true
       }
-      if (
-        animatorData.a?.fc
+      if (animatorData.a?.fc
         || animatorData.a?.fh
         || animatorData.a?.fs
-        || animatorData.a?.fb
-      ) {
+        || animatorData.a?.fb) {
         documentData.fillColorAnim = true
       }
       ind = 0
@@ -437,13 +437,11 @@ export class TextProperty extends BaseProperty {
         letterData = letters[i] ?? {} as Letter
         letterData.anIndexes[j] = ind
 
-        if (
-          (based === 1 && letterData.val !== '')
+        if ((based === 1 && letterData.val !== '')
           || (based === 2 && letterData.val !== '' && letterData.val !== ' ')
           || ((based === 3
             && (letterData.n || letterData.val === ' ' || i === len - 1))
-          || (based === 4 && (letterData.n || i === len - 1)))
-        ) {
+          || (based === 4 && (letterData.n || i === len - 1)))) {
           if (Number(animatorData.s?.rn) === 1) {
             indexes.push(ind)
           }
@@ -463,9 +461,8 @@ export class TextProperty extends BaseProperty {
           letterData = letters[i] ?? {} as Letter
           if (currentInd !== letterData.anIndexes[j]) {
             currentInd = letterData.anIndexes[j] ?? 0
-            // eslint-disable-next-line sonarjs/pseudo-random
-            newInd = indexes.splice(Math.floor(Math.random() * indexes.length),
-              1)[0]
+
+            newInd = indexes.splice(Math.floor(Math.random() * indexes.length), 1)[0]
           }
           if (newInd) {
             letterData.anIndexes[j] = newInd
@@ -517,11 +514,9 @@ export class TextProperty extends BaseProperty {
   }
 
   override getValue(_finalValue?: unknown) {
-    if (
-      (this.elem.globalData?.frameId === this.frameId
-        || this.effectsSequence.length === 0)
-      && !_finalValue
-    ) {
+    if ((this.elem.globalData?.frameId === this.frameId
+      || this.effectsSequence.length === 0)
+    && !_finalValue) {
       return 0
     }
     const tValue = this.data.d?.k[this.keysIndex]?.s.t
@@ -546,12 +541,10 @@ export class TextProperty extends BaseProperty {
     for (let i = 0; i < this.effectsSequence.length; i++) {
       // Checking if index changed to prevent creating a new object every time the expression updates.
       if (currentIndex === this.keysIndex) {
-        finalValue = this.effectsSequence[i]?.(this.currentData,
-          finalValue?.t as string)
+        finalValue = this.effectsSequence[i]?.(this.currentData, finalValue?.t as string)
       }
       else {
-        finalValue = this.effectsSequence[i]?.(finalValue as DocumentData,
-          finalValue?.t as string)
+        finalValue = this.effectsSequence[i]?.(finalValue as DocumentData, finalValue?.t as string)
       }
     }
     if (currentValue !== finalValue) {

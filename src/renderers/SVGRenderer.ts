@@ -84,7 +84,9 @@ export class SVGRenderer extends SVGRendererBase {
   }
 
   override createComp(
-    data: LottieLayer, _container?: HTMLElement, comp?: CompElementInterface
+    data: LottieLayer,
+    _container?: HTMLElement,
+    comp?: CompElementInterface
   ) {
     if (!this.globalData) {
       throw new Error(`${this.constructor.name}: Can't access globalData`)

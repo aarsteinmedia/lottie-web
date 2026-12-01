@@ -58,18 +58,26 @@ export class RepeaterModifier extends ShapeModifier {
       transform.p.v[2]
     )
     rMatrix.translate(
-      -transform.a.v[0], -transform.a.v[1], transform.a.v[2]
+      -transform.a.v[0],
+      -transform.a.v[1],
+      transform.a.v[2]
     )
     rMatrix.rotate(-transform.r.v * dir * perc)
     rMatrix.translate(
-      transform.a.v[0], transform.a.v[1], transform.a.v[2]
+      transform.a.v[0],
+      transform.a.v[1],
+      transform.a.v[2]
     )
     sMatrix.translate(
-      -(transform.a.v[0] ?? 0), -(transform.a.v[1] ?? 0), transform.a.v[2]
+      -(transform.a.v[0] ?? 0),
+      -(transform.a.v[1] ?? 0),
+      transform.a.v[2]
     )
     sMatrix.scale(inv ? 1 / scaleX : scaleX, inv ? 1 / scaleY : scaleY)
     sMatrix.translate(
-      transform.a.v[0], transform.a.v[1], transform.a.v[2]
+      transform.a.v[0],
+      transform.a.v[1],
+      transform.a.v[2]
     )
   }
 
@@ -123,8 +131,7 @@ export class RepeaterModifier extends ShapeModifier {
     this.getValue(true)
   }
 
-  override initModifierProperties(elem: ElementInterfaceIntersect,
-    data: Shape) {
+  override initModifierProperties(elem: ElementInterfaceIntersect, data: Shape) {
     this.getValue = this.processKeys
     this.c = PropertyFactory.getProp(
       elem,
@@ -259,10 +266,14 @@ export class RepeaterModifier extends ShapeModifier {
         } as Shape)
 
         this.arr.splice(
-          0, 0, group
+          0,
+          0,
+          group
         )
         this._groups.splice(
-          0, 0, group
+          0,
+          0,
+          group
         )
 
         if (this._currentCopies) {
@@ -303,13 +314,11 @@ export class RepeaterModifier extends ShapeModifier {
 
     this._currentCopies = copies
 
-    if (
-      !this.matrix
+    if (!this.matrix
       || !this.pMatrix
       || !this.rMatrix
       || !this.sMatrix
-      || !this.tMatrix
-    ) {
+      || !this.tMatrix) {
       throw new Error(`${this.constructor.name}: Could not set Matrix`)
     }
 
@@ -407,10 +416,8 @@ export class RepeaterModifier extends ShapeModifier {
         }
       }
       else {
-        if (
-          (i !== 0 && dir === 1)
-          || (i !== this._currentCopies - 1 && dir === -1)
-        ) {
+        if ((i !== 0 && dir === 1)
+          || (i !== this._currentCopies - 1 && dir === -1)) {
           this.applyTransforms(
             this.pMatrix,
             this.rMatrix,

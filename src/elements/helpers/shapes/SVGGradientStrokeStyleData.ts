@@ -23,7 +23,9 @@ export class SVGGradientStrokeStyleData extends SVGGradientFillStyleData {
     styleData: SVGStyleData
   ) {
     super(
-      elem, data, styleData
+      elem,
+      data,
+      styleData
     )
     this.initDynamicPropertyContainer(elem)
     this.getValue = this.iterateDynamicProperties
@@ -41,7 +43,9 @@ export class SVGGradientStrokeStyleData extends SVGGradientFillStyleData {
       this as unknown as ElementInterfaceIntersect
     )
     this.initGradientData(
-      elem, data, styleData
+      elem,
+      data,
+      styleData
     )
     this._isAnimated = Boolean(this._isAnimated)
   }

@@ -1,7 +1,14 @@
 import type {
   DynamicProperty,
   Effect,
-  ElementInterfaceIntersect, GradientColor, Keyframe, MaskShape, Shape, TextData, TextRangeValue, VectorProperty
+  ElementInterfaceIntersect,
+  GradientColor,
+  Keyframe,
+  MaskShape,
+  Shape,
+  TextData,
+  TextRangeValue,
+  VectorProperty
 } from '@/types'
 import type { PropType } from '@/utils/enums'
 import type { PropertyGroupFactory } from '@/utils/expressions/PropertyGroupFactory'

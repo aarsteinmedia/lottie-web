@@ -138,18 +138,30 @@ export class CVMaskElement {
     const { canvas } = ctx,
       { h: compH, w: compW } = this.element.globalData.compSize,
       maskCtx = this.ensureBufferCtx(
-        canvas.width, canvas.height, 'mask'
+        canvas.width,
+        canvas.height,
+        'mask'
       ),
       pathCtx = this.ensureBufferCtx(
-        canvas.width, canvas.height, 'path'
+        canvas.width,
+        canvas.height,
+        'path'
       ),
       currentTransform = ctx.getTransform()
 
     maskCtx.setTransform(
-      1, 0, 0, 1, 0, 0
+      1,
+      0,
+      0,
+      1,
+      0,
+      0
     )
     maskCtx.clearRect(
-      0, 0, canvas.width, canvas.height
+      0,
+      0,
+      canvas.width,
+      canvas.height
     )
     maskCtx.setTransform(currentTransform)
 
@@ -159,7 +171,10 @@ export class CVMaskElement {
       maskCtx.globalCompositeOperation = 'source-over'
       maskCtx.fillStyle = '#ffffff'
       maskCtx.fillRect(
-        0, 0, compW, compH
+        0,
+        0,
+        compW,
+        compH
       )
     }
 
@@ -181,17 +196,28 @@ export class CVMaskElement {
         isInv = Boolean(mask.inv)
 
       pathCtx.setTransform(
-        1, 0, 0, 1, 0, 0
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
       )
       pathCtx.clearRect(
-        0, 0, canvas.width, canvas.height
+        0,
+        0,
+        canvas.width,
+        canvas.height
       )
       pathCtx.setTransform(currentTransform)
       pathCtx.globalCompositeOperation = 'source-over'
       pathCtx.beginPath()
       if (isInv) {
         pathCtx.rect(
-          0, 0, compW, compH
+          0,
+          0,
+          compW,
+          compH
         )
       }
       emitShapePath(pathCtx, data)
@@ -199,22 +225,36 @@ export class CVMaskElement {
       pathCtx.fill(isInv ? FillRule.EvenOdd : FillRule.NonZero)
 
       maskCtx.setTransform(
-        1, 0, 0, 1, 0, 0
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
       )
       maskCtx.globalCompositeOperation = modeOps[mode] ?? 'source-over'
       maskCtx.drawImage(
-        this.pathBuffer as CanvasImageSource, 0, 0
+        this.pathBuffer as CanvasImageSource,
+        0,
+        0
       )
       maskCtx.setTransform(currentTransform)
     }
 
     ctx.save()
     ctx.setTransform(
-      1, 0, 0, 1, 0, 0
+      1,
+      0,
+      0,
+      1,
+      0,
+      0
     )
     ctx.globalCompositeOperation = 'destination-in'
     ctx.drawImage(
-      this.maskBuffer as CanvasImageSource, 0, 0
+      this.maskBuffer as CanvasImageSource,
+      0,
+      0
     )
     ctx.restore()
   }

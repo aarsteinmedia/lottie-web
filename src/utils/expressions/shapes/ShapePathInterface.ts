@@ -28,7 +28,9 @@ export class ShapePathInterface {
   }
 
   constructor(
-    shape: Shape, view: ShapeData, propertyGroup: LayerExpressionInterface
+    shape: Shape,
+    view: ShapeData,
+    propertyGroup: LayerExpressionInterface
   ) {
     this.prop = view.sh
 

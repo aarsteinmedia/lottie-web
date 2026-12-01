@@ -80,14 +80,16 @@ export class ExpressionPropertyInterface {
   }
 
   completeProperty(
-    expressionValue: NumericValue | number[], property: BaseProperty, type: PropType
+    expressionValue: NumericValue | number[],
+    property: BaseProperty,
+    type: PropType
   ) {
     Object.defineProperty(
-      expressionValue, 'velocity', {
-        get() {
-          return property.getVelocityAtTime(property.comp?.currentFrame ?? 0)
-        },
-      }
+      expressionValue,
+      'velocity',
+      {get() {
+        return property.getVelocityAtTime(property.comp?.currentFrame ?? 0)
+      }}
     )
     expressionValue.numKeys = property.keyframes?.length ?? 0
     expressionValue.key = (pos: number) => {
@@ -115,7 +117,9 @@ export class ExpressionPropertyInterface {
       }
 
       return Object.assign(
-        {}, value, {
+        {},
+        value,
+        {
           time,
           value
         }
@@ -159,7 +163,9 @@ export class ExpressionPropertyInterface {
 
     expressionValue.value = arrValue
     this.completeProperty(
-      expressionValue, property, PropType.MultiDimensional
+      expressionValue,
+      property,
+      PropType.MultiDimensional
     )
 
     return () => {
@@ -185,7 +191,9 @@ export class ExpressionPropertyInterface {
       expressionValue = new NumericValue(property.pv * mult)
 
     this.completeProperty(
-      expressionValue, property, PropType.UniDimensional
+      expressionValue,
+      property,
+      PropType.UniDimensional
     )
 
     return () => {

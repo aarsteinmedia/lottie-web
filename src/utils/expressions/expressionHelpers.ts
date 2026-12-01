@@ -10,7 +10,9 @@ import ExpressionManager from '@/utils/expressions/ExpressionManager'
 import { createTypedArray } from '@/utils/helpers/arrays'
 
 function searchExpressions(
-  elem: ElementInterfaceIntersect, data?: ExpressionProperty, prop?: KeyframeValueProperty
+  elem: ElementInterfaceIntersect,
+  data?: ExpressionProperty,
+  prop?: KeyframeValueProperty
 ) {
   if (!data?.x || !prop) {
     return
@@ -20,7 +22,9 @@ function searchExpressions(
   prop.initiateExpression = ExpressionManager.initiateExpression
 
   prop.effectsSequence.push(prop.initiateExpression(
-    elem, data, prop
+    elem,
+    data,
+    prop
   ).bind(prop))
 }
 
@@ -83,7 +87,9 @@ function getVelocityAtTime(this: BaseProperty, frameNum: number): number | numbe
 }
 
 function getStaticValueAtTime(
-  this: BaseProperty, _time?: number, _num?: number
+  this: BaseProperty,
+  _time?: number,
+  _num?: number
 ) {
   return this.pv
 }

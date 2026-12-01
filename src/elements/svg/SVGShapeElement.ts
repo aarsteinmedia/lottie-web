@@ -28,7 +28,9 @@ import { SVGBaseElement } from '@/elements/svg/SVGBaseElement'
 import {
   FillAttribute,
   FillRule,
-  lineCapEnum, lineJoinEnum, ShapeType,
+  lineCapEnum,
+  lineJoinEnum,
+  ShapeType,
   StrokeLinejoin
 } from '@/utils/enums'
 import { mixin } from '@/utils/functionExtensions'
@@ -87,7 +89,9 @@ export class SVGShapeElement extends ShapeElement {
     this.processedElements = []
 
     this.initElement(
-      data, globalData, comp
+      data,
+      globalData,
+      comp
     )
   }
 
@@ -165,7 +169,9 @@ export class SVGShapeElement extends ShapeElement {
       }
     }
     const shapeProperty = ShapePropertyFactory.getShapeProp(
-        this, data, ty
+        this,
+        data,
+        ty
       ),
       elementData = new SVGShapeData(
         ownTransformers,
@@ -190,13 +196,17 @@ export class SVGShapeElement extends ShapeElement {
     switch (data.ty) {
       case ShapeType.Stroke: {
         elementData = new SVGStrokeStyleData(
-          this as unknown as ElementInterfaceIntersect, data, styleOb
+          this as unknown as ElementInterfaceIntersect,
+          data,
+          styleOb
         )
         break
       }
       case ShapeType.Fill: {
         elementData = new SVGFillStyleData(
-          this as unknown as ElementInterfaceIntersect, data, styleOb
+          this as unknown as ElementInterfaceIntersect,
+          data,
+          styleOb
         )
         break
       }
@@ -208,7 +218,9 @@ export class SVGShapeElement extends ShapeElement {
             : SVGGradientStrokeStyleData
 
         elementData = new GradientConstructor(
-          this as unknown as ElementInterfaceIntersect, data, styleOb
+          this as unknown as ElementInterfaceIntersect,
+          data,
+          styleOb
         )
         if (elementData.gf) {
           this.globalData?.defs.appendChild(elementData.gf)
@@ -217,8 +229,7 @@ export class SVGShapeElement extends ShapeElement {
         if (elementData.maskId && elementData.ms && elementData.of) {
           this.globalData?.defs.appendChild(elementData.ms)
           this.globalData?.defs.appendChild(elementData.of)
-          pathElement.setAttribute('mask',
-            `url(${getLocationHref()}#${elementData.maskId})`)
+          pathElement.setAttribute('mask', `url(${getLocationHref()}#${elementData.maskId})`)
         }
         break
       }
@@ -364,12 +375,10 @@ export class SVGShapeElement extends ShapeElement {
 
   renderShape() {
     for (let i = 0; i < this.animatedContents.length; i++) {
-      if (
-        !this._isFirstFrame
+      if (!this._isFirstFrame
         && (!this.animatedContents[i]?.element._isAnimated
           || this.animatedContents[i]?.data === (true as unknown as Shape)
-          || !this.animatedContents[i]?.fn)
-      ) {
+          || !this.animatedContents[i]?.fn)) {
         continue
       }
       this.animatedContents[i]?.fn?.(
@@ -421,8 +430,7 @@ export class SVGShapeElement extends ShapeElement {
             }
           }
           else {
-            itemsData[i] = this.createStyleElement(arr[i],
-              level) as SVGElementInterface
+            itemsData[i] = this.createStyleElement(arr[i], level) as SVGElementInterface
           }
           if (arr[i]?._shouldRender && itemsData[i]?.style?.pElem.parentNode !== container) {
             const { pElem } = itemsData[i]?.style ?? { pElem: null }
@@ -542,8 +550,7 @@ export class SVGShapeElement extends ShapeElement {
         default:
       }
 
-      this.addProcessedElement(arr[i] as unknown as ElementInterfaceIntersect,
-        i + 1)
+      this.addProcessedElement(arr[i] as unknown as ElementInterfaceIntersect, i + 1)
     }
 
     for (let i = 0; i < ownStyles.length; i++) {
@@ -575,5 +582,7 @@ export class SVGShapeElement extends ShapeElement {
 }
 
 mixin(
-  SVGShapeElement, SVGBaseElement, baseMethods
+  SVGShapeElement,
+  SVGBaseElement,
+  baseMethods
 )

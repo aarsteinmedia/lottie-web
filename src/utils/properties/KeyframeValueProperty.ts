@@ -1,6 +1,8 @@
 import type {
   Caching,
-  ElementInterfaceIntersect, Keyframe, VectorProperty
+  ElementInterfaceIntersect,
+  Keyframe,
+  VectorProperty
 } from '@/types'
 
 import { PropType } from '@/utils/enums'

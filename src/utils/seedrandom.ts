@@ -138,7 +138,9 @@ function seedRandom(pool: number[], math: BMMath) {
 
     // Use the seed to initialize an ARC4 generator.
     const arc4 = new ARC4(
-      key, width, mask
+      key,
+      width,
+      mask
     )
 
     /**
@@ -181,7 +183,10 @@ function seedRandom(pool: number[], math: BMMath) {
     mixkey(tostring(arc4.S), pool)
 
     const defaultHandler: PassHandler = (
-      returnPRGN, returnSeed, isMathCall, state
+      returnPRGN,
+      returnSeed,
+      isMathCall,
+      state
     ) => {
       if (state) {
         copy(state, arc4)

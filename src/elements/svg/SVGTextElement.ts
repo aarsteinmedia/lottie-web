@@ -17,7 +17,9 @@ import { SVGBaseElement } from '@/elements/svg/SVGBaseElement'
 import { SVGShapeElement } from '@/elements/svg/SVGShapeElement'
 import { TextElement } from '@/elements/TextElement'
 import {
-  lineCapEnum, lineJoinEnum, RendererType
+  lineCapEnum,
+  lineJoinEnum,
+  RendererType
 } from '@/utils/enums'
 import { mixin } from '@/utils/functionExtensions'
 import { createSizedArray } from '@/utils/helpers/arrays'
@@ -59,7 +61,9 @@ export class SVGTextLottieElement extends TextElement {
     this.renderType = RendererType.SVG
 
     this.initElement(
-      data, globalData, comp
+      data,
+      globalData,
+      comp
     )
   }
 
@@ -88,8 +92,7 @@ export class SVGTextLottieElement extends TextElement {
     this.renderedLetters = createSizedArray(documentData.l.length || 0)
 
     if (documentData.fc) {
-      this.layerElement.setAttribute('fill',
-        this.buildColor(documentData.fc as Vector3))
+      this.layerElement.setAttribute('fill', this.buildColor(documentData.fc as Vector3))
     }
     else {
       this.layerElement.setAttribute('fill', 'rgba(0,0,0,0)')
@@ -98,8 +101,7 @@ export class SVGTextLottieElement extends TextElement {
       this.layerElement.setAttribute('stroke', this.buildColor(documentData.sc))
       this.layerElement.setAttribute('stroke-width', `${documentData.sw || 0}`)
     }
-    this.layerElement.setAttribute('font-size',
-      `${documentData.finalSize || 0}`)
+    this.layerElement.setAttribute('font-size', `${documentData.finalSize || 0}`)
     const fontData = this.globalData.fontManager?.getFontByName(documentData.f)
 
     if (fontData?.fClass) {
@@ -266,8 +268,7 @@ export class SVGTextLottieElement extends TextElement {
             let data = emptyShapeData
 
             if (charData?.data?.shapes) {
-              data = this.buildShapeData(charData.data,
-                Number(documentData.finalSize))
+              data = this.buildShapeData(charData.data, Number(documentData.finalSize))
             }
             glyphElement = new SVGShapeElement(
               data,
@@ -298,17 +299,15 @@ export class SVGTextLottieElement extends TextElement {
           // when using animated shapes, the layer will be scaled instead of replacing the internal scale
           // this might have issues with strokes and might need a different solution
           if (charData?.t === 1) {
-            this.textSpans[i]?.childSpan?.setAttribute('transform',
-              `scale(${Number(documentData.finalSize) / 100},${Number(documentData.finalSize) / 100
-              })`)
+            this.textSpans[i]?.childSpan?.setAttribute('transform', `scale(${Number(documentData.finalSize) / 100},${Number(documentData.finalSize) / 100
+            })`)
           }
 
           continue
         }
         if (tSpan) {
           if (isSingleShape) {
-            tSpan.setAttribute('transform',
-              `translate(${matrixHelper.props[12]},${matrixHelper.props[13]})`)
+            tSpan.setAttribute('transform', `translate(${matrixHelper.props[12]},${matrixHelper.props[13]})`)
           }
 
           tSpan.textContent = letters[i]?.val ?? ''
@@ -359,10 +358,8 @@ export class SVGTextLottieElement extends TextElement {
     let currentTextContent = ''
 
     while (i < textArray.length) {
-      if (
-        textArray[i] === String.fromCharCode(13)
-        || textArray[i] === String.fromCharCode(3)
-      ) {
+      if (textArray[i] === String.fromCharCode(13)
+        || textArray[i] === String.fromCharCode(3)) {
         textContents.push(currentTextContent)
         currentTextContent = ''
       }
@@ -417,8 +414,7 @@ export class SVGTextLottieElement extends TextElement {
     if (!this.textProperty) {
       throw new Error(`${this.constructor.name}: textProperty is not initialized`)
     }
-    this.textAnimator?.getMeasures(this.textProperty.currentData,
-      this.lettersChangedFlag)
+    this.textAnimator?.getMeasures(this.textProperty.currentData, this.lettersChangedFlag)
     if (!this.lettersChangedFlag && !this.textAnimator?.lettersChangedFlag) {
       return
     }
@@ -487,5 +483,7 @@ export class SVGTextLottieElement extends TextElement {
 }
 
 mixin(
-  SVGTextLottieElement, SVGBaseElement, baseMethods
+  SVGTextLottieElement,
+  SVGBaseElement,
+  baseMethods
 )

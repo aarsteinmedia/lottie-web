@@ -52,11 +52,9 @@ export class ImagePreloader {
   public adoptSvgImage(assetData: null | LottieAsset) {
     const img = this.getAsset(assetData)
 
-    if (
-      !img
+    if (!img
       || typeof SVGImageElement === 'undefined'
-      || !(img instanceof SVGImageElement)
-    ) {
+      || !(img instanceof SVGImageElement)) {
       return null
     }
 
@@ -75,7 +73,9 @@ export class ImagePreloader {
       img: null,
     }
     const path = this.getAssetsPath(
-      data, this.assetsPath, this.path
+      data,
+      this.assetsPath,
+      this.path
     )
 
     loadData(
@@ -96,7 +96,9 @@ export class ImagePreloader {
 
   public createImageData(assetData: LottieAsset) {
     const path = this.getAssetsPath(
-        assetData, this.assetsPath, this.path
+        assetData,
+        this.assetsPath,
+        this.path
       ),
 
       img = createNS<SVGImageElement>('image'),
@@ -113,7 +115,9 @@ export class ImagePreloader {
       img.setAttribute('height', `${assetData.h}`)
     }
     img.setAttributeNS(
-      NAMESPACE_X_LINK, 'href', path
+      NAMESPACE_X_LINK,
+      'href',
+      path
     )
 
     // Append as a rendered child of the private host (not <defs>) so the
@@ -176,8 +180,7 @@ export class ImagePreloader {
     this.notifyIfComplete()
   }
 
-  public loadAssets(assets: LottieAsset[],
-    cb: ImagePreloader['imagesLoadedCb']) {
+  public loadAssets(assets: LottieAsset[], cb: ImagePreloader['imagesLoadedCb']) {
     this.imagesLoadedCb = cb
     this._hasNotified = false
     this._isRegistering = true
@@ -279,7 +282,11 @@ export class ImagePreloader {
 
         // Sync-decode path used by canvas; succeeds once the SVG image has data.
         ctx?.drawImage(
-          img, 0, 0, 1, 1
+          img,
+          0,
+          0,
+          1,
+          1
         )
       }
       catch {
@@ -321,7 +328,10 @@ export class ImagePreloader {
     if (ctx) {
       ctx.fillStyle = 'rgba(0,0,0,0)'
       ctx.fillRect(
-        0, 0, 1, 1
+        0,
+        0,
+        1,
+        1
       )
     }
 
@@ -342,12 +352,10 @@ export class ImagePreloader {
     for (let i = 0; i < this.images.length; i++) {
       const img = this.images[i]?.img
 
-      if (
-        img
+      if (img
         && typeof SVGImageElement !== 'undefined'
         && img instanceof SVGImageElement
-        && img.parentNode === helper
-      ) {
+        && img.parentNode === helper) {
         helper.removeChild(img)
       }
     }
@@ -355,7 +363,9 @@ export class ImagePreloader {
 
   private createImgData(assetData: LottieAsset) {
     const path = this.getAssetsPath(
-      assetData, this.assetsPath, this.path
+      assetData,
+      this.assetsPath,
+      this.path
     )
     const img = createTag<HTMLImageElement>('img'),
       obj: ImageData = {
@@ -389,7 +399,9 @@ export class ImagePreloader {
     }
 
     img.addEventListener(
-      'load', onLoad, false
+      'load',
+      onLoad,
+      false
     )
     img.addEventListener(
       'error',
@@ -483,13 +495,11 @@ export class ImagePreloader {
   }
 
   private notifyIfComplete() {
-    if (
-      this._isRegistering
+    if (this._isRegistering
       || this._hasNotified
       || this.loadedAssets !== this.totalImages
       || this.loadedFootagesCount !== this.totalFootages
-      || !this.imagesLoadedCb
-    ) {
+      || !this.imagesLoadedCb) {
       return
     }
 

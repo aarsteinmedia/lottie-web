@@ -57,7 +57,9 @@ export class Matrix {
   }
 
   applyToPointArray(
-    x: number, y: number, z: number
+    x: number,
+    y: number,
+    z: number
   ): number[] {
     if (this.isIdentity()) {
       return [
@@ -132,7 +134,9 @@ export class Matrix {
   }
 
   applyToX(
-    x: number, y: number, z: number
+    x: number,
+    y: number,
+    z: number
   ): number {
     return (
       x * this.props[0] + y * this.props[4] + z * this.props[8] + this.props[12]
@@ -140,7 +144,9 @@ export class Matrix {
   }
 
   applyToY(
-    x: number, y: number, z: number
+    x: number,
+    y: number,
+    z: number
   ): number {
     return (
       x * this.props[1] + y * this.props[5] + z * this.props[9] + this.props[13]
@@ -148,7 +154,9 @@ export class Matrix {
   }
 
   applyToZ(
-    x: number, y: number, z: number
+    x: number,
+    y: number,
+    z: number
   ): number {
     return (
       x * this.props[2]
@@ -191,7 +199,22 @@ export class Matrix {
     const inverseMatrix = new Matrix()
 
     inverseMatrix.setTransform(
-      a, b, 0, 0, c, d, 0, 0, 0, 0, 1, 0, e, f, 0, 1
+      a,
+      b,
+      0,
+      0,
+      c,
+      d,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      e,
+      f,
+      0,
+      1
     )
 
     return inverseMatrix
@@ -205,7 +228,9 @@ export class Matrix {
     const inverseMatrix = this.getInverseMatrix()
 
     return inverseMatrix.applyToPoint(
-      pt[0], pt[1], pt[2] ?? 0
+      pt[0],
+      pt[1],
+      pt[2] ?? 0
     )
   }
 
@@ -279,7 +304,22 @@ export class Matrix {
       mSin = Math.sin(angle)
 
     return this._t(
-      mCos, -mSin, 0, 0, mSin, mCos, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1
+      mCos,
+      -mSin,
+      0,
+      0,
+      mSin,
+      mCos,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1
     )
   }
 
@@ -291,7 +331,22 @@ export class Matrix {
       mSin = Math.sin(angle)
 
     return this._t(
-      1, 0, 0, 0, 0, mCos, -mSin, 0, 0, mSin, mCos, 0, 0, 0, 0, 1
+      1,
+      0,
+      0,
+      0,
+      0,
+      mCos,
+      -mSin,
+      0,
+      0,
+      mSin,
+      mCos,
+      0,
+      0,
+      0,
+      0,
+      1
     )
   }
 
@@ -303,7 +358,22 @@ export class Matrix {
       mSin = Math.sin(angle)
 
     return this._t(
-      mCos, 0, mSin, 0, 0, 1, 0, 0, -mSin, 0, mCos, 0, 0, 0, 0, 1
+      mCos,
+      0,
+      mSin,
+      0,
+      0,
+      1,
+      0,
+      0,
+      -mSin,
+      0,
+      mCos,
+      0,
+      0,
+      0,
+      0,
+      1
     )
   }
 
@@ -312,14 +382,31 @@ export class Matrix {
   }
 
   scale(
-    sx: number, sy: number, sz = 1
+    sx: number,
+    sy: number,
+    sz = 1
   ): this {
     if (sx === 1 && sy === 1 && sz === 1) {
       return this
     }
 
     return this._t(
-      sx, 0, 0, 0, 0, sy, 0, 0, 0, 0, sz, 0, 0, 0, 0, 1
+      sx,
+      0,
+      0,
+      0,
+      0,
+      sy,
+      0,
+      0,
+      0,
+      0,
+      sz,
+      0,
+      0,
+      0,
+      0,
+      1
     )
   }
 
@@ -365,7 +452,12 @@ export class Matrix {
 
   shear(sx: number, sy: number): this {
     return this._t(
-      1, sy, sx, 1, 0, 0
+      1,
+      sy,
+      sx,
+      1,
+      0,
+      0
     )
   }
 
@@ -378,13 +470,58 @@ export class Matrix {
       mSin = Math.sin(angle)
 
     return this._t(
-      mCos, mSin, 0, 0, -mSin, mCos, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1
+      mCos,
+      mSin,
+      0,
+      0,
+      -mSin,
+      mCos,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1
     )
       ._t(
-        1, 0, 0, 0, Math.tan(ax), 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1
+        1,
+        0,
+        0,
+        0,
+        Math.tan(ax),
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
       )
       ._t(
-        mCos, -mSin, 0, 0, mSin, mCos, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1
+        mCos,
+        -mSin,
+        0,
+        0,
+        mSin,
+        mCos,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
       )
   }
 
@@ -431,8 +568,7 @@ export class Matrix {
   ): this {
     const _p = this.props
 
-    if (
-      a2 === 1
+    if (a2 === 1
       && b2 === 0
       && c2 === 0
       && d2 === 0
@@ -443,8 +579,7 @@ export class Matrix {
       && i2 === 0
       && j2 === 0
       && k2 === 1
-      && l2 === 0
-    ) {
+      && l2 === 0) {
       _p[12] = _p[12] * a2 + _p[15] * m2
       _p[13] = _p[13] * f2 + _p[15] * n2
       _p[14] = _p[14] * k2 + _p[15] * o2
@@ -497,14 +632,31 @@ export class Matrix {
   }
 
   translate(
-    tx: number, ty: number, tzFromProps?: number
+    tx: number,
+    ty: number,
+    tzFromProps?: number
   ) {
     // Reassign instead of default parameter, to normalize negative and catch NaN values
     const tz = tzFromProps || 0
 
     if (tx !== 0 || ty !== 0 || tz !== 0) {
       return this._t(
-        1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, tx, ty, tz, 1
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        tx,
+        ty,
+        tz,
+        1
       )
     }
 
@@ -514,7 +666,14 @@ export class Matrix {
   private _t(...args: number[]): this {
     // Support both the 2D (a,b,c,d,e,f) and 3D (16 values) call shapes.
     // Using tuple types here fixes TS "spread argument must either have a tuple type..."
-    type Transform2D = readonly [number, number, number, number, number, number]
+    type Transform2D = readonly [
+      number,
+      number,
+      number,
+      number,
+      number,
+      number
+    ]
     type Transform3D = Parameters<Matrix['transform']>
     type TransformArgs = Transform2D | Transform3D
 

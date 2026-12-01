@@ -43,15 +43,21 @@ export abstract class TransformEffect {
 
     this.matrix?.reset()
     this.matrix?.translate(
-      -anchor[0], -anchor[1], anchor[2]
+      -anchor[0],
+      -anchor[1],
+      anchor[2]
     )
     this.matrix?.scale(
-      scaleWidth * 0.01, scaleHeight * 0.01, 1
+      scaleWidth * 0.01,
+      scaleHeight * 0.01,
+      1
     )
     this.matrix?.rotate(degToRad(-rotation))
     this.matrix?.skewFromAxis(degToRad(-skew), degToRad(skewAxis + 90))
     this.matrix?.translate(
-      position[0], position[1], 0
+      position[0],
+      position[1],
+      0
     )
     this._mdf = true
     if (this.opacity !== effectElements[8]?.p.v) {

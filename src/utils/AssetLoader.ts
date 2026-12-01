@@ -42,7 +42,9 @@ export function loadAsset(
         'G',
         'E',
         'T'
-      ].join(''), path, true
+      ].join(''),
+      path,
+      true
     )
   }
   catch (_) {
@@ -52,7 +54,9 @@ export function loadAsset(
         'G',
         'E',
         'T'
-      ].join(''), `${fullPath}/${path}`, true
+      ].join(''),
+      `${fullPath}/${path}`,
+      true
     )
   }
   xhr.send()
@@ -63,11 +67,9 @@ function formatResponse(xhr: XMLHttpRequest) {
   // so if available, it's better to use the header to validate the type
   const contentTypeHeader = xhr.getResponseHeader('content-type')
 
-  if (
-    contentTypeHeader
+  if (contentTypeHeader
     && xhr.responseType === 'json'
-    && contentTypeHeader.includes('json')
-  ) {
+    && contentTypeHeader.includes('json')) {
     return xhr.response as AnimationData
   }
   if (xhr.response && typeof xhr.response === 'object') {

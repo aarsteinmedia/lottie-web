@@ -1,7 +1,9 @@
 import type { CVMaskElement } from '@/elements/canvas/CVMaskElement'
 import type { MaskElement } from '@/elements/MaskElement'
 import type {
-  ElementInterfaceIntersect, MaskShape, ViewData
+  ElementInterfaceIntersect,
+  MaskShape,
+  ViewData
 } from '@/types'
 
 import { createSizedArray } from '@/utils/helpers/arrays'

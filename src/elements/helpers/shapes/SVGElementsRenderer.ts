@@ -58,12 +58,10 @@ function renderContentTransform(
     throw new Error('SVGElementsRenderer: Method renderContetTransform is missing data')
   }
   if (isFirstFrame || itemData.transform.op._mdf) {
-    itemData.transform.container.setAttribute('opacity',
-      `${itemData.transform.op.v}`)
+    itemData.transform.container.setAttribute('opacity', `${itemData.transform.op.v}`)
   }
   if (isFirstFrame || itemData.transform.mProps._mdf) {
-    itemData.transform.container.setAttribute('transform',
-      itemData.transform.mProps.v.to2dCSS())
+    itemData.transform.container.setAttribute('transform', itemData.transform.mProps.v.to2dCSS())
   }
 }
 
@@ -123,8 +121,7 @@ function renderGradient(
     for (let i = 0; i < stops.length; i++) {
       stop = stops[i]
       stop.setAttribute('offset', `${cValues[i * 4]}%`)
-      stop.setAttribute('stop-color',
-        `rgb(${cValues[i * 4 + 1]},${cValues[i * 4 + 2]},${cValues[i * 4 + 3]})`)
+      stop.setAttribute('stop-color', `rgb(${cValues[i * 4 + 1]},${cValues[i * 4 + 2]},${cValues[i * 4 + 3]})`)
     }
   }
   if (hasOpacity && itemData.g && (itemData.g._omdf || isFirstFrame)) {
@@ -165,12 +162,10 @@ function renderGradient(
         itemData.of?.setAttribute('r', `${rad}`)
       }
     }
-    if (
-      itemData.e?._mdf
+    if (itemData.e?._mdf
       || itemData.h?._mdf
       || itemData.a?._mdf
-      || isFirstFrame
-    ) {
+      || isFirstFrame) {
       if (!rad) {
         rad = Math.sqrt(Math.pow(pt1[0] - pt2[0], 2) + Math.pow(pt1[1] - pt2[1], 2))
       }
@@ -204,10 +199,14 @@ function renderGradientStroke(
   isFirstFrame?: number | boolean
 ) {
   renderGradient(
-    styleData, itemData, isFirstFrame
+    styleData,
+    itemData,
+    isFirstFrame
   )
   renderStroke(
-    styleData, itemData as SVGGradientStrokeStyleData, isFirstFrame
+    styleData,
+    itemData as SVGGradientStrokeStyleData,
+    isFirstFrame
   )
 }
 
@@ -225,7 +224,11 @@ function renderPath(
   }
   let pathStringTransformed, shouldRedraw: boolean, pathNodes: ShapePath | undefined
   const {
-    caches, lvl, sh, styles, transformers
+    caches,
+    lvl,
+    sh,
+    styles,
+    transformers
   } = itemData
 
   let paths: ShapeElement | ShapeCollection | undefined,
@@ -297,7 +300,11 @@ function renderStroke(
   }
 
   const {
-    c, d, o, style: { msElem, pElem }, w
+    c,
+    d,
+    o,
+    style: { msElem, pElem },
+    w
   } = itemData
 
   if (d && (d._mdf || isFirstFrame) && d.dashStr) {

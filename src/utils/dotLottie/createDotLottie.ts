@@ -1,9 +1,14 @@
 import {
-  strToU8, zip, type DeflateOptions, type Zippable
+  strToU8,
+  zip,
+  type DeflateOptions,
+  type Zippable
 } from 'fflate'
 
 import type {
-  AnimationData, LottieManifest, Shape
+  AnimationData,
+  LottieManifest,
+  Shape
 } from '@/types'
 
 import {
@@ -29,7 +34,9 @@ interface ExpressionProp {
 const getArrayBuffer = async (zippable: Zippable) => {
     const arrayBuffer = await new Promise<ArrayBuffer>((resolve, reject) => {
       zip(
-        zippable, { level: 9 }, (err, data) => {
+        zippable,
+        { level: 9 },
+        (err, data) => {
           if (err) {
             reject(err)
 
@@ -82,8 +89,7 @@ const getArrayBuffer = async (zippable: Zippable) => {
   base64ToU8 = (str: string) =>
     strToU8(IS_SERVER
       ? Buffer.from(parseBase64(str), 'base64').toString('binary')
-      : atob(parseBase64(str)),
-    true),
+      : atob(parseBase64(str)), true),
 
   prepareLottie = (filename: string, manifest: LottieManifest) => {
     const manifestCompressionLevel = 0,
@@ -107,11 +113,9 @@ const getArrayBuffer = async (zippable: Zippable) => {
     for (let j = 0; j < jLen; j++) {
       const asset = animation.assets[j]
 
-      if (
-        (!asset.p
-          || !isImage(asset))
-        && !isAudio(asset)
-      ) {
+      if ((!asset.p
+        || !isImage(asset))
+      && !isAudio(asset)) {
         continue
       }
 

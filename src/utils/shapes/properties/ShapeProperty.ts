@@ -27,7 +27,9 @@ export class ShapeProperty extends ShapeBaseProperty {
   public totalShapeLength?: number
   public x?: boolean
   constructor(
-    elem: SVGShapeElement | CVShapeElement, data: Shape | MaskShape, type: number
+    elem: SVGShapeElement | CVShapeElement,
+    data: Shape | MaskShape,
+    type: number
   ) {
     super()
     this.propType = PropType.Shape
@@ -56,7 +58,9 @@ export class ShapeProperty extends ShapeBaseProperty {
 export class KeyframeShapeProperty extends ShapeBaseProperty {
   public lastFrame = INITIAL_DEFAULT_FRAME
   constructor(
-    elem: SVGShapeElement | CVShapeElement, data: Shape | MaskShape, type: number
+    elem: SVGShapeElement | CVShapeElement,
+    data: Shape | MaskShape,
+    type: number
   ) {
     super()
     this.data = data

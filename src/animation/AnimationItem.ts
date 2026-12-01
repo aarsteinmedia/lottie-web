@@ -24,11 +24,15 @@ import {
 } from '@/events'
 import { getRegisteredRenderer, getRenderer } from '@/renderers'
 import {
-  createElementID, devError, isArray
+  createElementID,
+  devError,
+  isArray
 } from '@/utils'
 import audioControllerFactory from '@/utils/audio/AudioController'
 import {
-  completeAnimation, loadAnimation, loadData
+  completeAnimation,
+  loadAnimation,
+  loadData
 } from '@/utils/DataManager'
 import { PlayerEvent, RendererType } from '@/utils/enums'
 import { getExpressionsPlugin } from '@/utils/expressions'
@@ -190,12 +194,10 @@ export class AnimationItem extends BaseEvent {
     // Wait for image decode on all renderers. SVG used to start early
     // (upstream lottie-web), which causes first-load flicker for image
     // sequences in Firefox where `load` can fire before paint-ready decode.
-    if (
-      this.isLoaded
+    if (this.isLoaded
       || !this.renderer.globalData?.fontManager?.isLoaded
       || !this.imagePreloader.loadedImages()
-      || !this.imagePreloader.loadedFootages()
-    ) {
+      || !this.imagePreloader.loadedFootages()) {
       return
     }
     this.isLoaded = true
@@ -303,9 +305,7 @@ export class AnimationItem extends BaseEvent {
     else if (this.assetsPath) {
       let imagePath = assetData.p
 
-      if (
-        ['i/', 'images/'].some(_path => imagePath?.includes(_path))
-      ) {
+      if (['i/', 'images/'].some(_path => imagePath?.includes(_path))) {
         imagePath = imagePath?.split('/')[1]
       }
       path = this.assetsPath + (imagePath || '')
@@ -342,7 +342,9 @@ export class AnimationItem extends BaseEvent {
   }
 
   public goToAndPlay(
-    value: number | string, isFrame?: boolean, name?: string
+    value: number | string,
+    isFrame?: boolean,
+    name?: string
   ) {
     if (name && this.name !== name) {
       return
@@ -363,14 +365,18 @@ export class AnimationItem extends BaseEvent {
     }
     else {
       this.goToAndStop(
-        numValue, isFrame, name
+        numValue,
+        isFrame,
+        name
       )
     }
     this.play()
   }
 
   public goToAndStop(
-    value: number | string, isFrame?: boolean, name?: string
+    value: number | string,
+    isFrame?: boolean,
+    name?: string
   ) {
     if (name && this.name !== name) {
       return
@@ -399,10 +405,8 @@ export class AnimationItem extends BaseEvent {
 
       : ~~this.currentRawFrame
 
-    if (
-      this.timeCompleted !== this.totalFrames
-      && this.currentFrame > this.timeCompleted
-    ) {
+    if (this.timeCompleted !== this.totalFrames
+      && this.currentFrame > this.timeCompleted) {
       this.currentFrame = this.timeCompleted
     }
     this.trigger(PlayerEvent.EnterFrame)
@@ -442,16 +446,14 @@ export class AnimationItem extends BaseEvent {
     }
     if (data.chars || data.fonts) {
       this.renderer.globalData?.fontManager?.addChars(data.chars)
-      this.renderer.globalData?.fontManager?.addFonts(data.fonts,
-        this.renderer.globalData.defs)
+      this.renderer.globalData?.fontManager?.addFonts(data.fonts, this.renderer.globalData.defs)
     }
     len = data.assets.length
     for (i = 0; i < len; i++) {
       assets.push(data.assets[i])
     }
     this.animationData.__complete = false
-    completeAnimation(this.animationData,
-      this.onSegmentComplete)
+    completeAnimation(this.animationData, this.onSegmentComplete)
   }
 
   public loadNextSegment() {
@@ -470,7 +472,9 @@ export class AnimationItem extends BaseEvent {
 
     this.segmentPos++
     loadData(
-      segmentPath, this.includeLayers.bind(this), () => {
+      segmentPath,
+      this.includeLayers.bind(this),
+      () => {
         this.trigger(PlayerEvent.DataFailed)
       }
     )
@@ -557,8 +561,7 @@ export class AnimationItem extends BaseEvent {
   public preloadImages() {
     this.imagePreloader.setAssetsPath(this.assetsPath)
     this.imagePreloader.setPath(this.path)
-    this.imagePreloader.loadAssets(this.animationData.assets,
-      this.imagesLoaded.bind(this))
+    this.imagePreloader.loadAssets(this.animationData.assets, this.imagesLoaded.bind(this))
   }
 
   public renderFrame(num?: number | null) {
@@ -720,8 +723,7 @@ export class AnimationItem extends BaseEvent {
 
       this.renderer = new Renderer(this, params.rendererSettings)
 
-      this.imagePreloader.setCacheType(animType,
-        this.renderer.globalData?.defs)
+      this.imagePreloader.setCacheType(animType, this.renderer.globalData?.defs)
 
       this.renderer.setProjectInterface(this.projectInterface)
       this.animType = animType
@@ -748,8 +750,7 @@ export class AnimationItem extends BaseEvent {
       this.name = params.name ?? ''
 
       this.autoloadSegments = true
-      if (Object.hasOwn(params,
-        'autoloadSegments')) {
+      if (Object.hasOwn(params, 'autoloadSegments')) {
         this.autoloadSegments = Boolean(params.autoloadSegments)
       }
       this.assetsPath = params.assetsPath ?? this.assetsPath
@@ -767,17 +768,17 @@ export class AnimationItem extends BaseEvent {
         return
       }
       if (params.path.includes('\\')) {
-        this.path = params.path.slice(0,
-          Math.max(0, params.path.lastIndexOf('\\') + 1))
+        this.path = params.path.slice(0, Math.max(0, params.path.lastIndexOf('\\') + 1))
       }
       else {
         this.path = params.path.slice(0, Math.max(0, params.path.lastIndexOf('/') + 1))
       }
       this.filename = params.path.slice(Math.max(0, params.path.lastIndexOf('/') + 1))
-      this.filename = this.filename.slice(0,
-        Math.max(0, this.filename.lastIndexOf('.json')))
+      this.filename = this.filename.slice(0, Math.max(0, this.filename.lastIndexOf('.json')))
       loadAnimation(
-        params.path, this.configAnimation, this.onSetupError
+        params.path,
+        this.configAnimation,
+        this.onSetupError
       )
     }
     catch (error) {
@@ -890,13 +891,12 @@ export class AnimationItem extends BaseEvent {
           break
         }
         case PlayerEvent.LoopComplete: {
-          this.triggerEvent(name,
-            new CompleteLoopEvent(
-              name,
-              Number(this.loop),
-              this.playCount,
-              this.frameMult
-            ))
+          this.triggerEvent(name, new CompleteLoopEvent(
+            name,
+            Number(this.loop),
+            this.playCount,
+            this.frameMult
+          ))
           break
         }
         case PlayerEvent.Complete: {
@@ -904,10 +904,11 @@ export class AnimationItem extends BaseEvent {
           break
         }
         case PlayerEvent.SegmentStart: {
-          this.triggerEvent(name,
-            new SegmentStartEvent(
-              name, this.firstFrame, this.totalFrames
-            ))
+          this.triggerEvent(name, new SegmentStartEvent(
+            name,
+            this.firstFrame,
+            this.totalFrames
+          ))
           break
         }
         case PlayerEvent.Destroy: {
@@ -955,7 +956,9 @@ export class AnimationItem extends BaseEvent {
       const element = this.renderer.getElementByPath(path)
 
       element?.updateDocumentData(
-        [], documentData, index
+        [],
+        documentData,
+        index
       )
     }
     catch (error) {
@@ -984,9 +987,7 @@ export class AnimationItem extends BaseEvent {
       _isComplete = isComplete
 
     if (!this.loop || this.playCount === this.loop) {
-      if (
-        !this.checkSegments(nextValue > this.totalFrames ? nextValue % this.totalFrames : 0)
-      ) {
+      if (!this.checkSegments(nextValue > this.totalFrames ? nextValue % this.totalFrames : 0)) {
         _isComplete = true
         nextValue = this.totalFrames - 1
       }

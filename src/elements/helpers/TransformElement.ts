@@ -1,6 +1,8 @@
 import type { SVGEffects } from '@/elements/svg/SVGEffects'
 import type {
-  ElementInterfaceIntersect, Transformer, Vector3
+  ElementInterfaceIntersect,
+  Transformer,
+  Vector3
 } from '@/types'
 
 import { BaseElement } from '@/elements/BaseElement'
@@ -26,7 +28,9 @@ export abstract class TransformElement extends BaseElement {
       if (comp?.finalTransform) {
         if (comp.data?.hasMask) {
           transforms.splice(
-            0, 0, comp.finalTransform
+            0,
+            0,
+            comp.finalTransform
           )
         }
         comp = comp.comp
@@ -39,7 +43,9 @@ export abstract class TransformElement extends BaseElement {
 
     for (let i = 0; i < transforms.length; i++) {
       ptNew = transforms[i]?.mat.applyToPointArray(
-        0, 0, 0
+        0,
+        0,
+        0
       )
       // ptNew = transforms[i].mat.applyToPointArray(pt[0],pt[1],pt[2]);
       pt = [

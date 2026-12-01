@@ -26,7 +26,9 @@ export class CVSolidElement extends CVBaseElement {
   ) {
     super()
     this.initElement(
-      data, globalData, comp
+      data,
+      globalData,
+      comp
     )
   }
 
@@ -56,9 +58,13 @@ export class CVSolidElement extends CVBaseElement {
 }
 
 mixin(
-  CVSolidElement, SVGShapeElement, svgShapeMethods
+  CVSolidElement,
+  SVGShapeElement,
+  svgShapeMethods
 )
 
 mixin(
-  CVSolidElement, ImageElement, imageMethods
+  CVSolidElement,
+  ImageElement,
+  imageMethods
 )

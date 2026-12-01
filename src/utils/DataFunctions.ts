@@ -1,6 +1,9 @@
 import type {
   AnimationData,
-  Character, DocumentData, LottieLayer, Shape,
+  Character,
+  DocumentData,
+  LottieLayer,
+  Shape,
   ShapeColorValue,
   Vector3
 } from '@/types'
@@ -9,8 +12,7 @@ import type { ShapePath } from '@/utils/shapes/ShapePath'
 import { isArray, isArrayOfNum } from '@/utils'
 import { LayerType, ShapeType } from '@/utils/enums'
 
-function completeLayers(layers: LottieLayer[],
-  comps: LottieLayer[]) {
+function completeLayers(layers: LottieLayer[], comps: LottieLayer[]) {
   let layerData: LottieLayer
 
   for (let i = 0; i < layers.length; i++) {
@@ -66,8 +68,7 @@ function completeLayers(layers: LottieLayer[],
   }
 }
 
-function completeChars(chars?: Character[] | null,
-  assets: LottieLayer[] = []) {
+function completeChars(chars?: Character[] | null, assets: LottieLayer[] = []) {
   if (!chars) {
     return
   }
@@ -192,7 +193,9 @@ function checkVersion(minimum: Vector3, animVersionString: string) {
 }
 
 const iterateLayers = (
-  layers: LottieLayer[], updateData: (layer: LottieLayer) => void, type: LayerType
+  layers: LottieLayer[],
+  updateData: (layer: LottieLayer) => void,
+  type: LayerType
 ) => {
   for (let i = 0; i < layers.length; i++) {
     if (layers[i]?.ty === type) {
@@ -212,12 +215,10 @@ const checkText = (() => {
     const documentData = textLayer.t?.d
 
     if (textLayer.t && documentData) {
-      textLayer.t.d = {
-        k: [{
-          s: documentData,
-          t: 0,
-        }],
-      } as DocumentData
+      textLayer.t.d = {k: [{
+        s: documentData,
+        t: 0,
+      }]} as DocumentData
     }
   }
 
@@ -226,13 +227,17 @@ const checkText = (() => {
       return
     }
     iterateLayers(
-      animationData.layers, updateTextLayer, LayerType.Text
+      animationData.layers,
+      updateTextLayer,
+      LayerType.Text
     )
 
     for (let i = 0; i < animationData.assets.length; i++) {
       if (animationData.assets[i]?.layers) {
         iterateLayers(
-          animationData.assets[i]?.layers as LottieLayer[], updateTextLayer, LayerType.Text
+          animationData.assets[i]?.layers as LottieLayer[],
+          updateTextLayer,
+          LayerType.Text
         )
       }
     }
@@ -361,13 +366,17 @@ const checkPathProperties = (() => {
       return
     }
     iterateLayers(
-      animationData.layers, updateTextLayer, LayerType.Text
+      animationData.layers,
+      updateTextLayer,
+      LayerType.Text
     )
 
     for (let i = 0; i < animationData.assets.length; i++) {
       if (animationData.assets[i]?.layers) {
         iterateLayers(
-          animationData.assets[i]?.layers as LottieLayer[], updateTextLayer, LayerType.Text
+          animationData.assets[i]?.layers as LottieLayer[],
+          updateTextLayer,
+          LayerType.Text
         )
       }
     }

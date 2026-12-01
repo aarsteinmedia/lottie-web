@@ -14,7 +14,9 @@ import {
 } from '@/elements/canvas/CVMaskElement'
 import { RenderableElement } from '@/elements/helpers/RenderableElement'
 import {
-  EffectTypes, LayerType, MatteMode
+  EffectTypes,
+  LayerType,
+  MatteMode
 } from '@/utils/enums'
 import AssetManager from '@/utils/helpers/AssetManager'
 import { getBlendMode } from '@/utils/helpers/getBlendMode'
@@ -136,11 +138,18 @@ export abstract class CVBaseElement extends RenderableElement {
 
     this.clearCanvas(bufferCtx)
     bufferCtx.drawImage(
-      this.canvasContext.canvas, 0, 0
+      this.canvasContext.canvas,
+      0,
+      0
     )
     // We clear the canvas again
     this.canvasContext.setTransform(
-      1, 0, 0, 1, 0, 0
+      1,
+      0,
+      0,
+      1,
+      0,
+      0
     )
     this.clearCanvas(this.canvasContext)
     this.canvasContext.setTransform(this.currentTransform)
@@ -167,7 +176,12 @@ export abstract class CVBaseElement extends RenderableElement {
     mask?.renderFrame(1)
     // We draw the second buffer (that contains the content of this layer)
     this.canvasContext.setTransform(
-      1, 0, 0, 1, 0, 0
+      1,
+      0,
+      0,
+      1,
+      0,
+      0
     )
 
     // If the mask is a Luma matte, we need to do two extra painting operations
@@ -179,25 +193,33 @@ export abstract class CVBaseElement extends RenderableElement {
         lumaBufferCtx = lumaBuffer.getContext('2d')
 
       lumaBufferCtx?.drawImage(
-        this.canvasContext.canvas, 0, 0
+        this.canvasContext.canvas,
+        0,
+        0
       )
       this.clearCanvas(this.canvasContext)
       // we repaint the context with the mask applied to it
       this.canvasContext.drawImage(
-        lumaBuffer, 0, 0
+        lumaBuffer,
+        0,
+        0
       )
     }
     this.canvasContext.globalCompositeOperation = operationsMap[
       matteMode as keyof typeof operationsMap
     ] as GlobalCompositeOperation
     this.canvasContext.drawImage(
-      buffer, 0, 0
+      buffer,
+      0,
+      0
     )
     // We finally draw the first buffer (that contains the content of the global drawing)
     // We use destination-over to draw the global drawing below the current layer
     this.canvasContext.globalCompositeOperation = 'destination-over'
     this.canvasContext.drawImage(
-      this.buffers[0], 0, 0
+      this.buffers[0],
+      0,
+      0
     )
     this.canvasContext.setTransform(this.currentTransform)
     // We reset the globalCompositeOperation to source-over, the standard type of operation
@@ -231,12 +253,19 @@ export abstract class CVBaseElement extends RenderableElement {
     this.clearCanvas(bufferCtx)
     // Store the current global drawing so this layer can be isolated.
     bufferCtx.drawImage(
-      this.canvasContext.canvas, 0, 0
+      this.canvasContext.canvas,
+      0,
+      0
     )
     // TODO: Check if there is a way to clear the canvas without resetting the transform
     this.currentTransform = this.canvasContext.getTransform()
     this.canvasContext.setTransform(
-      1, 0, 0, 1, 0, 0
+      1,
+      0,
+      0,
+      1,
+      0,
+      0
     )
     this.clearCanvas(this.canvasContext)
     this.canvasContext.setTransform(this.currentTransform)
@@ -315,11 +344,18 @@ export abstract class CVBaseElement extends RenderableElement {
     }
 
     this.canvasContext.setTransform(
-      1, 0, 0, 1, 0, 0
+      1,
+      0,
+      0,
+      1,
+      0,
+      0
     )
     this.canvasContext.globalCompositeOperation = 'destination-over'
     this.canvasContext.drawImage(
-      this.buffers[0], 0, 0
+      this.buffers[0],
+      0,
+      0
     )
     if (this.currentTransform) {
       this.canvasContext.setTransform(this.currentTransform)

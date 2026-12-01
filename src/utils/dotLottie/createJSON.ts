@@ -1,7 +1,10 @@
 import type { AnimationData } from '@/types'
 
 import {
-  addExt, createElementID, devError, download
+  addExt,
+  createElementID,
+  devError,
+  download
 } from '@/utils'
 
 interface CreateJSONProps {

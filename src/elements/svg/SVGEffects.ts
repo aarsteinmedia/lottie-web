@@ -1,6 +1,8 @@
 import type { GroupEffect } from '@/effects/GroupEffect'
 import type {
-  EffectElement, EffectValue, ElementInterfaceIntersect
+  EffectElement,
+  EffectValue,
+  ElementInterfaceIntersect
 } from '@/types'
 import type { EffectTypes } from '@/utils/enums'
 
@@ -8,12 +10,10 @@ import { createElementID } from '@/utils'
 import { createFilter } from '@/utils/FiltersFactory'
 import { getLocationHref } from '@/utils/helpers/locationHref'
 
-interface RegisteredEffects {
-  [id: string]: {
-    countsAsEffect?: undefined | boolean
-    effect: EffectElement
-  } | undefined
-}
+interface RegisteredEffects {[id: string]: {
+  countsAsEffect?: undefined | boolean
+  effect: EffectElement
+} | undefined}
 
 const idPrefix = 'filter_result_',
   registeredEffects: RegisteredEffects = {}
@@ -57,8 +57,7 @@ export class SVGEffects {
     }
     if (count) {
       elem.globalData?.defs.appendChild(fil)
-      elem.layerElement?.setAttribute('filter',
-        `url(${getLocationHref()}#${filId})`)
+      elem.layerElement?.setAttribute('filter', `url(${getLocationHref()}#${filId})`)
     }
     if (this.filters.length > 0) {
       elem.addRenderableComponent(this)

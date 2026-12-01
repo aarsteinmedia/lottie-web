@@ -15,7 +15,6 @@ class CanvasContext {
   strokeStyle = ''
   transform = createTypedArray(ArrayType.Float32, 16) as Tuple<number, 16>
   constructor() {
-    // eslint-disable-next-line sonarjs/pseudo-random
     this.id = Math.random()
   }
 }
@@ -71,14 +70,20 @@ export class CVContextData {
   }
 
   fillRect(
-    x: number, y: number, w: number, h: number
+    x: number,
+    y: number,
+    w: number,
+    h: number
   ) {
     if (this.nativeContext && this.appliedFillStyle !== this.currentFillStyle) {
       this.appliedFillStyle = this.currentFillStyle
       this.nativeContext.fillStyle = this.appliedFillStyle
     }
     this.nativeContext?.fillRect(
-      x, y, w, h
+      x,
+      y,
+      w,
+      h
     )
   }
 
@@ -186,7 +191,14 @@ export class CVContextData {
     this.cArrPos -= 1
     const currentContext = this.stack[this.cArrPos],
       {
-        fillStyle, lineCap, lineJoin, lineWidth, miterLimit, opacity, strokeStyle, transform
+        fillStyle,
+        lineCap,
+        lineJoin,
+        lineWidth,
+        miterLimit,
+        opacity,
+        strokeStyle,
+        transform
       } = currentContext,
       arr = this.cTr.props
 
@@ -214,12 +226,10 @@ export class CVContextData {
       transform[12],
       transform[13]
     )
-    if (
-      this.nativeContext
+    if (this.nativeContext
       && (forceRestore
         || (opacity !== -1
-          && this.currentOpacity !== opacity))
-    ) {
+          && this.currentOpacity !== opacity))) {
       this.nativeContext.globalAlpha = opacity
       this.currentOpacity = opacity
     }

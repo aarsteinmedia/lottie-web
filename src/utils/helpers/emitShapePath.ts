@@ -4,8 +4,7 @@ import type { ShapePath } from '@/utils/shapes/ShapePath'
  * Emit a ShapePath onto a canvas context in local coordinates
  * (v/o/i are absolute, matching buildShapeString).
  */
-export function emitShapePath(ctx: CanvasRenderingContext2D | OffscreenCanvasRenderingContext2D,
-  path: ShapePath) {
+export function emitShapePath(ctx: CanvasRenderingContext2D | OffscreenCanvasRenderingContext2D, path: ShapePath) {
   const len = path._length
 
   if (len === 0) {
@@ -13,7 +12,9 @@ export function emitShapePath(ctx: CanvasRenderingContext2D | OffscreenCanvasRen
   }
 
   const {
-      i, o, v
+      i,
+      o,
+      v
     } = path,
     { c: isClosed } = path
 

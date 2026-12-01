@@ -1,12 +1,10 @@
 import type { GroupEffect } from '@/effects/GroupEffect'
 import type { EffectElement, ElementInterfaceIntersect } from '@/types'
 
-interface RegisteredEffects {
-  [id: string]: {
-    countsAsEffect?: undefined | boolean
-    effect: EffectElement
-  } | undefined
-}
+interface RegisteredEffects {[id: string]: {
+  countsAsEffect?: undefined | boolean
+  effect: EffectElement
+} | undefined}
 
 const registeredEffects: RegisteredEffects = {}
 

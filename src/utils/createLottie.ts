@@ -76,9 +76,11 @@ function checkReady() {
   }
   else {
     addEventListener(
-      'DOMContentLoaded', () => {
+      'DOMContentLoaded',
+      () => {
         searchAnimations()
-      }, { once: true }
+      },
+      { once: true }
     )
   }
 }
@@ -133,14 +135,19 @@ export function createLottie({
 
   // Registering effects
   effects.forEach(({
-    countsAsEffect, effect, id, isCanvas
+    countsAsEffect,
+    effect,
+    id,
+    isCanvas
   }) => {
     if (isCanvas) {
       registerCanvasEffect(id, effect)
     }
     else {
       registerEffect(
-        id, effect, countsAsEffect
+        id,
+        effect,
+        countsAsEffect
       )
     }
   })

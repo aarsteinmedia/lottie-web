@@ -1,5 +1,7 @@
 import type {
-  ElementInterfaceIntersect, TextRangeValue, Vector4
+  ElementInterfaceIntersect,
+  TextRangeValue,
+  Vector4
 } from '@/types'
 import type { ValueProperty } from '@/utils/properties/ValueProperty'
 
@@ -108,9 +110,7 @@ export class TextSelectorProperty extends BaseProperty {
   getMult(indFromProps: number, _val?: number): number | number[] {
     const ind = indFromProps
 
-    if (
-      this._currentTextLength !== this.elem.textProperty?.currentData.l.length
-    ) {
+    if (this._currentTextLength !== this.elem.textProperty?.currentData.l.length) {
       this.getValue()
     }
 
@@ -149,7 +149,9 @@ export class TextSelectorProperty extends BaseProperty {
   }
 
   getTextSelectorProp(
-    _elem: ElementInterfaceIntersect, _data: TextRangeValue, _arr: unknown[]
+    _elem: ElementInterfaceIntersect,
+    _data: TextRangeValue,
+    _arr: unknown[]
   ) {
     throw new Error('Method not implemented')
   }

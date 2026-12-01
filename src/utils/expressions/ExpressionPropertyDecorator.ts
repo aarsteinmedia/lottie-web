@@ -1,5 +1,8 @@
 import type {
-  Caching, ElementInterfaceIntersect, ExpressionProperty, Vector3
+  Caching,
+  ElementInterfaceIntersect,
+  ExpressionProperty,
+  Vector3
 } from '@/types'
 import type { KeyframeValueProperty } from '@/utils/properties/KeyframeValueProperty'
 import type { ShapeProperty } from '@/utils/shapes/properties/ShapeProperty'
@@ -20,7 +23,10 @@ import PropertyFactory from '@/utils/PropertyFactory'
 import { ShapePropertyFactory } from '@/utils/shapes/properties'
 
 function loopOut(
-  this: KeyframeValueProperty, typeFromProps: string, durationFromProps: number, durationFlag?: boolean
+  this: KeyframeValueProperty,
+  typeFromProps: string,
+  durationFromProps: number,
+  durationFlag?: boolean
 ) {
   if (!this.k || this.keyframes?.length === 0) {
     return this.pv
@@ -29,7 +35,10 @@ function loopOut(
   let duration = durationFromProps
 
   const {
-    comp, elem, keyframes = [], pv
+    comp,
+    elem,
+    keyframes = [],
+    pv
   } = this
 
   if (!elem?.comp) {
@@ -125,7 +134,10 @@ function loopOut(
 }
 
 function loopIn(
-  this: KeyframeValueProperty, typeFromProps: string, durationFromProps: number, durationFlag?: boolean
+  this: KeyframeValueProperty,
+  typeFromProps: string,
+  durationFromProps: number,
+  durationFlag?: boolean
 ) {
   if (!this.k) {
     return this.pv
@@ -134,7 +146,10 @@ function loopIn(
   let duration = durationFromProps
 
   const {
-    comp, elem, keyframes = [], pv
+    comp,
+    elem,
+    keyframes = [],
+    pv
   } = this
 
   if (!elem?.comp) {
@@ -231,10 +246,14 @@ function loopIn(
 }
 
 function smooth(
-  this: KeyframeValueProperty, widthFromProps: number, samplesFromProps: number
+  this: KeyframeValueProperty,
+  widthFromProps: number,
+  samplesFromProps: number
 ) {
   const {
-    comp, k: shouldProcess, pv
+    comp,
+    k: shouldProcess,
+    pv
   } = this
 
   if (!shouldProcess) {
@@ -276,7 +295,7 @@ function smooth(
       i++
       continue
     }
-    (value as number) += (sampleValue as number)
+    (value as number) += sampleValue as number
     i++
   }
   if (isArrayOfNum(pv) && isArrayOfNum(value)) {
@@ -365,7 +384,9 @@ function getTransformValueAtTime(this: TransformProperty, time: number) {
     }
     else {
       matrix.translate(
-        positionX * (this.px?.mult ?? 1), positionY * (this.py?.mult ?? 1), 0
+        positionX * (this.px?.mult ?? 1),
+        positionY * (this.py?.mult ?? 1),
+        0
       )
     }
   }
@@ -392,7 +413,9 @@ function getTransformStaticValueAtTime(this: TransformProperty) {
 }
 
 function getShapeValueAtTime(
-  this: ShapeProperty, frameNumFromProps: number, _num?: number
+  this: ShapeProperty,
+  frameNumFromProps: number,
+  _num?: number
 ) {
   // For now this caching object is created only when needed instead of creating it when the shape is initialized.
   this._cachingAtTime = this._cachingAtTime ?? {
@@ -409,7 +432,9 @@ function getShapeValueAtTime(
     this._cachingAtTime.lastIndex = this._cachingAtTime.lastTime < frameNum ? this._caching?.lastIndex ?? 0 : 0
     this._cachingAtTime.lastTime = frameNum
     this.interpolateShape(
-      frameNum, this._cachingAtTime.shapeValue as ShapePath, this._cachingAtTime
+      frameNum,
+      this._cachingAtTime.shapeValue as ShapePath,
+      this._cachingAtTime
     )
   }
 
@@ -420,10 +445,14 @@ function addPropertyDecorator() {
   const { getTransformProperty } = TransformPropertyFactory
 
   TransformPropertyFactory.getTransformProperty = function (
-    elem, data, container
+    elem,
+    data,
+    container
   ) {
     const prop = getTransformProperty(
-      elem, data, container
+      elem,
+      data,
+      container
     )
 
     if (prop.dynamicProperties.length > 0) {
@@ -440,10 +469,18 @@ function addPropertyDecorator() {
   const propertyGetProp = PropertyFactory.getProp
 
   PropertyFactory.getProp = function (
-    elem, data, type, mult, container
+    elem,
+    data,
+    type,
+    mult,
+    container
   ) {
     const prop = propertyGetProp(
-      elem, data, type, mult, container
+      elem,
+      data,
+      type,
+      mult,
+      container
     )
 
     // prop.getVelocityAtTime = getVelocityAtTime;
@@ -466,8 +503,7 @@ function addPropertyDecorator() {
     let value: number | number[] = 0
 
     if (type !== 0) {
-      value = createTypedArray(ArrayType.Float32,
-        data?.a === 1 ? (data.k as unknown as { s: number[] }[])[0]?.s.length : (data?.k as number[]).length) as number[]
+      value = createTypedArray(ArrayType.Float32, data?.a === 1 ? (data.k as unknown as { s: number[] }[])[0]?.s.length : (data?.k as number[]).length) as number[]
     }
     prop._cachingAtTime = {
       lastFrame: INITIAL_DEFAULT_FRAME,
@@ -475,7 +511,9 @@ function addPropertyDecorator() {
       value,
     } as Caching
     expressionHelpers.searchExpressions(
-      elem, data as ExpressionProperty, prop as KeyframeValueProperty
+      elem,
+      data as ExpressionProperty,
+      prop as KeyframeValueProperty
     )
     if (prop.k) {
       container?.addDynamicProperty(prop)
@@ -495,10 +533,18 @@ function addPropertyDecorator() {
   const propertyGetShapeProp = ShapePropertyFactory.getShapeProp
 
   ShapePropertyFactory.getShapeProp = function (
-    elem, data, type, arr, trims
+    elem,
+    data,
+    type,
+    arr,
+    trims
   ) {
     const prop = propertyGetShapeProp(
-      elem, data, type, arr, trims
+      elem,
+      data,
+      type,
+      arr,
+      trims
     )
 
     if (!prop) {
@@ -509,12 +555,16 @@ function addPropertyDecorator() {
     prop.lock = false
     if (type === 3) {
       expressionHelpers.searchExpressions(
-        elem as ElementInterfaceIntersect, data.pt as unknown as ExpressionProperty, prop as unknown as KeyframeValueProperty
+        elem as ElementInterfaceIntersect,
+        data.pt as unknown as ExpressionProperty,
+        prop as unknown as KeyframeValueProperty
       )
     }
     else if (type === 4) {
       expressionHelpers.searchExpressions(
-        elem as ElementInterfaceIntersect, data.ks as unknown as ExpressionProperty, prop as unknown as KeyframeValueProperty
+        elem as ElementInterfaceIntersect,
+        data.ks as unknown as ExpressionProperty,
+        prop as unknown as KeyframeValueProperty
       )
     }
     if (prop.k) {

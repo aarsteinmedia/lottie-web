@@ -1,5 +1,7 @@
 import type {
-  ElementInterfaceIntersect, MaskShape, Shape
+  ElementInterfaceIntersect,
+  MaskShape,
+  Shape
 } from '@/types'
 import type { MultiDimensionalProperty } from '@/utils/properties/MultiDimensionalProperty'
 import type { ShapePath } from '@/utils/shapes/ShapePath'
