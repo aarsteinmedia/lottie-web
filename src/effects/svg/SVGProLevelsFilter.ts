@@ -133,11 +133,9 @@ export class SVGProLevelsFilter {
       perc = cnt / 256
       if (perc <= min) {
         colorValue = inputDelta < 0 ? outputWhite : outputBlack
-      }
-      else if (perc >= max) {
+      } else if (perc >= max) {
         colorValue = inputDelta < 0 ? outputBlack : outputWhite
-      }
-      else {
+      } else {
         colorValue
           = outputBlack
             + outputDelta * Math.pow((perc - inputBlack) / inputDelta, 1 / gamma)

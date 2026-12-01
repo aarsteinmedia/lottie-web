@@ -147,8 +147,7 @@ export abstract class BaseElement {
         this.layerInterface.textInterface = new textExpressionInterface(this as unknown as ElementInterfaceIntersect)
         this.layerInterface.text = this.layerInterface.textInterface
       }
-    }
-    catch (error) {
+    } catch (error) {
       devError(this.constructor.name, error)
     }
   }

@@ -82,8 +82,7 @@ export class TransformExpressionInterface {
 
     if (transform.p) {
       this._transformFactory = expressionPropertyFactory(transform.p)
-    }
-    else {
+    } else {
       this._px = expressionPropertyFactory(transform.px)
       this._py = expressionPropertyFactory(transform.py)
       if (transform.pz) {

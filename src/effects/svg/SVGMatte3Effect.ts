@@ -90,8 +90,7 @@ export class SVGMatte3Effect {
     useElem.setAttribute('href', `#${symbolId}`)
     if (nextChild) {
       parentNode.insertBefore(useElem, nextChild)
-    }
-    else {
+    } else {
       parentNode.appendChild(useElem)
     }
   }

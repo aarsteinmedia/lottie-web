@@ -41,8 +41,7 @@ function readDistJavaScript(): File[] {
 
         if (entry.isDirectory()) {
           walk(path)
-        }
-        else if (entry.name.endsWith('.js')) {
+        } else if (entry.name.endsWith('.js')) {
           files.push({
             content: readFileSync(path, 'utf8'),
             name: entry.name,

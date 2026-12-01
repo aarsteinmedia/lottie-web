@@ -102,11 +102,9 @@ export class ExpressionPropertyInterface {
 
       if ('s' in keyframes[pos - 1]) {
         value = keyframes[pos - 1].s
-      }
-      else if ('e' in keyframes[pos - 2]) {
+      } else if ('e' in keyframes[pos - 2]) {
         value = keyframes[pos - 2].e
-      }
-      else {
+      } else {
         value = keyframes[pos - 2].s
       }
 

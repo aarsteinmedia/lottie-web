@@ -220,8 +220,7 @@ export abstract class BaseRenderer extends FrameElement {
 
     if (typeof pathValue === 'number') {
       element = this.elements[pathValue]
-    }
-    else {
+    } else {
       for (let i = 0; i < this.elements.length; i++) {
         if (this.elements[i]?.data.nm === pathValue) {
           element = this.elements[i]

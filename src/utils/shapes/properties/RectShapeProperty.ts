@@ -59,8 +59,7 @@ export class RectShapeProperty extends ShapeBaseProperty {
     ) as ValueProperty
     if (this.dynamicProperties.length > 0) {
       this.k = true
-    }
-    else {
+    } else {
       this.k = false
       this.convertRectToPath()
     }
@@ -126,8 +125,7 @@ export class RectShapeProperty extends ShapeBaseProperty {
           p1 - v1,
           3
         )
-      }
-      else {
+      } else {
         this.v?.setTripleAt(
           p0 + v0 - round,
           p1 + v1,
@@ -189,8 +187,7 @@ export class RectShapeProperty extends ShapeBaseProperty {
           true
         )
       }
-    }
-    else {
+    } else {
       this.v?.setTripleAt(
         p0 + v0,
         p1 - v1 + round,
@@ -232,8 +229,7 @@ export class RectShapeProperty extends ShapeBaseProperty {
           3,
           true
         )
-      }
-      else {
+      } else {
         this.v?.setTripleAt(
           p0 + v0 - round,
           p1 - v1,

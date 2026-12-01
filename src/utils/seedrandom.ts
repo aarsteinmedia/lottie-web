@@ -75,8 +75,7 @@ function flatten(obj: unknown, depth = 0) {
     for (let i = 0; i < keys.length; i++) {
       try {
         result.push(flatten((obj as string[])[keys[i] as keyof typeof obj]) as number, depth - 1)
-      }
-      catch (error) {
+      } catch (error) {
         //
       }
     }
@@ -132,8 +131,9 @@ function seedRandom(pool: number[], math: BMMath) {
 
     if (options && options.entropy) {
       seed = [seedFromProps ?? '', tostring(pool)]
+    } else {
+      seed = seed ?? autoseed()
     }
-    else { seed = seed ?? autoseed() }
     const shortseed = mixkey(flatten(seed, 3) as number, key)
 
     // Use the seed to initialize an ARC4 generator.
@@ -205,8 +205,7 @@ function seedRandom(pool: number[], math: BMMath) {
 
     if (options && options.pass) {
       handler = options.pass
-    }
-    else if (callback) {
+    } else if (callback) {
       handler = callback
     }
 
@@ -256,8 +255,7 @@ function seedRandom(pool: number[], math: BMMath) {
       global.crypto.getRandomValues(out)
 
       return tostring(out as unknown as number[])
-    }
-    catch (error) {
+    } catch (error) {
       devError(error)
       const { navigator: { plugins }, screen } = global
 

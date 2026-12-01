@@ -69,8 +69,7 @@ export class ShapeModifier extends DynamicPropertyContainer {
     this.k = false
     if (this.dynamicProperties.length > 0) {
       this.k = true
-    }
-    else {
+    } else {
       this.getValue(true)
     }
   }

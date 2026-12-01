@@ -34,8 +34,7 @@ export abstract class TransformElement extends BaseElement {
           )
         }
         comp = comp.comp
-      }
-      else {
+      } else {
         shouldTransform = false
       }
     }

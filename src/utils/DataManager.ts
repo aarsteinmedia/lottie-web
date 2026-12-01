@@ -241,8 +241,7 @@ function createProcess(onComplete: (data: AnimationData) => void, onError?: (err
     }
 
     return id
-  }
-  catch (error) {
+  } catch (error) {
     devError('DataManager}:\n', error)
     throw new Error('Could not create animation process', { cause: error })
   }

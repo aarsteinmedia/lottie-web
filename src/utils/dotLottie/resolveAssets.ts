@@ -73,8 +73,7 @@ export async function resolveAssets(unzipped?: Unzipped, assets?: LottieAsset[])
      */
     if (assetPath && assetPath !== '') {
       u8 = unzipped?.[`${assetPath}${asset.p}`]
-    }
-    else if (_isImage) {
+    } else if (_isImage) {
       u8 = unzipped?.[`i/${asset.p}`]
     }
 
@@ -89,8 +88,7 @@ export async function resolveAssets(unzipped?: Unzipped, assets?: LottieAsset[])
 
       if (IS_SERVER) {
         assetB64 = Buffer.from(u8).toString('base64')
-      }
-      else {
+      } else {
         let result = ''
         const { length: jLen } = u8
 

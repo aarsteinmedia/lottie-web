@@ -152,8 +152,7 @@ const rgbToHSV = (
     hsv[2] += offset
     if (hsv[2] > 1) {
       hsv[2] = 1
-    }
-    else if (hsv[2] < 0) {
+    } else if (hsv[2] < 0) {
       hsv[2] = 0
     }
 
@@ -173,8 +172,7 @@ const rgbToHSV = (
     hsv[0] += offset / 360
     if (hsv[0] > 1) {
       hsv[0] -= 1
-    }
-    else if (hsv[0] < 0) {
+    } else if (hsv[0] < 0) {
       hsv[0]++
     }
 
@@ -194,8 +192,7 @@ const rgbToHSV = (
     hsv[1] += offset
     if (hsv[1] > 1) {
       hsv[1] = 1
-    }
-    else if (hsv[1] <= 0) {
+    } else if (hsv[1] <= 0) {
       hsv[1] = 0
     }
 
@@ -429,8 +426,7 @@ export class TextAnimatorProperty extends DynamicPropertyContainer {
               if (isArray(mult)) {
                 animatorJustifyOffset
                   += animVal * (mult[0] ?? 1) * justifyOffsetMult
-              }
-              else {
+              } else {
                 animatorJustifyOffset
                   += animVal * mult * justifyOffsetMult
               }
@@ -470,8 +466,7 @@ export class TextAnimatorProperty extends DynamicPropertyContainer {
           letterSw = ''
           letterO = ''
           letterP = this.defaultPropsArray
-        }
-        else {
+        } else {
           if (this._hasMaskedPath) {
             if (currentLine !== letters[i]?.line) {
               switch (documentData.j) {
@@ -514,8 +509,7 @@ export class TextAnimatorProperty extends DynamicPropertyContainer {
                 if (isArray(animatorProps.p.v)) {
                   if (isArray(mult)) {
                     animatorOffset += animatorProps.p.v[0] * (mult[0] ?? 1)
-                  }
-                  else {
+                  } else {
                     animatorOffset += animatorProps.p.v[0] * mult
                   }
                 }
@@ -567,8 +561,7 @@ export class TextAnimatorProperty extends DynamicPropertyContainer {
                     * factor
                 matrixHelper.translate(-alignment[0] * (letters[i]?.an ?? 0) * 0.005, -(alignment[1] * yOff) * 0.01)
                 shouldMeasure = false
-              }
-              else if (points.length > 0) {
+              } else if (points.length > 0) {
                 segmentLength += Number(currentPoint?.partialLength)
                 pointInd++
                 if (pointInd >= points.length) {
@@ -576,12 +569,10 @@ export class TextAnimatorProperty extends DynamicPropertyContainer {
                   segmentInd++
                   if (segments[segmentInd]) {
                     points = segments[segmentInd]?.points ?? []
-                  }
-                  else if (mask?.v?.c) {
+                  } else if (mask?.v?.c) {
                     segmentInd = 0
                     points = segments[segmentInd]?.points ?? []
-                  }
-                  else {
+                  } else {
                     segmentLength -= Number(currentPoint?.partialLength)
                     points = null
                   }
@@ -599,8 +590,7 @@ export class TextAnimatorProperty extends DynamicPropertyContainer {
               0,
               0
             )
-          }
-          else {
+          } else {
             off = (letters[i]?.an ?? 0) / 2 - (letters[i]?.add ?? 0)
             matrixHelper.translate(
               -off,
@@ -628,8 +618,7 @@ export class TextAnimatorProperty extends DynamicPropertyContainer {
               if (this._hasMaskedPath) {
                 if (isArray(mult)) {
                   currentLength += Number(animatorProps.t.v) * (mult[0] ?? 1)
-                }
-                else {
+                } else {
                   currentLength += Number(animatorProps.t.v) * Number(mult)
                 }
                 continue
@@ -652,8 +641,7 @@ export class TextAnimatorProperty extends DynamicPropertyContainer {
                 documentData.sc[1],
                 documentData.sc[2],
               ]
-            }
-            else {
+            } else {
               sc = [
                 0,
                 0,
@@ -726,32 +714,28 @@ export class TextAnimatorProperty extends DynamicPropertyContainer {
             if (animatorProps.sk?.propType) {
               if (isArray(mult)) {
                 matrixHelper.skewFromAxis(-Number(animatorProps.sk.v) * (mult[0] ?? 1), Number(animatorProps.sa?.v) * (mult[1] ?? 1))
-              }
-              else {
+              } else {
                 matrixHelper.skewFromAxis(-Number(animatorProps.sk.v) * mult, Number(animatorProps.sa?.v) * mult)
               }
             }
             if (animatorProps.r?.propType) {
               if (isArray(mult)) {
                 matrixHelper.rotateZ(-Number(animatorProps.r.v) * (mult[2] ?? 1))
-              }
-              else {
+              } else {
                 matrixHelper.rotateZ(-Number(animatorProps.r.v) * mult)
               }
             }
             if (animatorProps.ry?.propType) {
               if (isArray(mult)) {
                 matrixHelper.rotateY(Number(animatorProps.ry.v) * (mult[1] ?? 1))
-              }
-              else {
+              } else {
                 matrixHelper.rotateY(Number(animatorProps.ry.v) * mult)
               }
             }
             if (animatorProps.rx?.propType) {
               if (isArray(mult)) {
                 matrixHelper.rotateX(Number(animatorProps.rx.v) * (mult[0] ?? 1))
-              }
-              else {
+              } else {
                 matrixHelper.rotateX(Number(animatorProps.rx.v) * mult)
               }
             }
@@ -759,8 +743,7 @@ export class TextAnimatorProperty extends DynamicPropertyContainer {
               if (isArray(mult)) {
                 elemOpacity
                   += (Number(animatorProps.o.v) * (mult[0] ?? 1) - elemOpacity) * (mult[0] ?? 1)
-              }
-              else {
+              } else {
                 elemOpacity
                   += (Number(animatorProps.o.v) * mult - elemOpacity) * mult
               }
@@ -768,8 +751,7 @@ export class TextAnimatorProperty extends DynamicPropertyContainer {
             if (documentData.strokeWidthAnim && animatorProps.sw?.propType) {
               if (isArray(mult)) {
                 sw += Number(animatorProps.sw.v) * (mult[0] ?? 1)
-              }
-              else {
+              } else {
                 sw += Number(animatorProps.sw.v) * mult
               }
             }
@@ -779,8 +761,7 @@ export class TextAnimatorProperty extends DynamicPropertyContainer {
               for (k = 0; k < 3; k++) {
                 if (isArray(mult)) {
                   ;sc[k] += ((animatorProps.sc.v[k] ?? 0) - (sc[k] ?? 0)) * (mult[0] ?? 1)
-                }
-                else {
+                } else {
                   ;sc[k] += ((animatorProps.sc.v[k] ?? 0) - (sc[k] ?? 0)) * mult
                 }
               }
@@ -793,8 +774,7 @@ export class TextAnimatorProperty extends DynamicPropertyContainer {
                   }
                   if (isArray(mult)) {
                     ;fc[k] += ((animatorProps.fc.v[k] ?? 0) - (fc[k] ?? 0)) * (mult[0] ?? 1)
-                  }
-                  else {
+                  } else {
                     ;fc[k] += ((animatorProps.fc.v[k] ?? 0) - (fc[k] ?? 0)) * mult
                   }
                 }
@@ -802,24 +782,21 @@ export class TextAnimatorProperty extends DynamicPropertyContainer {
               if (animatorProps.fh?.propType) {
                 if (isArray(mult)) {
                   fc = addHueToRGB(fc, Number(animatorProps.fh.v) * (mult[0] ?? 1))
-                }
-                else {
+                } else {
                   fc = addHueToRGB(fc, Number(animatorProps.fh.v) * mult)
                 }
               }
               if (animatorProps.fs?.propType) {
                 if (isArray(mult)) {
                   fc = addSaturationToRGB(fc, Number(animatorProps.fs.v) * (mult[0] ?? 1))
-                }
-                else {
+                } else {
                   fc = addSaturationToRGB(fc, Number(animatorProps.fs.v) * mult)
                 }
               }
               if (animatorProps.fb?.propType) {
                 if (isArray(mult)) {
                   fc = addBrightnessToRGB(fc, Number(animatorProps.fb.v) * (mult[0] ?? 1))
-                }
-                else {
+                } else {
                   fc = addBrightnessToRGB(fc, Number(animatorProps.fb.v) * mult)
                 }
               }
@@ -842,23 +819,20 @@ export class TextAnimatorProperty extends DynamicPropertyContainer {
                     animatorProps.p.v[1] * mult[0],
                     -animatorProps.p.v[2] * mult[1]
                   )
-                }
-                else {
+                } else {
                   matrixHelper.translate(
                     0,
                     animatorProps.p.v[1] * mult,
                     -animatorProps.p.v[2] * mult
                   )
                 }
-              }
-              else if (isArray(mult)) {
+              } else if (isArray(mult)) {
                 matrixHelper.translate(
                   animatorProps.p.v[0] * mult[0],
                   animatorProps.p.v[1] * mult[1],
                   -animatorProps.p.v[2] * mult[2]
                 )
-              }
-              else {
+              } else {
                 matrixHelper.translate(
                   animatorProps.p.v[0] * mult,
                   animatorProps.p.v[1] * mult,
@@ -907,8 +881,7 @@ export class TextAnimatorProperty extends DynamicPropertyContainer {
               currentLength
                 += documentData.tr * 0.001 * Number(documentData.finalSize)
             }
-          }
-          else {
+          } else {
             matrixHelper.translate(
               xPos,
               yPos,
@@ -969,8 +942,7 @@ export class TextAnimatorProperty extends DynamicPropertyContainer {
 
           if (renderType === RendererType.SVG) {
             letterM = matrixHelper.to2dCSS()
-          }
-          else {
+          } else {
             letterP = [
               matrixHelper.props[0],
               matrixHelper.props[1],
@@ -1020,8 +992,7 @@ export class TextAnimatorProperty extends DynamicPropertyContainer {
             letterP
           ) || this.lettersChangedFlag
       }
-    }
-    catch (error) {
+    } catch (error) {
       devError(this.constructor.name, error)
     }
   }
@@ -1088,8 +1059,7 @@ export class TextAnimatorProperty extends DynamicPropertyContainer {
         ) as ValueProperty,
       }
       this._hasMaskedPath = true
-    }
-    else {
+    } else {
       this._hasMaskedPath = false
     }
     this._moreOptions.alignment = getProp(

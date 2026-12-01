@@ -278,8 +278,7 @@ export class RepeaterModifier extends ShapeModifier {
 
         if (this._currentCopies) {
           this._currentCopies++
-        }
-        else {
+        } else {
           this._currentCopies = 1
         }
       }
@@ -303,8 +302,7 @@ export class RepeaterModifier extends ShapeModifier {
 
         if (transformData.transform.op.v === 0) {
           transformData.transform.op._mdf = false
-        }
-        else {
+        } else {
           transformData.transform.op._mdf = true
           transformData.transform.op.v = 0
         }
@@ -363,8 +361,7 @@ export class RepeaterModifier extends ShapeModifier {
         )
         iteration += offsetModulo
       }
-    }
-    else if (offset < 0) {
+    } else if (offset < 0) {
       while (iteration > roundOffset) {
         this.applyTransforms(
           this.pMatrix,
@@ -414,8 +411,7 @@ export class RepeaterModifier extends ShapeModifier {
         for (j = 0; j < jLen; j++) {
           itemsTransform[j] = this.matrix.props[j] ?? 0
         }
-      }
-      else {
+      } else {
         if ((i !== 0 && dir === 1)
           || (i !== this._currentCopies - 1 && dir === -1)) {
           this.applyTransforms(

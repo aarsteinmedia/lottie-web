@@ -411,8 +411,7 @@ export class SVGShapeElement extends ShapeElement {
 
       if (processedPos) {
         itemsData[i] = prevViewData[processedPos - 1]
-      }
-      else {
+      } else {
         arr[i]._shouldRender = shouldRender
       }
 
@@ -428,8 +427,7 @@ export class SVGShapeElement extends ShapeElement {
             if (style) {
               style.closed = false
             }
-          }
-          else {
+          } else {
             itemsData[i] = this.createStyleElement(arr[i], level) as SVGElementInterface
           }
           if (arr[i]?._shouldRender && itemsData[i]?.style?.pElem.parentNode !== container) {
@@ -458,8 +456,7 @@ export class SVGShapeElement extends ShapeElement {
 
               ; (pr as unknown as ShapeDataInterface[])[j] = it[j]
             }
-          }
-          else {
+          } else {
             itemsData[i] = this.createGroupElement(arr[i]) as SVGElementInterface
           }
           this.searchShapes(
@@ -516,8 +513,7 @@ export class SVGShapeElement extends ShapeElement {
           if (processedPos) {
             Modifier = itemsData[i] as unknown as TrimModifier
             Modifier.closed = false
-          }
-          else {
+          } else {
             Modifier = getModifier<TrimModifier>(arr[i]?.ty ?? ShapeType.Unknown)
             Modifier.init(this as unknown as ElementInterfaceIntersect, arr[i])
             ; (itemsData as unknown as TrimModifier[])[i] = Modifier

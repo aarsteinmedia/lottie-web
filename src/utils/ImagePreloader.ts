@@ -125,8 +125,7 @@ export class ImagePreloader {
     // dumping images there breaks SVG filter stacks.
     if (this._elementHelper?.append) {
       this._elementHelper.append(img)
-    }
-    else {
+    } else {
       this._elementHelper?.appendChild(img)
     }
 
@@ -229,8 +228,7 @@ export class ImagePreloader {
       // Intentionally ignore the animation's live <defs> — filters live there.
       this._elementHelper = this.ensurePreloadHost()
       this._createImageData = this.createImageData.bind(this)
-    }
-    else {
+    } else {
       this._createImageData = this.createImgData.bind(this)
     }
   }
@@ -288,8 +286,7 @@ export class ImagePreloader {
           1,
           1
         )
-      }
-      catch {
+      } catch {
         // The image did load; failing to pre-decode only risks a flicker.
       }
 
@@ -419,8 +416,7 @@ export class ImagePreloader {
     if (img.complete) {
       if (img.naturalWidth > 0) {
         onLoad()
-      }
-      else {
+      } else {
         if (this.proxyImage) {
           obj.img = this.proxyImage
         }

@@ -135,8 +135,7 @@ export class MouseModifier extends ShapeModifier {
         if (shapeData.shape) {
           shapeData.shape.paths = shapeData.last
         }
-      }
-      else {
+      } else {
         if (shapeData.shape) {
           shapeData.shape._mdf = true
         }

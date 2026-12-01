@@ -178,8 +178,7 @@ export class LayerExpressionInterface {
       const transformMat = this._elem.finalTransform?.mProp
 
       transformMat?.applyToMatrix(toWorldMat)
-    }
-    else {
+    } else {
       const propMatrix = this._elem.finalTransform?.mProp.getValueAtTime(time) as Matrix
 
       propMatrix.clone(toWorldMat)

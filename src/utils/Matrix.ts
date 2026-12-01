@@ -111,8 +111,7 @@ export class Matrix {
         pt3[0],
         pt3[1]
       ])
-    }
-    else {
+    } else {
       const p0 = this.props[0],
         p1 = this.props[1],
         p4 = this.props[4],

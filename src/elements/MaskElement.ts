@@ -74,8 +74,7 @@ export class MaskElement {
         rect.setAttribute('width', `${Number(this.element.comp?.data?.w)}`)
         rect.setAttribute('height', `${Number(this.element.comp?.data?.h)}`)
         currentMasks.push(rect)
-      }
-      else {
+      } else {
         rect = null
       }
 
@@ -111,8 +110,7 @@ export class MaskElement {
       if (properties[i]?.x?.k === 0) {
         feMorph = null
         x = null
-      }
-      else {
+      } else {
         maskType = 'mask'
         maskRef = 'mask'
         x = PropertyFactory.getProp(
@@ -161,8 +159,7 @@ export class MaskElement {
 
         currentMasks.length = 0
         currentMasks.push(g)
-      }
-      else {
+      } else {
         currentMasks.push(path)
       }
       if (properties[i]?.inv && !this.solidPath) {

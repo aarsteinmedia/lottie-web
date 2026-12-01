@@ -40,8 +40,7 @@ export class SVGStrokeEffect {
     if (this.filterManager.effectElements[1]?.p.v === 1) {
       len = this.elem.maskManager?.masksProperties.length || 0
       i = 0
-    }
-    else {
+    } else {
       i = (this.filterManager.effectElements[0]?.p.v as number) - 1
       len = i + 1
     }
@@ -75,8 +74,7 @@ export class SVGStrokeEffect {
       this.elem.layerElement?.appendChild(g)
       this.masker = mask
       groupPath.setAttribute('stroke', '#fff')
-    }
-    else if (this.filterManager.effectElements[10]?.p.v === 1
+    } else if (this.filterManager.effectElements[10]?.p.v === 1
       || this.filterManager.effectElements[10]?.p.v === 2) {
       if (this.filterManager.effectElements[10].p.v === 2) {
         elemChildren = [...this.elem.layerElement?.children
@@ -144,8 +142,7 @@ export class SVGStrokeEffect {
             } `
           }
           dasharrayValue += `0 ${l * 10} 0 0`
-        }
-        else {
+        } else {
           dasharrayValue = `1 ${(this.filterManager.effectElements[4]?.p.v as number)
           * 2
           * (this.filterManager.effectElements[9]?.p.v as number)

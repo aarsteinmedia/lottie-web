@@ -419,8 +419,7 @@ export class OffsetPathModifier extends ShapeModifier {
             BezierProperty.OutTangents,
             outputBezier.length() - 1
           )
-        }
-        else {
+        } else {
           outputBezier.setTripleAt(
             segment.points[0][0],
             segment.points[0][1],

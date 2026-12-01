@@ -134,8 +134,7 @@ const hueToRGB = (
       r = l // achromatic
       b = l // achromatic
       g = l // achromatic
-    }
-    else {
+    } else {
       const q = l < 0.5 ? l * (1 + s) : l + s - l * s
       const p = 2 * l - q
 
@@ -183,8 +182,7 @@ const hueToRGB = (
 
     if (max === min) {
       s = 0 // achromatic
-    }
-    else {
+    } else {
       const d = max - min
 
       s = l > 0.5 ? d / (2 - max - min) : d / (max + min)
@@ -286,14 +284,12 @@ function applyEase(
   if (val1 === undefined) {
     val1 = tMin
     val2 = tMax
-  }
-  else {
+  } else {
     t = (t - tMin) / (tMax - tMin)
   }
   if (t > 1) {
     t = 1
-  }
-  else if (t < 0) {
+  } else if (t < 0) {
     t = 0
   }
   const mult = fn(t)
@@ -666,13 +662,11 @@ function initiateExpression(
         timeIndex = iKey + 1
         keyTime = k[iKey]?.t ?? 0
         break
-      }
-      else if (timeKey > (k[iKey]?.t ?? 0) && timeKey < (k[iKey + 1]?.t ?? 0)) {
+      } else if (timeKey > (k[iKey]?.t ?? 0) && timeKey < (k[iKey + 1]?.t ?? 0)) {
         if (timeKey - (k[iKey]?.t ?? 0) > (k[iKey + 1]?.t ?? 0) - timeKey) {
           timeIndex = iKey + 2
           keyTime = k[iKey + 1]?.t ?? 0
-        }
-        else {
+        } else {
           timeIndex = iKey + 1
           keyTime = k[iKey]?.t ?? 0
         }
@@ -1010,8 +1004,7 @@ function random(minFromProps?: number | number[], maxFormProps?: number | number
     if (min === undefined) {
       min = 0
       max = 1
-    }
-    else {
+    } else {
       max = min
       min = undefined
     }

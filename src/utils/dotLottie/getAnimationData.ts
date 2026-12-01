@@ -94,8 +94,7 @@ export async function getAnimationData(input: unknown): Promise<{
           isDotLottie: false,
           manifest: null,
         }
-      }
-      catch (error) {
+      } catch (error) {
         /* empty */
       }
     }
@@ -107,8 +106,7 @@ export async function getAnimationData(input: unknown): Promise<{
       isDotLottie: true,
       manifest,
     }
-  }
-  catch (error) {
+  } catch (error) {
     devError(error)
 
     return {

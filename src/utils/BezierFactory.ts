@@ -199,8 +199,7 @@ class BezierEasing {
       ) - aX
       if (currentX > 0.0) {
         aB = currentT
-      }
-      else {
+      } else {
         aA = currentT
       }
     } while (

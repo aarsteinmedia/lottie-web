@@ -108,41 +108,34 @@ export class TextProperty extends BaseProperty {
       if (isCombinedCharacter(charCode)) {
         shouldCombine = true
         // It's a potential surrogate pair (this is the High surrogate)
-      }
-      else if (charCode >= 0xd800 && charCode <= 0xdbff) {
+      } else if (charCode >= 0xd800 && charCode <= 0xdbff) {
         if (isRegionalFlag(text, i)) {
           currentChars = text.slice(i, 14)
-        }
-        else {
+        } else {
           secondCharCode = text.charCodeAt(i + 1)
           // It's a surrogate pair (this is the Low surrogate)
           if (secondCharCode >= 0xdc00 && secondCharCode <= 0xdfff) {
             if (isModifier(charCode, secondCharCode)) {
               currentChars = text.slice(i, 2)
               shouldCombine = true
-            }
-            else if (isFlagEmoji(text.slice(i, 4))) {
+            } else if (isFlagEmoji(text.slice(i, 4))) {
               currentChars = text.slice(i, 4)
-            }
-            else {
+            } else {
               currentChars = text.slice(i, 2)
             }
           }
         }
-      }
-      else if (charCode > 0xdbff) {
+      } else if (charCode > 0xdbff) {
         if (isVariationSelector(charCode)) {
           shouldCombine = true
         }
-      }
-      else if (isZeroWidthJoiner(charCode)) {
+      } else if (isZeroWidthJoiner(charCode)) {
         shouldCombine = true
         shouldCombineNext = true
       }
       if (shouldCombine) {
         charactersArray[charactersArray.length - 1] += currentChars
-      }
-      else {
+      } else {
         charactersArray.push(currentChars)
       }
       i += currentChars.length
@@ -219,8 +212,7 @@ export class TextProperty extends BaseProperty {
           newLineFlag = false
           if (finalText[i] === ' ') {
             lastSpaceIndex = i
-          }
-          else if (charCode === 13 || charCode === 3) {
+          } else if (charCode === 13 || charCode === 3) {
             lineWidth = 0
             newLineFlag = true
             currentHeight
@@ -235,8 +227,7 @@ export class TextProperty extends BaseProperty {
             cLength = newLineFlag
               ? 0
               : charData.w * documentData.finalSize / 100
-          }
-          else {
+          } else {
             cLength
               = fontManager.measureText(
                 finalText[i] ?? '',
@@ -249,8 +240,7 @@ export class TextProperty extends BaseProperty {
 
             if (lastSpaceIndex === -1) {
               len++
-            }
-            else {
+            } else {
               j = lastSpaceIndex
             }
             currentHeight
@@ -262,8 +252,7 @@ export class TextProperty extends BaseProperty {
             )
             lastSpaceIndex = -1
             lineWidth = 0
-          }
-          else {
+          } else {
             lineWidth += cLength
             lineWidth += trackingOffset
           }
@@ -277,8 +266,7 @@ export class TextProperty extends BaseProperty {
           documentData.finalSize -= 1
           documentData.finalLineHeight
             = documentData.finalSize * documentData.lh / documentData.s
-        }
-        else {
+        } else {
           documentData.finalText = finalText
           len = documentData.finalText.length
           shouldComplete = false
@@ -301,8 +289,7 @@ export class TextProperty extends BaseProperty {
         val = ''
         newLineFlag = true
         currentLine++
-      }
-      else {
+      } else {
         val = currentChar
       }
       if (fontManager.chars) {
@@ -312,8 +299,7 @@ export class TextProperty extends BaseProperty {
           fontManager.getFontByName(documentData.f).fFamily
         )
         cLength = newLineFlag ? 0 : charData.w * documentData.finalSize / 100
-      }
-      else {
+      } else {
         cLength = fontManager.measureText(
           val,
           documentData.f,
@@ -323,8 +309,7 @@ export class TextProperty extends BaseProperty {
 
       if (currentChar === ' ') {
         uncollapsedSpaces += cLength + trackingOffset
-      }
-      else {
+      } else {
         lineWidth += cLength + trackingOffset + uncollapsedSpaces
         uncollapsedSpaces = 0
       }
@@ -355,8 +340,7 @@ export class TextProperty extends BaseProperty {
           index++
           currentSize = 0
         }
-      }
-      else if (anchorGrouping === 3) {
+      } else if (anchorGrouping === 3) {
         currentSize += cLength
         if (val === '' || i === len - 1) {
           if (val === '') {
@@ -373,8 +357,7 @@ export class TextProperty extends BaseProperty {
           currentSize = 0
           index++
         }
-      }
-      else {
+      } else {
         const letter = letters[index]
 
         letter.ind = index
@@ -388,8 +371,7 @@ export class TextProperty extends BaseProperty {
     if (documentData.sz) {
       documentData.boxWidth = documentData.sz[0]
       documentData.justifyOffset = 0
-    }
-    else {
+    } else {
       documentData.boxWidth = maxLineWidth
       switch (documentData.j) {
         case 1: {
@@ -542,8 +524,7 @@ export class TextProperty extends BaseProperty {
       // Checking if index changed to prevent creating a new object every time the expression updates.
       if (currentIndex === this.keysIndex) {
         finalValue = this.effectsSequence[i]?.(this.currentData, finalValue?.t as string)
-      }
-      else {
+      } else {
         finalValue = this.effectsSequence[i]?.(finalValue as DocumentData, finalValue?.t as string)
       }
     }

@@ -93,8 +93,7 @@ export class SVGTextLottieElement extends TextElement {
 
     if (documentData.fc) {
       this.layerElement.setAttribute('fill', this.buildColor(documentData.fc as Vector3))
-    }
-    else {
+    } else {
       this.layerElement.setAttribute('fill', 'rgba(0,0,0,0)')
     }
     if (documentData.sc) {
@@ -106,8 +105,7 @@ export class SVGTextLottieElement extends TextElement {
 
     if (fontData?.fClass) {
       this.layerElement.classList.add(fontData.fClass)
-    }
-    else {
+    } else {
       if (fontData?.fFamily) {
         this.layerElement.setAttribute('font-family', fontData.fFamily)
       }
@@ -180,8 +178,7 @@ export class SVGTextLottieElement extends TextElement {
       if (tElement) {
         this.layerElement.appendChild(tElement)
       }
-    }
-    else {
+    } else {
       const cachedSpansLength = this.textSpans.length
       let charData
 
@@ -263,8 +260,7 @@ export class SVGTextLottieElement extends TextElement {
               undefined,
               this as unknown as CompElementInterface
             )
-          }
-          else {
+          } else {
             let data = emptyShapeData
 
             if (charData?.data?.shapes) {
@@ -362,8 +358,7 @@ export class SVGTextLottieElement extends TextElement {
         || textArray[i] === String.fromCharCode(3)) {
         textContents.push(currentTextContent)
         currentTextContent = ''
-      }
-      else {
+      } else {
         currentTextContent += textArray[i] ?? ''
       }
       i++

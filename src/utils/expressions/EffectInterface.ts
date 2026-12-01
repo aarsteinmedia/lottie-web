@@ -115,8 +115,7 @@ export class EffectsExpressionInterface {
           elements.effectElements[i].propertyGroup,
           elem
         ))
-      }
-      else {
+      } else {
         this.effectElements.push(this.createValueInterface(
           elements.effectElements[i],
           data.ef[i].ty,

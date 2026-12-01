@@ -61,8 +61,7 @@ export async function addAnimation({
       }),
       success: true,
     }
-  }
-  catch (error) {
+  } catch (error) {
     return {
       error: (error as Error).message,
       result: null,

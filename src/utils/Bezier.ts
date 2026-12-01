@@ -101,8 +101,7 @@ export function getNewSegment(
 
   if (startPerc < 0) {
     startPerc = 0
-  }
-  else if (startPerc > 1) {
+  } else if (startPerc > 1) {
     startPerc = 1
   }
   const t0 = getDistancePerc(startPerc, bezierData)
@@ -269,15 +268,12 @@ export function pointOnLine3D(
   if (dist1 > dist2) {
     if (dist1 > dist3) {
       diffDist = dist1 - dist2 - dist3
-    }
-    else {
+    } else {
       diffDist = dist3 - dist2 - dist1
     }
-  }
-  else if (dist3 > dist2) {
+  } else if (dist3 > dist2) {
     diffDist = dist3 - dist2 - dist1
-  }
-  else {
+  } else {
     diffDist = dist2 - dist1 - dist3
   }
 
@@ -351,8 +347,7 @@ function getDistancePerc(perc: number, {
         = (lengthPos - (lengths[initPos] ?? 0))
           / ((lengths[initPos + 1] ?? 0) - (lengths[initPos] ?? 0))
       shouldIterate = false
-    }
-    else {
+    } else {
       initPos += dir
     }
     if (initPos < 0 || initPos >= length - 1) {

@@ -112,8 +112,7 @@ export abstract class CanvasRendererBase extends BaseRenderer {
       if (this.renderConfig.id) {
         this.animationItem.container.id = this.renderConfig.id
       }
-    }
-    else {
+    } else {
       this.canvasContext = this.renderConfig.context
     }
     this.contextData?.setContext(this.canvasContext)
@@ -363,8 +362,7 @@ export abstract class CanvasRendererBase extends BaseRenderer {
             this.transformCanvas?.w || 0,
             this.transformCanvas?.h || 0
           )
-        }
-        else {
+        } else {
           this.save()
         }
         for (let i = this.layers.length - 1; i >= 0; i--) {
@@ -376,8 +374,7 @@ export abstract class CanvasRendererBase extends BaseRenderer {
           this.restore()
         }
       }
-    }
-    catch (error) {
+    } catch (error) {
       devError(this.constructor.name, error)
     }
   }
@@ -456,12 +453,10 @@ export abstract class CanvasRendererBase extends BaseRenderer {
     if (typeof width === 'number' && typeof height === 'number') {
       elementWidth = width
       elementHeight = height
-    }
-    else if (this.animationItem.wrapper && this.animationItem.container) {
+    } else if (this.animationItem.wrapper && this.animationItem.container) {
       elementWidth = this.animationItem.wrapper.offsetWidth
       elementHeight = this.animationItem.wrapper.offsetHeight
-    }
-    else {
+    } else {
       // External context: derive CSS size from current buffer if possible.
       elementWidth = this.canvasContext.canvas.width / dpr
       elementHeight = this.canvasContext.canvas.height / dpr
@@ -511,8 +506,7 @@ export abstract class CanvasRendererBase extends BaseRenderer {
           = elementWidth / (this.transformCanvas.w / dpr)
         this.transformCanvas.sy
           = elementWidth / (this.transformCanvas.w / dpr)
-      }
-      else {
+      } else {
         this.transformCanvas.sx
           = elementHeight / (this.transformCanvas.h / dpr)
         this.transformCanvas.sy
@@ -527,16 +521,14 @@ export abstract class CanvasRendererBase extends BaseRenderer {
             - this.transformCanvas.w * (elementHeight / this.transformCanvas.h))
           / 2
           * dpr
-      }
-      else if (xPos === 'xMax'
+      } else if (xPos === 'xMax'
         && ((animationRel < elementRel && fillType === 'meet')
           || (animationRel > elementRel && fillType === 'slice'))) {
         this.transformCanvas.tx
           = (elementWidth
             - this.transformCanvas.w * (elementHeight / this.transformCanvas.h))
           * dpr
-      }
-      else {
+      } else {
         this.transformCanvas.tx = 0
       }
       if (yPos === 'YMid'
@@ -547,28 +539,24 @@ export abstract class CanvasRendererBase extends BaseRenderer {
             - this.transformCanvas.h * (elementWidth / this.transformCanvas.w))
           / 2
           * dpr
-      }
-      else if (yPos === 'YMax'
+      } else if (yPos === 'YMax'
         && ((animationRel > elementRel && fillType === 'meet')
           || (animationRel < elementRel && fillType === 'slice'))) {
         this.transformCanvas.ty
           = (elementHeight
             - this.transformCanvas.h * (elementWidth / this.transformCanvas.w))
           * dpr
-      }
-      else {
+      } else {
         this.transformCanvas.ty = 0
       }
-    }
-    else if (preserveAspectRatio === PreserveAspectRatio.Initial) {
+    } else if (preserveAspectRatio === PreserveAspectRatio.Initial) {
       this.transformCanvas.sx
         = elementWidth / (this.transformCanvas.w / dpr)
       this.transformCanvas.sy
         = elementHeight / (this.transformCanvas.h / dpr)
       this.transformCanvas.tx = 0
       this.transformCanvas.ty = 0
-    }
-    else {
+    } else {
       this.transformCanvas.sx = dpr
       this.transformCanvas.sy = dpr
       this.transformCanvas.tx = 0

@@ -112,8 +112,7 @@ const quaternionToEuler = (out: Vector3, quat: Vector4) => {
       sinom = Math.sin(omega)
       scale0 = Math.sin((1.0 - t) * omega) / sinom
       scale1 = Math.sin(t * omega) / sinom
-    }
-    else {
+    } else {
       scale0 = 1.0 - t
       scale1 = t
     }
@@ -262,8 +261,7 @@ export abstract class BaseProperty extends DynamicPropertyContainer {
       }
       if (i < len - 1) {
         i++
-      }
-      else {
+      } else {
         iterationIndex = 0
         shouldInterpolate = false
       }
@@ -296,12 +294,10 @@ export abstract class BaseProperty extends DynamicPropertyContainer {
           newValue[k] = bezierData.points[ind]?.point[k] ?? 0
         }
         // caching._lastKeyframeIndex = -1;
-      }
-      else {
+      } else {
         if (__fnct) {
           fnc = __fnct as (val: number) => number
-        }
-        else {
+        } else {
           fnc = getBezierEasing(
             keyData.o.x as number,
             keyData.o.y as number,
@@ -358,8 +354,7 @@ export abstract class BaseProperty extends DynamicPropertyContainer {
           }
           if (j < jLen - 1) {
             j++
-          }
-          else {
+          } else {
             shouldInterpolate = false
           }
         }
@@ -368,8 +363,7 @@ export abstract class BaseProperty extends DynamicPropertyContainer {
           = addedLength - (bezierData.points[j]?.partialLength ?? 0)
         caching._lastKeyframeIndex = i
       }
-    }
-    else {
+    } else {
       let outX,
         outY,
         inX,
@@ -384,13 +378,11 @@ export abstract class BaseProperty extends DynamicPropertyContainer {
           newValue[0] = endValue[0]
           newValue[1] = endValue[1]
           newValue[2] = endValue[2]
-        }
-        else if (frameNum <= keyTime && keyData.s) {
+        } else if (frameNum <= keyTime && keyData.s) {
           newValue[0] = keyData.s[0] as number
           newValue[1] = keyData.s[1] as number
           newValue[2] = keyData.s[2] as number
-        }
-        else {
+        } else {
           const quatStart = createQuaternion(keyData.s as Vector3),
             quatEnd = createQuaternion(endValue),
             time = (frameNum - keyTime) / (nextKeyTime - keyTime)
@@ -401,23 +393,19 @@ export abstract class BaseProperty extends DynamicPropertyContainer {
             time
           ))
         }
-      }
-      else {
+      } else {
         for (i = 0; i < len; i++) {
           if (keyData.h !== 1) {
             if (frameNum >= nextKeyTime) {
               perc = 1
-            }
-            else if (frameNum < keyTime) {
+            } else if (frameNum < keyTime) {
               perc = 0
-            }
-            else {
+            } else {
               if (keyData.o.x.constructor === Array) {
                 keyframeMetadata.__fnct = keyframeMetadata.__fnct ?? [] as any
                 if ((keyframeMetadata.__fnct as any)[i]) {
                   fnc = (keyframeMetadata.__fnct as any)[i]
-                }
-                else if (isArray(keyData.o.y)
+                } else if (isArray(keyData.o.y)
                   && isArray(keyData.i.y)
                   && isArray(keyData.i.x)) {
                   outX
@@ -436,11 +424,9 @@ export abstract class BaseProperty extends DynamicPropertyContainer {
                   ).get
                   ; (keyframeMetadata.__fnct as any)[i] = fnc
                 }
-              }
-              else if (keyframeMetadata.__fnct) {
+              } else if (keyframeMetadata.__fnct) {
                 fnc = keyframeMetadata.__fnct as any
-              }
-              else {
+              } else {
                 outX = keyData.o.x as number
                 outY = keyData.o.y as number
                 inX = keyData.i.x as number
@@ -466,8 +452,7 @@ export abstract class BaseProperty extends DynamicPropertyContainer {
           if (keyValue !== undefined) {
             if (propType === PropType.MultiDimensional) {
               newValue[i] = keyValue as number
-            }
-            else {
+            } else {
               newValue = keyValue as unknown as Vector3
             }
           }

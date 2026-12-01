@@ -47,8 +47,7 @@ export class TextExpressionSelectorPropFactory extends BaseProperty {
     this.getVelocityAtTime = expressionHelpers.getVelocityAtTime
     if (this.kf) {
       this.getValueAtTime = expressionHelpers.getValueAtTime.bind(this)
-    }
-    else {
+    } else {
       this.getValueAtTime = expressionHelpers.getStaticValueAtTime.bind(this)
     }
     this.setGroupProperty = expressionHelpers.setGroupProperty

@@ -67,12 +67,10 @@ export class RoundCornersModifier extends ShapeModifier {
                 clonedPath.o[index] = currentO;
                 clonedPath.i[index] = currentI; */
           index++
-        }
-        else {
+        } else {
           if (i === 0) {
             closerV = path.v[len - 1]
-          }
-          else {
+          } else {
             closerV = path.v[i - 1]
           }
           distance = Math.sqrt(Math.pow(currentV[0] - closerV[0], 2)
@@ -97,8 +95,7 @@ export class RoundCornersModifier extends ShapeModifier {
 
           if (i === len - 1) {
             closerV = path.v[0]
-          }
-          else {
+          } else {
             closerV = path.v[i + 1]
           }
           distance = Math.sqrt(Math.pow(currentV[0] - closerV[0], 2)
@@ -121,8 +118,7 @@ export class RoundCornersModifier extends ShapeModifier {
           )
           index++
         }
-      }
-      else {
+      } else {
         clonedPath.setTripleAt(
           path.v[i]?.[0] ?? 0,
           path.v[i]?.[1] ?? 0,

@@ -72,8 +72,7 @@ const getArrayBuffer = async (zippable: Zippable) => {
           reject(new Error('Could not create bas64'))
         }
         reader.readAsDataURL(blob)
-      }
-      catch (error) {
+      } catch (error) {
         if (error instanceof Error) {
           reject(error)
         }
@@ -230,8 +229,7 @@ export async function createDotLottie({
     }
 
     return buffer
-  }
-  catch (error) {
+  } catch (error) {
     devError(error)
 
     return null

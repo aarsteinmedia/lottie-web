@@ -205,8 +205,7 @@ export class ZigZagModifier extends ShapeModifier {
 
       if (i === count - 1 && !path.c) {
         segment = null as unknown as PolynomialBezier
-      }
-      else {
+      } else {
         segment = shapeSegment(path, (i + 1) % count)
       }
 

@@ -277,8 +277,7 @@ export class FontManager {
       if (!fontList.fPath) {
         fontList.loaded = true
         _pendingFonts -= 1
-      }
-      else if (fontList.fOrigin === 'p' || fontList.origin === 3) {
+      } else if (fontList.fOrigin === 'p' || fontList.origin === 3) {
         loadedSelector = document.querySelectorAll(`style[f-forigin="p"][f-family="${fontList.fFamily}"], style[f-origin="3"][f-family="${fontList.fFamily}"]`)
 
         if (loadedSelector.length > 0) {
@@ -294,8 +293,7 @@ export class FontManager {
           s.innerText = `@font-face {font-family: ${fontList.fFamily}; font-style: normal; src: url('${fontList.fPath}');}`
           defs?.appendChild(s)
         }
-      }
-      else if (fontList.fOrigin === 'g' || fontList.origin === 1) {
+      } else if (fontList.fOrigin === 'g' || fontList.origin === 1) {
         loadedSelector = document.querySelectorAll<HTMLLinkElement>('link[f-forigin="g"], link[f-origin="1"]')
 
         const { length: len } = loadedSelector
@@ -316,8 +314,7 @@ export class FontManager {
           link.href = fontList.fPath
           document.body.appendChild(link)
         }
-      }
-      else if (fontList.fOrigin === 't' || fontList.origin === 2) {
+      } else if (fontList.fOrigin === 't' || fontList.origin === 2) {
         loadedSelector = document.querySelectorAll<HTMLScriptElement>('script[f-forigin="t"], script[f-origin="2"]')
 
         const { length: len } = loadedSelector
@@ -344,8 +341,7 @@ export class FontManager {
     }
     if (_pendingFonts === 0) {
       this.isLoaded = true
-    }
-    else {
+    } else {
       setTimeout(this.checkLoadedFonts.bind(this), 100)
     }
   }
@@ -410,8 +406,7 @@ export class FontManager {
           singleSize = Number(tHelper?.measureText('||'))
 
         fontData.cache[index] = (doubleSize - singleSize) / 100
-      }
-      else {
+      } else {
         fontData.cache[index] = Number(tHelper?.measureText(char)) / 100
       }
     }
@@ -445,8 +440,7 @@ export class FontManager {
           loadedCount -= 1
           font.loaded = true
         }
-      }
-      else {
+      } else {
         loadedCount -= 1
         font.loaded = true
       }
@@ -492,14 +486,12 @@ export class FontManager {
       if (fontData.fClass) {
         tHelper.style.fontFamily = 'inherit'
         tHelper.classList.add(fontData.fClass)
-      }
-      else {
+      } else {
         tHelper.style.fontFamily = fontData.fFamily
       }
       def?.appendChild(tHelper)
       helper = tHelper
-    }
-    else {
+    } else {
       const tCanvasHelper = new OffscreenCanvas(500, 500).getContext('2d')
 
       if (tCanvasHelper) {

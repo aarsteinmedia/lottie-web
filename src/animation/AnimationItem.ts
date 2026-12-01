@@ -121,8 +121,7 @@ export class AnimationItem extends BaseEvent {
       if (this.frameModifier > 0) {
         if (this.playSpeed < 0) {
           this.setSpeed(-this.playSpeed)
-        }
-        else {
+        } else {
           this.setDirection(-1)
         }
       }
@@ -130,13 +129,11 @@ export class AnimationItem extends BaseEvent {
       this.timeCompleted = this.totalFrames
       this.firstFrame = arr[1]
       this.setCurrentRawFrameValue(this.totalFrames - 0.001 - offset)
-    }
-    else if (arr[1] > arr[0]) {
+    } else if (arr[1] > arr[0]) {
       if (this.frameModifier < 0) {
         if (this.playSpeed < 0) {
           this.setSpeed(-this.playSpeed)
-        }
-        else {
+        } else {
           this.setDirection(1)
         }
       }
@@ -162,25 +159,21 @@ export class AnimationItem extends BaseEvent {
 
       nextValue = _loop.nextValue
       _isComplete = _loop._isComplete
-    }
-    else if (nextValue < 0) {
+    } else if (nextValue < 0) {
       if (!this.checkSegments(nextValue % this.totalFrames)) {
         if (this.loop && !(this.playCount-- <= 0 && this.loop !== true)) {
           this.setCurrentRawFrameValue(this.totalFrames + nextValue % this.totalFrames)
           if (this._completedLoop) {
             this.trigger(PlayerEvent.LoopComplete)
-          }
-          else {
+          } else {
             this._completedLoop = true
           }
-        }
-        else {
+        } else {
           _isComplete = true
           nextValue = 0
         }
       }
-    }
-    else {
+    } else {
       this.setCurrentRawFrameValue(nextValue)
     }
     if (_isComplete) {
@@ -231,8 +224,7 @@ export class AnimationItem extends BaseEvent {
       if (this.initialSegment) {
         this.totalFrames = Math.floor(this.initialSegment[1] - this.initialSegment[0])
         this.firstFrame = Math.round(this.initialSegment[0])
-      }
-      else {
+      } else {
         this.totalFrames = Math.floor((this.animationData.op || 1) - (this.animationData.ip || 0))
         this.firstFrame = Math.round(this.animationData.ip || 0)
       }
@@ -253,8 +245,7 @@ export class AnimationItem extends BaseEvent {
       if (this.isPaused) {
         this.audioController.pause()
       }
-    }
-    catch (error) {
+    } catch (error) {
       this.triggerConfigError(error)
     }
   }
@@ -301,16 +292,14 @@ export class AnimationItem extends BaseEvent {
 
     if (assetData.e) {
       path = assetData.p || ''
-    }
-    else if (this.assetsPath) {
+    } else if (this.assetsPath) {
       let imagePath = assetData.p
 
       if (['i/', 'images/'].some(_path => imagePath?.includes(_path))) {
         imagePath = imagePath?.split('/')[1]
       }
       path = this.assetsPath + (imagePath || '')
-    }
-    else {
+    } else {
       path = this.path
       path += assetData.u ?? ''
       path += assetData.p ?? ''
@@ -357,13 +346,11 @@ export class AnimationItem extends BaseEvent {
       if (marker) {
         if (marker.duration) {
           this.playSegments([marker.time, marker.time + marker.duration], true)
-        }
-        else {
+        } else {
           this.goToAndStop(marker.time, true)
         }
       }
-    }
-    else {
+    } else {
       this.goToAndStop(
         numValue,
         isFrame,
@@ -389,11 +376,9 @@ export class AnimationItem extends BaseEvent {
       if (marker) {
         this.goToAndStop(marker.time, true)
       }
-    }
-    else if (isFrame) {
+    } else if (isFrame) {
       this.setCurrentRawFrameValue(numValue)
-    }
-    else {
+    } else {
       this.setCurrentRawFrameValue(numValue * this.frameModifier)
     }
     this.pause()
@@ -546,8 +531,7 @@ export class AnimationItem extends BaseEvent {
       for (let i = 0; i < arr.length; i++) {
         this.segments.push(arr[i] as Vector2)
       }
-    }
-    else {
+    } else {
       this.segments.push(arr as Vector2)
     }
     if (this.segments.length > 0 && forceFlag) {
@@ -574,8 +558,7 @@ export class AnimationItem extends BaseEvent {
     try {
       this.expressionsPlugin?.resetFrame()
       this.renderer.renderFrame(frameToRender)
-    }
-    catch (error) {
+    } catch (error) {
       this.triggerRenderFrameError(error)
     }
   }
@@ -630,8 +613,7 @@ export class AnimationItem extends BaseEvent {
 
       if (Object.values(RendererType).includes(animType)) {
         params.animType = animType
-      }
-      else {
+      } else {
         params.animType = getRegisteredRenderer()
       }
 
@@ -686,8 +668,7 @@ export class AnimationItem extends BaseEvent {
         return
       }
       this.trigger(PlayerEvent.Destroy)
-    }
-    catch (error) {
+    } catch (error) {
       devError(this.constructor.name, error)
       throw new Error(`${this.constructor.name}: Could not set data`, { cause: error })
     }
@@ -714,8 +695,7 @@ export class AnimationItem extends BaseEvent {
 
       if (params.animType) {
         animType = params.animType
-      }
-      else if (params.renderer) {
+      } else if (params.renderer) {
         animType = params.renderer
       }
 
@@ -736,11 +716,9 @@ export class AnimationItem extends BaseEvent {
         1
       ].includes(params.loop)) {
         this.loop = true
-      }
-      else if (params.loop === false) {
+      } else if (params.loop === false) {
         this.loop = false
-      }
-      else {
+      } else {
         this.loop = parseInt(`${params.loop}`, 10)
       }
       this.autoplay = true
@@ -769,8 +747,7 @@ export class AnimationItem extends BaseEvent {
       }
       if (params.path.includes('\\')) {
         this.path = params.path.slice(0, Math.max(0, params.path.lastIndexOf('\\') + 1))
-      }
-      else {
+      } else {
         this.path = params.path.slice(0, Math.max(0, params.path.lastIndexOf('/') + 1))
       }
       this.filename = params.path.slice(Math.max(0, params.path.lastIndexOf('/') + 1))
@@ -780,8 +757,7 @@ export class AnimationItem extends BaseEvent {
         this.configAnimation,
         this.onSetupError
       )
-    }
-    catch (error) {
+    } catch (error) {
       devError(this.constructor.name, error)
       throw new Error(`${this.constructor.name}: Could not set params`, { cause: error })
     }
@@ -793,8 +769,7 @@ export class AnimationItem extends BaseEvent {
     if (this.isPaused) {
       if (this.currentRawFrame + this.firstFrame < init) {
         pendingFrame = init
-      }
-      else if (this.currentRawFrame + this.firstFrame > end) {
+      } else if (this.currentRawFrame + this.firstFrame > end) {
         pendingFrame = end - init
       }
     }
@@ -850,8 +825,7 @@ export class AnimationItem extends BaseEvent {
     }
     if (this.isPaused) {
       this.play()
-    }
-    else {
+    } else {
       this.pause()
     }
   }
@@ -919,8 +893,7 @@ export class AnimationItem extends BaseEvent {
           this.triggerEvent(name)
         }
       }
-    }
-    catch (error) {
+    } catch (error) {
       devError(this.constructor.name, error)
     }
   }
@@ -960,8 +933,7 @@ export class AnimationItem extends BaseEvent {
         documentData,
         index
       )
-    }
-    catch (error) {
+    } catch (error) {
       devError(this.constructor.name, error)
     }
   }
@@ -991,16 +963,14 @@ export class AnimationItem extends BaseEvent {
         _isComplete = true
         nextValue = this.totalFrames - 1
       }
-    }
-    else if (nextValue >= this.totalFrames) {
+    } else if (nextValue >= this.totalFrames) {
       this.playCount++
       if (!this.checkSegments(nextValue % this.totalFrames)) {
         this.setCurrentRawFrameValue(nextValue % this.totalFrames)
         this._completedLoop = true
         this.trigger(PlayerEvent.LoopComplete)
       }
-    }
-    else {
+    } else {
       this.setCurrentRawFrameValue(nextValue)
     }
 

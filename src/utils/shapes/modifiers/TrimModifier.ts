@@ -129,8 +129,7 @@ export class TrimModifier extends ShapeModifier {
     if (shapePath) {
       segmentCount = shapePath._length
       initPos = shapePath._length
-    }
-    else {
+    } else {
       shapePath = newElement() as ShapePath
       segmentCount = 0
       initPos = 0
@@ -165,8 +164,7 @@ export class TrimModifier extends ShapeModifier {
             isNewShape
           )
           isNewShape = false
-        }
-        else {
+        } else {
           segment = getNewSegment(
             shapePaths[i]?.v[j - 1],
             shapePaths[i]?.v[j],
@@ -205,8 +203,7 @@ export class TrimModifier extends ShapeModifier {
               isNewShape
             )
             isNewShape = false
-          }
-          else {
+          } else {
             segment = getNewSegment(
               shapePaths[i]?.v[j - 1],
               shapePaths[i]?.v[0],
@@ -225,8 +222,7 @@ export class TrimModifier extends ShapeModifier {
             isNewShape = false
             shapePath.c = false
           }
-        }
-        else {
+        } else {
           shapePath.c = false
         }
         addedLength += currentLengthData.addedLength
@@ -280,14 +276,12 @@ export class TrimModifier extends ShapeModifier {
         e,
         s,
       })
-    }
-    else if (s >= 1) {
+    } else if (s >= 1) {
       segments.push({
         e: e - 1,
         s: s - 1,
       })
-    }
-    else {
+    } else {
       segments.push({
         e: 1,
         s,
@@ -308,15 +302,13 @@ export class TrimModifier extends ShapeModifier {
 
         if ((segments[i]?.s ?? 0) * totalModifierLength <= addedLength) {
           shapeS = 0
-        }
-        else {
+        } else {
           shapeS
             = ((segments[i]?.s ?? 0) * totalModifierLength - addedLength) / shapeLength
         }
         if ((segments[i]?.e ?? 0) * totalModifierLength >= addedLength + shapeLength) {
           shapeE = 1
-        }
-        else {
+        } else {
           shapeE
             = ((segments[i]?.e ?? 0) * totalModifierLength - addedLength) / shapeLength
         }
@@ -373,20 +365,16 @@ export class TrimModifier extends ShapeModifier {
       }
       if (Number(this.s?.v) > 1) {
         s = 1 + o
-      }
-      else if (Number(this.s?.v) < 0) {
+      } else if (Number(this.s?.v) < 0) {
         s = 0 + o
-      }
-      else {
+      } else {
         s = Number(this.s?.v) + o
       }
       if (Number(this.e?.v) > 1) {
         e = 1 + o
-      }
-      else if (Number(this.e?.v) < 0) {
+      } else if (Number(this.e?.v) < 0) {
         e = 0 + o
-      }
-      else {
+      } else {
         e = Number(this.e?.v) + o
       }
 
@@ -400,8 +388,7 @@ export class TrimModifier extends ShapeModifier {
       e = Math.round(e * 10000) * 0.0001
       this.sValue = s
       this.eValue = e
-    }
-    else {
+    } else {
       s = this.sValue || 0
       e = this.eValue || 0
     }
@@ -430,8 +417,7 @@ export class TrimModifier extends ShapeModifier {
           currentShape.pathsData.length = 0
         }
       }
-    }
-    else if (!((e === 1 && s === 0) || (e === 0 && s === 1))) {
+    } else if (!((e === 1 && s === 0) || (e === 0 && s === 1))) {
       const segments: {
         e: number
         s: number
@@ -449,15 +435,13 @@ export class TrimModifier extends ShapeModifier {
           if (shapeData.shape) {
             shapeData.shape.paths = shapeData.localShapeCollection
           }
-        }
-        else {
+        } else {
           shapePaths = shapeData.shape?.paths as ShapeCollection | undefined
           jLen = shapePaths?._length || 0
           totalShapeLength = 0
           if (!shapeData.shape?._mdf && shapeData.pathsData.length > 0) {
             totalShapeLength = shapeData.totalShapeLength
-          }
-          else {
+          } else {
             pathsData = this.releasePathsData(shapeData.pathsData)
             for (j = 0; j < jLen; j++) {
               if (!shapePaths) {
@@ -502,8 +486,7 @@ export class TrimModifier extends ShapeModifier {
               totalModifierLength
             )
             addedLength += Number(shapeData.totalShapeLength)
-          }
-          else {
+          } else {
             edges = [[shapeS, shapeE]]
           }
           jLen = edges.length
@@ -516,14 +499,12 @@ export class TrimModifier extends ShapeModifier {
                 e: Number(shapeData.totalShapeLength) * shapeE,
                 s: Number(shapeData.totalShapeLength) * shapeS,
               })
-            }
-            else if (shapeS >= 1) {
+            } else if (shapeS >= 1) {
               segments.push({
                 e: Number(shapeData.totalShapeLength) * (shapeE - 1),
                 s: Number(shapeData.totalShapeLength) * (shapeS - 1),
               })
-            }
-            else {
+            } else {
               segments.push({
                 e: Number(shapeData.totalShapeLength),
                 s: Number(shapeData.totalShapeLength) * shapeS,
@@ -556,8 +537,7 @@ export class TrimModifier extends ShapeModifier {
                     segments[1] ?? emptySegment,
                     lastShape
                   )
-                }
-                else {
+                } else {
                   this.addPaths(newShapesData, localShapeCollection)
                   newShapesData = this.addShapes(shapeData, segments[1] ?? emptySegment)
                 }
@@ -568,8 +548,7 @@ export class TrimModifier extends ShapeModifier {
           shapeData.shape.paths = localShapeCollection
         }
       }
-    }
-    else if (this._mdf) {
+    } else if (this._mdf) {
       for (let i = 0; i < this.shapes.length; i++) {
         // Reassign Trim cached paths data when no trim applied in case shapes are modified in between.
         // Don't remove this even if it's losing cached info.

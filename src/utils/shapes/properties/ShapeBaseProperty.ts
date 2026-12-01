@@ -71,14 +71,12 @@ export abstract class ShapeBaseProperty extends DynamicPropertyContainer {
       keyPropS = kf[0]?.s?.[0] ?? 0
       isHold = true
       iterationIndex = 0
-    }
-    else if (frameNum >= (kf[kf.length - 1]?.t ?? 0) - this.offsetTime) {
+    } else if (frameNum >= (kf[kf.length - 1]?.t ?? 0) - this.offsetTime) {
       keyPropS = kf[kf.length - 1]?.s
         ? kf[kf.length - 1]?.s?.[0]
         : kf[kf.length - 2]?.e[0]
       isHold = true
-    }
-    else {
+    } else {
       let i = iterationIndex
       const len = kf.length - 1
       let shouldInterpolate = true,
@@ -93,8 +91,7 @@ export abstract class ShapeBaseProperty extends DynamicPropertyContainer {
         }
         if (i < len - 1) {
           i++
-        }
-        else {
+        } else {
           shouldInterpolate = false
         }
       }
@@ -108,14 +105,12 @@ export abstract class ShapeBaseProperty extends DynamicPropertyContainer {
       if (!isHold) {
         if (frameNum >= nextKeyData.t - this.offsetTime) {
           perc = 1
-        }
-        else if (frameNum >= keyData.t - this.offsetTime) {
+        } else if (frameNum >= keyData.t - this.offsetTime) {
           let fnc
 
           if (keyframeMetadata.__fnct) {
             fnc = keyframeMetadata.__fnct
-          }
-          else if (typeof keyData.o.x === 'number'
+          } else if (typeof keyData.o.x === 'number'
             && typeof keyData.o.y === 'number'
             && typeof keyData.i.x === 'number'
             && typeof keyData.i.y === 'number') {
@@ -223,11 +218,9 @@ export abstract class ShapeBaseProperty extends DynamicPropertyContainer {
 
     if (this.kf) {
       finalValue = this.pv
-    }
-    else if (this.data.ks) {
+    } else if (this.data.ks) {
       finalValue = this.data.ks.k
-    }
-    else {
+    } else {
       finalValue = this.data.pt?.k
     }
     let i

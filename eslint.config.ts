@@ -157,6 +157,7 @@ export default defineConfig({
   rules: {
     ...sonarConfigs.recommended.rules,
     '@regru/prefer-early-return/prefer-early-return': [2, { maximumStatements: 1 }],
+    '@stylistic/brace-style': [1, '1tbs'],
     '@stylistic/comma-dangle': [1, 'only-multiline'],
     '@stylistic/comma-spacing': 1,
     '@stylistic/curly-newline': 1,

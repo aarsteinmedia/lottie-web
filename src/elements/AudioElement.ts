@@ -90,8 +90,7 @@ export class AudioElement extends RenderableElement {
     this.prepareProperties(num, true)
     if (this.tm._placeholder) {
       this._currentTime = num / Number(this.data.sr)
-    }
-    else {
+    } else {
       this._currentTime = this.tm.v
     }
     this._volume = this.lv.v[0]

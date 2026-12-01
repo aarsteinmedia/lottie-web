@@ -239,16 +239,14 @@ export class CVShapeElement extends ShapeElement {
             styleElem.do = elementData.d.dashoffset[0]
           }
         }
-      }
-      else {
+      } else {
         styleElem.r = data.r === FillAttribute.EvenOdd ? FillRule.EvenOdd : FillRule.NonZero
       }
       this.stylesList.push(styleElem)
       elementData.style = styleElem
 
       return elementData
-    }
-    catch (error) {
+    } catch (error) {
       devError(this.constructor.name, error)
 
       return null
@@ -344,8 +342,7 @@ export class CVShapeElement extends ShapeElement {
           }
 
           renderer.ctxMiterLimit(ml || 0)
-        }
-        else {
+        } else {
           renderer.ctxFillStyle(type === ShapeType.Fill ? co : grd)
         }
         renderer.ctxOpacity(coOp)
@@ -371,8 +368,7 @@ export class CVShapeElement extends ShapeElement {
 
             if (nodes[k].t === 'm') {
               ctx?.moveTo(point[0], point[1])
-            }
-            else if (nodes[k].t === 'c') {
+            } else if (nodes[k].t === 'c') {
               ctx?.bezierCurveTo(
                 points[0],
                 points[1],
@@ -381,8 +377,7 @@ export class CVShapeElement extends ShapeElement {
                 points[4],
                 points[5]
               )
-            }
-            else {
+            } else {
               ctx?.closePath()
             }
           }
@@ -398,8 +393,7 @@ export class CVShapeElement extends ShapeElement {
         }
         renderer.restore()
       }
-    }
-    catch (error) {
+    } catch (error) {
       devError(this.constructor.name, error)
     }
   }
@@ -475,8 +469,7 @@ export class CVShapeElement extends ShapeElement {
           pt2[0],
           pt2[1]
         )
-      }
-      else {
+      } else {
         const rad = Math.sqrt(Math.pow(pt1[0] - pt2[0], 2) + Math.pow(pt1[1] - pt2[1], 2)),
           ang = Math.atan2(pt2[1] - pt1[1], pt2[0] - pt1[0])
 
@@ -484,8 +477,7 @@ export class CVShapeElement extends ShapeElement {
 
         if (percent >= 1) {
           percent = 0.99
-        }
-        else if (percent <= -1) {
+        } else if (percent <= -1) {
           percent = -0.99
         }
         const dist = rad * percent,
@@ -615,8 +607,7 @@ export class CVShapeElement extends ShapeElement {
       if (isMain) {
         this.drawLayer()
       }
-    }
-    catch (error) {
+    } catch (error) {
       devError(this.constructor.name, error)
     }
   }
@@ -745,8 +736,7 @@ export class CVShapeElement extends ShapeElement {
 
       if (processedPos) {
         itemsData[i] = prevViewData[processedPos - 1]
-      }
-      else {
+      } else {
         arr[i]._shouldRender = shouldRender
       }
 
@@ -757,8 +747,7 @@ export class CVShapeElement extends ShapeElement {
         case ShapeType.GradientStroke: {
           if (processedPos) {
             itemsData[i].style.closed = false
-          }
-          else {
+          } else {
             itemsData[i] = this.createStyleElement(arr[i], ownTransforms)
           }
 
@@ -770,8 +759,7 @@ export class CVShapeElement extends ShapeElement {
             for (let j = 0; j < itemsData[i].it.length; j++) {
               itemsData[i].prevViewData[j] = itemsData[i].it[j]
             }
-          }
-          else {
+          } else {
             itemsData[i] = this.createGroupElement(arr[i])
           }
           this.searchShapes(
@@ -809,8 +797,7 @@ export class CVShapeElement extends ShapeElement {
           if (processedPos) {
             modifier = itemsData[i]
             modifier.closed = false
-          }
-          else {
+          } else {
             modifier = getModifier(arr[i].ty)
             modifier.init(this as unknown as ElementInterfaceIntersect, arr[i])
             itemsData[i] = modifier
@@ -823,8 +810,7 @@ export class CVShapeElement extends ShapeElement {
           if (processedPos) {
             modifier = itemsData[i]
             modifier.closed = true
-          }
-          else {
+          } else {
             modifier = getModifier(arr[i].ty)
             itemsData[i] = modifier
             modifier.init(

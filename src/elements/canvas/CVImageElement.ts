@@ -74,8 +74,7 @@ export class CVImageElement extends CVBaseElement {
       || (imgRel < canvasRel && par !== PreserveAspectRatio.Cover)) {
       heightCrop = imgH
       widthCrop = heightCrop * canvasRel
-    }
-    else {
+    } else {
       widthCrop = imgW
       heightCrop = widthCrop / canvasRel
     }

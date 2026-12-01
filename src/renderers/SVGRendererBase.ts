@@ -142,8 +142,7 @@ export abstract class SVGRendererBase extends BaseRenderer {
       this.svgElement.setAttribute('xmlns', NAMESPACE_SVG)
       if (this.renderConfig.viewBoxSize) {
         this.svgElement.setAttribute('viewBox', this.renderConfig.viewBoxSize)
-      }
-      else {
+      } else {
         this.svgElement.setAttribute('viewBox', `0 0 ${animData.w} ${animData.h}`)
       }
 
@@ -201,8 +200,7 @@ export abstract class SVGRendererBase extends BaseRenderer {
       defs.appendChild(maskElement)
       this.layers = animData.layers
       this.elements = createSizedArray(animData.layers.length)
-    }
-    catch (error) {
+    } catch (error) {
       devError(this.constructor.name, error)
     }
   }
@@ -305,8 +303,7 @@ export abstract class SVGRendererBase extends BaseRenderer {
 
       if (num === false) {
         num = this.renderedFrame
-      }
-      else {
+      } else {
         this.renderedFrame = Number(num)
       }
       this.globalData.frameNum = num
@@ -339,8 +336,7 @@ export abstract class SVGRendererBase extends BaseRenderer {
           }
         }
       }
-    }
-    catch (error) {
+    } catch (error) {
       devError(this.constructor.name, error)
     }
   }
