@@ -219,8 +219,8 @@ export class ImagePreloader {
     return this.totalImages === this.loadedAssets
   }
 
-  public setAssetsPath(path?: string) {
-    this.assetsPath = path || ''
+  public setAssetsPath(path = '') {
+    this.assetsPath = path
   }
 
   public setCacheType(type: RendererType, _elementHelper?: SVGElement) {
@@ -233,8 +233,8 @@ export class ImagePreloader {
     }
   }
 
-  public setPath(path?: string) {
-    this.path = path || ''
+  public setPath(path = '') {
+    this.path = path
   }
 
   /**
